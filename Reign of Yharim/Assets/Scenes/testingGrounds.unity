@@ -376,6 +376,7 @@ MonoBehaviour:
   speed: 5
   jumpingPower: 16
   health: 100
+  flightTime: 10
   RB: {fileID: 906554774}
   GroundCheck: {fileID: 785589836}
   GroundLayer:
