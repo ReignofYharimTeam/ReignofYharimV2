@@ -5,5 +5,5 @@ using UnityEngine;
 public interface IEntity
 {
     SpriteRenderer SpriteRenderer { get; }
-    void AI();
+    void AI(float DeltaTime);
 }
