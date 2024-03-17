@@ -11,11 +11,13 @@ public class PlayerScript : MonoBehaviour, IEntity
     public float jumpingPower = 16f;
     public int health = 100;
     public int flightTime = 5;
+    public float slamSpeed = 15f;
 
     private bool flipped = false;
     private float move = 0f;
     private bool jump = false;
     private bool jumpCancel = false;
+    private bool slam = false;
     private int _flightTime;
     [SerializeField] private Rigidbody2D RB;
     [SerializeField] private Transform GroundCheck;
@@ -45,10 +47,15 @@ public class PlayerScript : MonoBehaviour, IEntity
             jump = true;
         if (Input.GetButtonUp("Jump"))
             jump = false;
+        if (Input.GetButtonDown("Vertical") && Input.GetAxis("Vertical") < 0)
+            slam = true;
+        if (Input.GetButtonUp("Vertical") && Input.GetAxis("Vertical") < 0)
+            slam = false;
     }
 
     private void FixedUpdate()
     {
+        Debug.Log(RB.velocity);
         RB.velocity = new Vector2(move * speed, RB.velocity.y);
         if (jump && _flightTime > 0)
         {
@@ -56,6 +63,10 @@ public class PlayerScript : MonoBehaviour, IEntity
             _flightTime--;
             if (_flightTime <= 0)
                 jump = false;
+        }
+        if (!jump && slam)
+        {
+            RB.velocity = new Vector2(RB.velocity.x, -slamSpeed);
         }
     }
 }

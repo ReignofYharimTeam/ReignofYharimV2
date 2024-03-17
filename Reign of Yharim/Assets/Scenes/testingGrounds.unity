@@ -347,7 +347,7 @@ Rigidbody2D:
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 1
-  m_LinearDrag: 0
+  m_LinearDrag: 3
   m_AngularDrag: 0
   m_GravityScale: 3
   m_Material: {fileID: 0}
@@ -377,6 +377,7 @@ MonoBehaviour:
   jumpingPower: 16
   health: 100
   flightTime: 10
+  slamSpeed: 15
   RB: {fileID: 906554774}
   GroundCheck: {fileID: 785589836}
   GroundLayer:
