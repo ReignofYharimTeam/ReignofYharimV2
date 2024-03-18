@@ -15,6 +15,7 @@ public class PlayerScript : MonoBehaviour, IEntity
     public int health = 100;
     public int flightTime = 5;
     public float slamSpeed = 15f;
+    public float camYOffset = 4;
 
     private bool flipped = false;
     private float move = 0f;
@@ -75,6 +76,8 @@ public class PlayerScript : MonoBehaviour, IEntity
             slam = true;
         if (Input.GetButtonUp("Vertical") && Input.GetAxis("Vertical") < 0)
             slam = false;
+
+        Camera.main.transform.position = new Vector3(transform.position.x, transform.position.y + camYOffset, -10);
     }
 
     private void FixedUpdate()
