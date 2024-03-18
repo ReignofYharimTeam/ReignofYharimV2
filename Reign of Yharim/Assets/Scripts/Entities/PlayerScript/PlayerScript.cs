@@ -53,6 +53,14 @@ public class PlayerScript : MonoBehaviour, IEntity
         return false;
     }
 
+    private void gravity()
+    {
+        if (RB.velocity.y > -8)
+        {
+            RB.velocity = new Vector2(RB.velocity.x, RB.velocity.y - 8f*Time.fixedDeltaTime);
+        }
+    }
+
     private void Update()
     {
         move = Input.GetAxis("Horizontal");
@@ -71,7 +79,7 @@ public class PlayerScript : MonoBehaviour, IEntity
 
     private void FixedUpdate()
     {
-        Debug.Log(RB.velocity);
+        Debug.Log(RB.velocity.y);
         if (isGrounded() && onSlope())
         {
             Vector2 slopeNormalPerp = Vector2.Perpendicular(_hit.normal).normalized;
@@ -90,5 +98,6 @@ public class PlayerScript : MonoBehaviour, IEntity
         {
             RB.velocity = new Vector2(RB.velocity.x, -slamSpeed);
         }
+        if (!isGrounded() && !onSlope()) gravity();
     }
 }
