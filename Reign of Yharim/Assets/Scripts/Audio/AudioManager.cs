@@ -21,7 +21,7 @@ public class AudioManager : MonoBehaviour
 	private Bus SFXBus; // the sfx group set in the mixer
 	public EventInstance mainTheme, forestTheme;
 
-	private void Awake()
+	void Awake()
 	{
 		if (instance != null)
 		{
@@ -31,8 +31,10 @@ public class AudioManager : MonoBehaviour
 
 		forestTheme = CreateEventInstance(FMODEvents.instance.FullDay);
 		forestTheme.start();
+		forestTheme.setVolume(0f);
 		mainTheme = CreateEventInstance(FMODEvents.instance.Credits);
 		mainTheme.start();
+		mainTheme.setVolume(0f);
 
 		GameObject settingsobj = GameObject.Find("[Settings]");
 		if (settingsobj == null)
@@ -51,7 +53,7 @@ public class AudioManager : MonoBehaviour
 		SFXVolume = Settings.instance.SFXVolume;
 	}
 
-	private void Update()
+	void Update()
 	{
 		musicVolume = Settings.instance.musicVolume;
 		SFXVolume = Settings.instance.SFXVolume;
@@ -72,7 +74,7 @@ public class AudioManager : MonoBehaviour
 		return eventInstance;
 	}
 
-	private void OnDestroy()
+	void OnDestroy()
 	{
 		foreach (EventInstance eventInstance in eventInstances)
 		{
@@ -91,6 +93,7 @@ public class AudioManager : MonoBehaviour
 			forestTheme.getVolume(out forvol); // get the forest theme volume
 		}
 		forestTheme.setVolume(0f); // if it is almost muted, then just set it to 0; this avoids a previous error caused by it going below zero volume
+		mainTheme.setVolume(1f);
 		mainTheme = CreateEventInstance(eventReference); // set the new main theme
 		mainTheme.start(); // play the new main theme
 		
@@ -105,28 +108,15 @@ public class AudioManager : MonoBehaviour
 			forestTheme.setVolume(forvol + .01f); // ...increase it slowly
 			forestTheme.getVolume(out forvol); // get the forest theme volume
 		}
-		forestTheme.setVolume(1f);
-		forestTheme = CreateEventInstance(eventReference);
-		forestTheme.start();
+		forestTheme.setVolume(1f); // make sure its not too loud
+		forestTheme = CreateEventInstance(eventReference); // set the new forest theme
+		forestTheme.start(); // start it
 	}
 
-	public bool musicPaused = false;
-	public void PauseAll(int pauseStatus = 2) // 0 is playing, 1 is paused, 2 is toggle
+	public bool soundPaused = false;
+	public void PauseAll(bool pauseStatus = true) // false is playing, true is paused
 	{
-		if (pauseStatus == 1)
-		{
-			FMODUnity.RuntimeManager.PauseAllEvents(true);
-			musicPaused = true;
-		}
-		else if (pauseStatus == 0)
-		{
-			FMODUnity.RuntimeManager.PauseAllEvents(false);
-			musicPaused = false;
-		}
-		else
-		{
-			FMODUnity.RuntimeManager.PauseAllEvents(!musicPaused);
-			musicPaused = !musicPaused;
-		}
+		FMODUnity.RuntimeManager.PauseAllEvents(pauseStatus);
+		soundPaused = pauseStatus;
 	}
 }

@@ -27,86 +27,6 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 7859
---- !u!114 &-8497624769854985739
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/SFX/Enemies/AstrumAureusStomp
-  m_EditorClassIdentifier: 
-  Path: event:/SFX/Enemies/AstrumAureusStomp
-  Guid:
-    Data1: -413663715
-    Data2: 1130816096
-    Data3: -610521666
-    Data4: -1742206654
-  Banks:
-  - {fileID: -1829030642839017974}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters:
-  - {fileID: -3310931946479040805}
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 0
---- !u!114 &-8449895066531656746
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/ExoTwinsIconHover/Equalizer
-  m_EditorClassIdentifier: 
-  Name: Equalizer
-  StudioPath: 
-  Min: 0
-  Max: 1
-  Default: 0
-  ID:
-    data1: 973155390
-    data2: 966299783
-  Type: 0
-  IsGlobal: 1
-  Labels: []
-  Exists: 1
---- !u!114 &-8326803631050448927
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Music/Other/Extras/StainedBrutalCalamity
-  m_EditorClassIdentifier: 
-  Path: event:/Music/Other/Extras/StainedBrutalCalamity
-  Guid:
-    Data1: -1493975308
-    Data2: 1251859411
-    Data3: 944895636
-    Data4: -1410694017
-  Banks:
-  - {fileID: -913530817328531306}
-  IsStream: 1
-  Is3D: 0
-  IsOneShot: 1
-  Parameters:
-  - {fileID: -4843266629954399040}
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 654640
 --- !u!114 &-7717704526455803978
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -134,34 +54,6 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 190344
---- !u!114 &-6506194623448789978
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/SFX/Enemies/AstralBeaconOrb
-  m_EditorClassIdentifier: 
-  Path: event:/SFX/Enemies/AstralBeaconOrb
-  Guid:
-    Data1: -1256295763
-    Data2: 1157306181
-    Data3: -972796777
-    Data4: -2113311574
-  Banks:
-  - {fileID: -1829030642839017974}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters:
-  - {fileID: 3254115206738495364}
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 0
 --- !u!114 &-6245304346114570695
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -270,34 +162,6 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 166624
---- !u!114 &-5687267229744108359
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Music/Bosses/StainedBrutalGreif
-  m_EditorClassIdentifier: 
-  Path: event:/Music/Bosses/StainedBrutalGreif
-  Guid:
-    Data1: -891976496
-    Data2: 1149579231
-    Data3: -1808334660
-    Data4: 577480736
-  Banks:
-  - {fileID: -913530817328531306}
-  IsStream: 1
-  Is3D: 0
-  IsOneShot: 0
-  Parameters:
-  - {fileID: 4428050626493882669}
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 346648
 --- !u!114 &-5571914536669854883
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -326,86 +190,6 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
---- !u!114 &-5563601263141171964
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Music/Bosses/ScourgeoftheUniverse
-  m_EditorClassIdentifier: 
-  Path: event:/Music/Bosses/ScourgeoftheUniverse
-  Guid:
-    Data1: -1937256212
-    Data2: 1127564151
-    Data3: -389255775
-    Data4: 1059554773
-  Banks:
-  - {fileID: -913530817328531306}
-  IsStream: 1
-  Is3D: 0
-  IsOneShot: 0
-  Parameters:
-  - {fileID: -27468614719135386}
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 229894
---- !u!114 &-4877874439288903130
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Music/Events/Downpour
-  m_EditorClassIdentifier: 
-  Path: event:/Music/Events/Downpour
-  Guid:
-    Data1: 706912966
-    Data2: 1330811503
-    Data3: 1516222611
-    Data4: 1007956078
-  Banks:
-  - {fileID: -913530817328531306}
-  IsStream: 1
-  Is3D: 0
-  IsOneShot: 0
-  Parameters:
-  - {fileID: -1543923435250181278}
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 272074
---- !u!114 &-4843266629954399040
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/StainedBrutalCalamity/Equalizer
-  m_EditorClassIdentifier: 
-  Name: Equalizer
-  StudioPath: 
-  Min: 0
-  Max: 1
-  Default: 0
-  ID:
-    data1: 973155390
-    data2: 966299783
-  Type: 0
-  IsGlobal: 1
-  Labels: []
-  Exists: 1
 --- !u!114 &-4448614730524449850
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -614,30 +398,6 @@ MonoBehaviour:
   IsGlobal: 1
   Labels: []
   Exists: 1
---- !u!114 &-3310931946479040805
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/AstrumAureusStomp/Equalizer
-  m_EditorClassIdentifier: 
-  Name: Equalizer
-  StudioPath: 
-  Min: 0
-  Max: 1
-  Default: 0
-  ID:
-    data1: 973155390
-    data2: 966299783
-  Type: 0
-  IsGlobal: 1
-  Labels: []
-  Exists: 1
 --- !u!114 &-3273706286978348626
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -690,34 +450,6 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
---- !u!114 &-2446726187543414940
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/SFX/Menus/DraedonMechSelect/ExoTwinsIconHover
-  m_EditorClassIdentifier: 
-  Path: event:/SFX/Menus/DraedonMechSelect/ExoTwinsIconHover
-  Guid:
-    Data1: 1506071997
-    Data2: 1123115900
-    Data3: -1383411011
-    Data4: 1523751751
-  Banks:
-  - {fileID: -1829030642839017974}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters:
-  - {fileID: -8449895066531656746}
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 0
 --- !u!114 &-2156570764352935884
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -757,10 +489,10 @@ MonoBehaviour:
   Path: ../Reign of Yharim FMOD/Build/Desktop/SFX.bank
   Name: SFX
   StudioPath: bank:/SFX
-  lastModified: 638462031923195708
+  lastModified: 638462130105822885
   FileSizes:
   - Name: Desktop
-    Value: 580608
+    Value: 557408
   Exists: 1
 --- !u!114 &-1620457217306515319
 MonoBehaviour:
@@ -790,30 +522,6 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
---- !u!114 &-1543923435250181278
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/Downpour/Equalizer
-  m_EditorClassIdentifier: 
-  Name: Equalizer
-  StudioPath: 
-  Min: 0
-  Max: 1
-  Default: 0
-  ID:
-    data1: 973155390
-    data2: 966299783
-  Type: 0
-  IsGlobal: 1
-  Labels: []
-  Exists: 1
 --- !u!114 &-1261424783620340877
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -829,7 +537,7 @@ MonoBehaviour:
   Path: ../Reign of Yharim FMOD/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 638462031705431652
+  lastModified: 638462130100898822
   FileSizes:
   - Name: Desktop
     Value: 1526
@@ -921,34 +629,10 @@ MonoBehaviour:
   Path: ../Reign of Yharim FMOD/Build/Desktop/Music.bank
   Name: Music
   StudioPath: bank:/Music
-  lastModified: 638462062362483393
+  lastModified: 638462130104710492
   FileSizes:
   - Name: Desktop
-    Value: 51244352
-  Exists: 1
---- !u!114 &-27468614719135386
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/ScourgeoftheUniverse/Equalizer
-  m_EditorClassIdentifier: 
-  Name: Equalizer
-  StudioPath: 
-  Min: 0
-  Max: 1
-  Default: 0
-  ID:
-    data1: 973155390
-    data2: 966299783
-  Type: 0
-  IsGlobal: 1
-  Labels: []
+    Value: 32346880
   Exists: 1
 --- !u!114 &11400000
 MonoBehaviour:
@@ -971,25 +655,16 @@ MonoBehaviour:
   - {fileID: 3677021328866449885}
   - {fileID: -6011346970725837464}
   - {fileID: 2455472070805860549}
-  - {fileID: 3597995795164785695}
-  - {fileID: 7757557770492416567}
-  - {fileID: 8676288772778396949}
   - {fileID: 1830767256581470855}
   - {fileID: -5822791268849615858}
   - {fileID: 6342229968510449332}
   - {fileID: 4426179058910799995}
   - {fileID: -7717704526455803978}
-  - {fileID: -4877874439288903130}
   - {fileID: 9185057221822260169}
-  - {fileID: -5687267229744108359}
-  - {fileID: 9057235556548833332}
   - {fileID: -6245304346114570695}
-  - {fileID: -5563601263141171964}
   - {fileID: -3920848727316738961}
-  - {fileID: -8326803631050448927}
   - {fileID: -4232500359629112123}
   - {fileID: -1620457217306515319}
-  - {fileID: -8497624769854985739}
   - {fileID: 2091253102678807653}
   - {fileID: -5571914536669854883}
   - {fileID: -2888142267506139295}
@@ -998,44 +673,17 @@ MonoBehaviour:
   - {fileID: 6343817910339553813}
   - {fileID: -8801586364596706135}
   - {fileID: -3774522560213720574}
-  - {fileID: -6506194623448789978}
   - {fileID: 3351881443555101849}
   - {fileID: 2198751885930123031}
   - {fileID: -4020191057652466169}
-  - {fileID: -2446726187543414940}
-  - {fileID: 2630108557083969062}
   EditorParameters:
   - {fileID: 2000439651127228934}
   MasterBanks:
   - {fileID: -1261424783620340877}
   StringsBanks:
   - {fileID: 5144991679547222242}
-  cacheTime: 638462062362483393
+  cacheTime: 638462130105822885
   cacheVersion: 131616
---- !u!114 &713229272118824741
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/TwinTargetSelect/Equalizer
-  m_EditorClassIdentifier: 
-  Name: Equalizer
-  StudioPath: 
-  Min: 0
-  Max: 1
-  Default: 0
-  ID:
-    data1: 973155390
-    data2: 966299783
-  Type: 0
-  IsGlobal: 1
-  Labels: []
-  Exists: 1
 --- !u!114 &1328073629946520326
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1244,34 +892,6 @@ MonoBehaviour:
   IsGlobal: 1
   Labels: []
   Exists: 1
---- !u!114 &2630108557083969062
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/SFX/Enemies/TwinTargetSelect
-  m_EditorClassIdentifier: 
-  Path: event:/SFX/Enemies/TwinTargetSelect
-  Guid:
-    Data1: 149728487
-    Data2: 1079383838
-    Data3: -1873039223
-    Data4: 1323766124
-  Banks:
-  - {fileID: -1829030642839017974}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters:
-  - {fileID: 713229272118824741}
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 0
 --- !u!114 &3150840239708533129
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1283,54 +903,6 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
   m_Name: parameter:/fireinthehole/Equalizer
-  m_EditorClassIdentifier: 
-  Name: Equalizer
-  StudioPath: 
-  Min: 0
-  Max: 1
-  Default: 0
-  ID:
-    data1: 973155390
-    data2: 966299783
-  Type: 0
-  IsGlobal: 1
-  Labels: []
-  Exists: 1
---- !u!114 &3246677387769077009
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/StainedBrutalLament/Equalizer
-  m_EditorClassIdentifier: 
-  Name: Equalizer
-  StudioPath: 
-  Min: 0
-  Max: 1
-  Default: 0
-  ID:
-    data1: 973155390
-    data2: 966299783
-  Type: 0
-  IsGlobal: 1
-  Labels: []
-  Exists: 1
---- !u!114 &3254115206738495364
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/AstralBeaconOrb/Equalizer
   m_EditorClassIdentifier: 
   Name: Equalizer
   StudioPath: 
@@ -1399,34 +971,6 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
---- !u!114 &3597995795164785695
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Music/Bosses/StainedBrutalEpiphany
-  m_EditorClassIdentifier: 
-  Path: event:/Music/Bosses/StainedBrutalEpiphany
-  Guid:
-    Data1: 1342152276
-    Data2: 1217035737
-    Data3: -51546996
-    Data4: -75886101
-  Banks:
-  - {fileID: -913530817328531306}
-  IsStream: 1
-  Is3D: 0
-  IsOneShot: 0
-  Parameters:
-  - {fileID: 5851352228609900780}
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 265333
 --- !u!114 &3677021328866449885
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1479,30 +1023,6 @@ MonoBehaviour:
   IsGlobal: 1
   Labels: []
   Exists: 1
---- !u!114 &4102300347030955760
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/StainedBrutalAcceptance/Equalizer
-  m_EditorClassIdentifier: 
-  Name: Equalizer
-  StudioPath: 
-  Min: 0
-  Max: 1
-  Default: 0
-  ID:
-    data1: 973155390
-    data2: 966299783
-  Type: 0
-  IsGlobal: 1
-  Labels: []
-  Exists: 1
 --- !u!114 &4426179058910799995
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1531,30 +1051,6 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 184545
---- !u!114 &4428050626493882669
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/StainedBrutalGreif/Equalizer
-  m_EditorClassIdentifier: 
-  Name: Equalizer
-  StudioPath: 
-  Min: 0
-  Max: 1
-  Default: 0
-  ID:
-    data1: 973155390
-    data2: 966299783
-  Type: 0
-  IsGlobal: 1
-  Labels: []
-  Exists: 1
 --- !u!114 &4745547287330246193
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1594,34 +1090,10 @@ MonoBehaviour:
   Path: ../Reign of Yharim FMOD/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 638462031705451649
+  lastModified: 638462130100944323
   FileSizes:
   - Name: Desktop
-    Value: 2788
-  Exists: 1
---- !u!114 &5179018114226449454
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/TerroroftheFireySeas/Equalizer
-  m_EditorClassIdentifier: 
-  Name: Equalizer
-  StudioPath: 
-  Min: 0
-  Max: 1
-  Default: 0
-  ID:
-    data1: 973155390
-    data2: 966299783
-  Type: 0
-  IsGlobal: 1
-  Labels: []
+    Value: 2128
   Exists: 1
 --- !u!114 &5210151874270659095
 MonoBehaviour:
@@ -1686,30 +1158,6 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
   m_Name: parameter:/TitleHover/Equalizer
-  m_EditorClassIdentifier: 
-  Name: Equalizer
-  StudioPath: 
-  Min: 0
-  Max: 1
-  Default: 0
-  ID:
-    data1: 973155390
-    data2: 966299783
-  Type: 0
-  IsGlobal: 1
-  Labels: []
-  Exists: 1
---- !u!114 &5851352228609900780
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/StainedBrutalEpiphany/Equalizer
   m_EditorClassIdentifier: 
   Name: Equalizer
   StudioPath: 
@@ -1827,34 +1275,6 @@ MonoBehaviour:
   IsGlobal: 1
   Labels: []
   Exists: 1
---- !u!114 &7757557770492416567
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Music/Bosses/StainedBrutalAcceptance
-  m_EditorClassIdentifier: 
-  Path: event:/Music/Bosses/StainedBrutalAcceptance
-  Guid:
-    Data1: 879341152
-    Data2: 1335275791
-    Data3: 2001994926
-    Data4: 1233124685
-  Banks:
-  - {fileID: -913530817328531306}
-  IsStream: 1
-  Is3D: 0
-  IsOneShot: 0
-  Parameters:
-  - {fileID: 4102300347030955760}
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 63996
 --- !u!114 &8026858233122769586
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1879,62 +1299,6 @@ MonoBehaviour:
   IsGlobal: 1
   Labels: []
   Exists: 1
---- !u!114 &8676288772778396949
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Music/Bosses/TerroroftheFireySeas
-  m_EditorClassIdentifier: 
-  Path: event:/Music/Bosses/TerroroftheFireySeas
-  Guid:
-    Data1: -387589503
-    Data2: 1097833278
-    Data3: -1823140980
-    Data4: 160802050
-  Banks:
-  - {fileID: -913530817328531306}
-  IsStream: 1
-  Is3D: 0
-  IsOneShot: 0
-  Parameters:
-  - {fileID: 5179018114226449454}
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 332595
---- !u!114 &9057235556548833332
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Music/Bosses/StainedBrutalLament
-  m_EditorClassIdentifier: 
-  Path: event:/Music/Bosses/StainedBrutalLament
-  Guid:
-    Data1: -268930851
-    Data2: 1163703115
-    Data3: -2097549435
-    Data4: -95034399
-  Banks:
-  - {fileID: -913530817328531306}
-  IsStream: 1
-  Is3D: 0
-  IsOneShot: 0
-  Parameters:
-  - {fileID: 3246677387769077009}
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 143992
 --- !u!114 &9185057221822260169
 MonoBehaviour:
   m_ObjectHideFlags: 0
