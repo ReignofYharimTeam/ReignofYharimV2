@@ -2,8 +2,11 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Security.Cryptography;
+using Unity.Burst.CompilerServices;
+using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Audio;
 
 public class PlayerScript : MonoBehaviour, IEntity
 {
@@ -16,9 +19,9 @@ public class PlayerScript : MonoBehaviour, IEntity
     private bool flipped = false;
     private float move = 0f;
     private bool jump = false;
-    private bool jumpCancel = false;
     private bool slam = false;
     private int _flightTime;
+    private RaycastHit2D _hit;
     [SerializeField] private Rigidbody2D RB;
     [SerializeField] private Transform GroundCheck;
     [SerializeField] private LayerMask GroundLayer;
@@ -34,13 +37,26 @@ public class PlayerScript : MonoBehaviour, IEntity
 
     private bool isGrounded()
     {
-        return Physics2D.OverlapCircle(GroundCheck.position, 0.2f, GroundLayer);
+        return Physics2D.OverlapBox(GroundCheck.position, new Vector2(0.4f, 0.2f), 0, GroundLayer);
+    }
+
+    private bool onSlope()
+    {
+        if (jump)
+            return false;
+        RaycastHit2D hit = Physics2D.Raycast(GroundCheck.position, Vector2.down, 0.5f, GroundLayer);
+        if (hit && Mathf.Abs(hit.normal.x) > 0.1f)
+        {
+            _hit = hit;
+            return true;
+        }
+        return false;
     }
 
     private void Update()
     {
         move = Input.GetAxis("Horizontal");
-        
+
         if (isGrounded())
             _flightTime = flightTime;
         if (Input.GetButtonDown("Jump") && isGrounded())
@@ -56,7 +72,13 @@ public class PlayerScript : MonoBehaviour, IEntity
     private void FixedUpdate()
     {
         Debug.Log(RB.velocity);
-        RB.velocity = new Vector2(move * speed, RB.velocity.y);
+        if (isGrounded() && onSlope())
+        {
+            Vector2 slopeNormalPerp = Vector2.Perpendicular(_hit.normal).normalized;
+            RB.velocity = new Vector2(-move * speed * slopeNormalPerp.x, -move * speed * slopeNormalPerp.y);
+        }
+        else RB.velocity = new Vector2(move * speed, RB.velocity.y);
+        
         if (jump && _flightTime > 0)
         {
             RB.velocity = new Vector2(RB.velocity.x, RB.velocity.y + jumpingPower/10);
