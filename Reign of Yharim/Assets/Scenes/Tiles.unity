@@ -186,8 +186,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_AssetsPPU: 8
-  m_RefResolutionX: 100
-  m_RefResolutionY: 150
+  m_RefResolutionX: 160
+  m_RefResolutionY: 160
   m_UpscaleRT: 0
   m_PixelSnapping: 0
   m_CropFrameX: 0
@@ -236,7 +236,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 5
+  orthographic size: 10.97
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -14389,14 +14389,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe6a795fd7ef5044ebb8adfd77c8ecf8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 5
-  jumpingPower: 10
+  speed: 10
+  jumpingPower: 20
   health: 100
   flightTime: 50
-  slamSpeed: 15
+  slamSpeed: 20
   camYOffset: 4
   gravityf: 75
-  terminalVel: 10
+  terminalVel: 40
   wings: 0
   RB: {fileID: 2130318005}
   GroundCheck: {fileID: 1257932783}
