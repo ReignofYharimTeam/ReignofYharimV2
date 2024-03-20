@@ -19,6 +19,7 @@ public class PlayerScript : MonoBehaviour, IEntity
     private RaycastHit2D horizontalSlopeHit;
     private readonly float MAX_ANGLE = 50f;
     private bool onSlope = false;
+    private float slamVel = 0f;
 
     [SerializeField] private Rigidbody2D RB;
     [SerializeField] private Transform GroundCheck;
@@ -74,7 +75,10 @@ public class PlayerScript : MonoBehaviour, IEntity
         if (Input.GetButtonDown("Vertical") && Input.GetAxis("Vertical") < 0)
             slam = true;
         if (Input.GetButtonUp("Vertical") && Input.GetAxis("Vertical") < 0)
+        {
+            slamVel = 0;
             slam = false;
+        }
 
         Camera.main.transform.position = new Vector3(transform.position.x, transform.position.y + camYOffset, -10);
     }
@@ -111,10 +115,21 @@ public class PlayerScript : MonoBehaviour, IEntity
 
         // slam code
         if (!jump && slam)
-            RB.velocity = new Vector2(RB.velocity.x, -slamSpeed);
+        {
+            RB.velocity = new Vector2(RB.velocity.x, -slamVel);
+
+            if (slamVel < slamSpeed)
+            {
+                slamVel += slamSpeed / 10f;
+            }
+        }
 
         // gravity
         if (RB.velocity.y > -terminalVel && !HorizontalSlopeCheck())
             RB.velocity = new Vector2(RB.velocity.x, RB.velocity.y - gravityf * (Time.fixedDeltaTime / 2));
+        if (RB.velocity.y < -terminalVel && !slam)
+        {
+            RB.velocity = new Vector2(RB.velocity.x, -terminalVel);
+        }
     }
 }
