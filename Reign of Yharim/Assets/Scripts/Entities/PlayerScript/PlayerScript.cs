@@ -78,12 +78,12 @@ public class PlayerScript : MonoBehaviour, IEntity
         if (Input.GetButtonUp("Jump"))
             jump = false;
         if (Input.GetButtonDown("Vertical") && Input.GetAxis("Vertical") < 0)
-            slam = true;
-        if (Input.GetButtonUp("Vertical") && Input.GetAxis("Vertical") < 0)
         {
             slamVel = RB.velocity.y;
-            slam = false;
+            slam = true;
         }
+        if (Input.GetButtonUp("Vertical") && Input.GetAxis("Vertical") < 0)
+            slam = false;
 
         Camera.main.transform.position = new Vector3(transform.position.x, transform.position.y + camYOffset, -10);
     }
@@ -139,11 +139,9 @@ public class PlayerScript : MonoBehaviour, IEntity
         // slam code
         if (slam && !onSlope)
         {
-            if (slamVel < slamSpeed)
-            {
-                slamVel += slamSpeed / 10f;
-            }
-            RB.velocity = new Vector2(RB.velocity.x, -slamVel);
+            if (slamVel > -slamSpeed)
+                slamVel -= slamSpeed / 10f;
+            RB.velocity = new Vector2(RB.velocity.x, slamVel);
         }
 
         // gravity
