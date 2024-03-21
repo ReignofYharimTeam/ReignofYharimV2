@@ -21,7 +21,7 @@ public class AudioManager : MonoBehaviour
 	private Bus SFXBus; // the sfx group set in the mixer
 	public EventInstance mainTheme, forestTheme;
 
-	void Awake()
+	private void Awake()
 	{
 		if (instance != null)
 		{
