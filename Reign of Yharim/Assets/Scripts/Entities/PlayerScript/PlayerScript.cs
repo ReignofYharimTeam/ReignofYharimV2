@@ -7,7 +7,7 @@ public class PlayerScript : MonoBehaviour, IEntity
         get => RB.velocity;
         set => RB.velocity = value;
     }
-    public bool canMove;
+    public bool canMove = true;
     public float speed = 5f;
     public float jumpingPower = 16f;
     public int jumpTime = 50;
@@ -18,6 +18,8 @@ public class PlayerScript : MonoBehaviour, IEntity
     public float gravityf = 8f;
     public float terminalVel = 8f;
     public bool wings = false;
+    public float acceleration = 0;
+    public float currentSpeed = 0;
 
     private bool flipped = false;
     private float move = 0f;
@@ -31,15 +33,13 @@ public class PlayerScript : MonoBehaviour, IEntity
     private bool onGround = false;
     private float slamVel = 0f;
     private float jumpVel = 0f;
-    [Range(0, 2)]public float acceleration = 1;
-    [Range(0, 2)]public float deacceleration = 1;
 
     [SerializeField] private Rigidbody2D RB;
     [SerializeField] private Transform GroundCheck;
     [SerializeField] private LayerMask GroundLayer;
-    [SerializeField] private PhysicsMaterial2D MaxFriction;
-    [SerializeField] private PhysicsMaterial2D ZeroFriction;
     [SerializeField] private BoxCollider2D BoxCollider;
+    [SerializeField] private Transform LeftCheck;
+    [SerializeField] private Transform RightCheck;
 
     public SpriteRenderer SpriteRenderer => GetComponent<SpriteRenderer>();
 
@@ -56,10 +56,20 @@ public class PlayerScript : MonoBehaviour, IEntity
         return Physics2D.OverlapBox(GroundCheck.position, new Vector2(1.95f, 0.5f), 0, GroundLayer);
     }
 
+    private bool isLeftClearForSlope()
+    {
+        return !Physics2D.OverlapBox(LeftCheck.position, new Vector2(1, 2.5f), 0, GroundLayer);
+    }
+
+    private bool isRightClearForSlope()
+    {
+        return !Physics2D.OverlapBox(RightCheck.position, new Vector2(1, 2.5f), 0, GroundLayer);
+    }
+
     private bool HorizontalSlopeCheck()
     {
-        RaycastHit2D Righthit = Physics2D.Raycast(GroundCheck.position, transform.right, 1.25f, GroundLayer);
-        RaycastHit2D Lefthit = Physics2D.Raycast(GroundCheck.position, -transform.right, 1.25f, GroundLayer);
+        RaycastHit2D Righthit = Physics2D.Raycast(GroundCheck.position, transform.right, 1.1f, GroundLayer);
+        RaycastHit2D Lefthit = Physics2D.Raycast(GroundCheck.position, -transform.right, 1.1f, GroundLayer);
 
         if (Righthit)
         {
@@ -78,43 +88,71 @@ public class PlayerScript : MonoBehaviour, IEntity
 
     private void Update()
     {
-        if(canMove){  
+        move = 0;
+        if (Input.GetAxisRaw("Horizontal") != 0)
+            move = Input.GetAxisRaw("Horizontal");
 
-            if(Input.GetAxisRaw("Horizontal") == Mathf.Sign(move))
-                move = Mathf.SmoothStep(move, Input.GetAxisRaw("Horizontal"), acceleration);
-            else 
-                move = Mathf.SmoothStep(move, Input.GetAxisRaw("Horizontal"), deacceleration);
-
-            if (Input.GetButtonDown("Jump") && (onGround || onSlope))
-            {
-                jumpVel = jumpingPower;
-                jump = true;
-            }
-            if (Input.GetButtonUp("Jump"))
-                jump = false;
-            if (Input.GetButtonDown("Vertical") && Input.GetAxis("Vertical") < 0)
-            {
-                slamVel = velocity.y;
-                slam = true;
-            }
-            if (Input.GetButtonUp("Vertical") && Input.GetAxis("Vertical") < 0)
-                slam = false;
+        if (Input.GetButtonDown("Jump") && (onGround || onSlope))
+        {
+            jumpVel = jumpingPower;
+            jump = true;
         }
-        else{
-            move = 0;
-            slam = false;
+        if (Input.GetButtonUp("Jump"))
             jump = false;
+        if (Input.GetButtonDown("Vertical") && Input.GetAxis("Vertical") < 0)
+        {
+            slamVel = velocity.y;
+            slam = true;
         }
+        if (Input.GetButtonUp("Vertical") && Input.GetAxis("Vertical") < 0)
+            slam = false;
         Camera.main.transform.position = new Vector3(transform.position.x, transform.position.y + camYOffset, -10);
     }
 
     private void FixedUpdate()
     {
-        Debug.DrawLine(GroundCheck.position, GroundCheck.position + new Vector3(1.25f, 0), Color.red);
-        Debug.DrawLine(GroundCheck.position, GroundCheck.position - new Vector3(1.25f, 0), Color.red);
-        Debug.DrawLine(new Vector2(GroundCheck.position.x + 1, GroundCheck.position.y), new Vector2(GroundCheck.position.x + 1, GroundCheck.position.y - .5f), Color.red);
-        Debug.DrawLine(new Vector2(GroundCheck.position.x - 1, GroundCheck.position.y), new Vector2(GroundCheck.position.x - 1, GroundCheck.position.y - .5f), Color.red);
+        Debug.DrawLine(GroundCheck.position, GroundCheck.position + new Vector3(1.1f, 0), Color.red);
+        Debug.DrawLine(GroundCheck.position, GroundCheck.position - new Vector3(1.1f, 0), Color.red);
 
+        acceleration = speed / 10f;
+
+        Debug.Log(move);
+        if (canMove)
+        {
+            if (move > 0)
+            {
+                if (speed > currentSpeed)
+                {
+                    currentSpeed += acceleration;
+                }
+                else
+                {
+                    currentSpeed -= acceleration;
+                }
+            }
+            else if (move < 0)
+            {
+                if (-speed < currentSpeed)
+                {
+                    currentSpeed -= acceleration;
+                }
+                else
+                {
+                    currentSpeed += acceleration;
+                }
+            }
+            else
+            {
+                if (currentSpeed < 0)
+                {
+                    currentSpeed += acceleration;
+                }
+                else if (currentSpeed > 0)
+                {
+                    currentSpeed -= acceleration;
+                }
+            }
+        }
         if (onSlope && onGround)
         {
             Debug.Log("onSlope");
@@ -136,13 +174,14 @@ public class PlayerScript : MonoBehaviour, IEntity
         }
 
         // left-right movement
-        if (onSlope && onGround && !jump)
+        if (onSlope && onGround && !jump && isRightClearForSlope() && isLeftClearForSlope())
         {
             Vector2 slopeNormalPerp = Vector2.Perpendicular(horizontalSlopeHit.normal).normalized;
             Debug.Log("x: " + slopeNormalPerp.x + "y: " + slopeNormalPerp.y);
-            velocity = new Vector2(move * speed * -slopeNormalPerp.x, move * speed * -slopeNormalPerp.y);
+
+            velocity = new Vector2(currentSpeed * -slopeNormalPerp.x, currentSpeed * -slopeNormalPerp.y);
         }
-        else velocity = new Vector2(move * speed, velocity.y);
+        else velocity = new Vector2(currentSpeed, velocity.y);
 
         // jump-flight code
         if (jump)
