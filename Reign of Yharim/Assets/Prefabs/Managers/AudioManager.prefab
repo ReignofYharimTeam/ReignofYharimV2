@@ -1,0 +1,262 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4394949819944983038
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8604778431027719099}
+  - component: {fileID: 5443688961647660514}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8604778431027719099
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4394949819944983038}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3443062908745857343}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5443688961647660514
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4394949819944983038}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c692914b82cbb6541afdd33a09562369, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  musicVolume: 1
+  SFXVolume: 1
+  musicPaused: 0
+--- !u!1 &8067580399861413783
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3443062908745857343}
+  - component: {fileID: 7946568251956325352}
+  m_Layer: 0
+  m_Name: FMODEvents
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3443062908745857343
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8067580399861413783}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8604778431027719099}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7946568251956325352
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8067580399861413783}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11496f807542cc44ba6f8057318df93f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  DemonshadeEnrage:
+    Guid:
+      Data1: -974640213
+      Data2: 1268750061
+      Data3: -1599287114
+      Data4: -2051474363
+    Path: event:/SFX/Player/DemonshadeEnrage
+  DefenseHit:
+    Guid:
+      Data1: 937102872
+      Data2: 1263561464
+      Data3: -366506562
+      Data4: -1189691460
+    Path: event:/SFX/Player/DefenseHit
+  fireinthehole:
+    Guid:
+      Data1: -1516879977
+      Data2: 1165458962
+      Data3: -822618235
+      Data4: -1974223429
+    Path: event:/SFX/Player/fireinthehole
+  PlayerHit1:
+    Guid:
+      Data1: -97338569
+      Data2: 1222012589
+      Data3: -1652499271
+      Data4: -349325108
+    Path: event:/SFX/Player/PlayerHit1
+  PlayerHit2:
+    Guid:
+      Data1: -1587935301
+      Data2: 1269782090
+      Data3: 901712546
+      Data4: -641304180
+    Path: event:/SFX/Player/PlayerHit2
+  PlayerHit3:
+    Guid:
+      Data1: 480632379
+      Data2: 1139174722
+      Data3: -1279157596
+      Data4: 722518617
+    Path: event:/SFX/Player/PlayerHit3
+  WaterAmbience:
+    Guid:
+      Data1: 873056432
+      Data2: 1094511078
+      Data3: 1114249150
+      Data4: 1963203578
+    Path: event:/SFX/Ambience/Underwater
+  LavaAmbience:
+    Guid:
+      Data1: 1088057244
+      Data2: 1193497821
+      Data3: -252216143
+      Data4: -1713050625
+    Path: event:/SFX/Ambience/Lava
+  _055Roar:
+    Guid:
+      Data1: 76780108
+      Data2: 1231301446
+      Data3: 2049251469
+      Data4: -1564337529
+    Path: event:/SFX/Menus/055Roar
+  TitleClick:
+    Guid:
+      Data1: -781007299
+      Data2: 1103923496
+      Data3: 2126583977
+      Data4: -397680669
+    Path: event:/SFX/Menus/TitleClick
+  TitleHover:
+    Guid:
+      Data1: -1613839606
+      Data2: 1250169553
+      Data3: 1583251902
+      Data4: -1788466678
+    Path: event:/SFX/Menus/TitleHover
+  WaterEnter:
+    Guid:
+      Data1: 1445033912
+      Data2: 1247880177
+      Data3: -652630645
+      Data4: -344261149
+    Path: event:/SFX/WaterEnter
+  WaterExit:
+    Guid:
+      Data1: 1912501817
+      Data2: 1275358002
+      Data3: -2000750195
+      Data4: -499965056
+    Path: event:/SFX/WaterExit
+  WulfrumMother:
+    Guid:
+      Data1: -942517861
+      Data2: 1222658169
+      Data3: -95524704
+      Data4: 1515967891
+    Path: event:/Music/Bosses/TheFabrication
+  Day1:
+    Guid:
+      Data1: -2049955358
+      Data2: 1341340651
+      Data3: 447516320
+      Data4: -1521750869
+    Path: event:/Music/Biomes/LegendStrife1
+  Day2:
+    Guid:
+      Data1: 1773737711
+      Data2: 1261301897
+      Data3: 2002425774
+      Data4: -110733215
+    Path: event:/Music/Biomes/LegendStrife2
+  Day3:
+    Guid:
+      Data1: -1690346599
+      Data2: 1327267307
+      Data3: 1164810390
+      Data4: 376066204
+    Path: event:/Music/Biomes/LegendStrife3
+  Day4:
+    Guid:
+      Data1: -579076166
+      Data2: 1202230493
+      Data3: -1062187635
+      Data4: 145595881
+    Path: event:/Music/Biomes/LegendStrife4
+  Night:
+    Guid:
+      Data1: 743056841
+      Data2: 1327956284
+      Data3: -2037665389
+      Data4: -1323342609
+    Path: event:/Music/Biomes/LazeoftheSky
+  Tundra:
+    Guid:
+      Data1: -779648244
+      Data2: 1324155235
+      Data3: -1154295389
+      Data4: -599443714
+    Path: event:/Music/Biomes/FrozenOver
+  TundraUnderground:
+    Guid:
+      Data1: -1474483790
+      Data2: 1131396894
+      Data3: 1533122746
+      Data4: -657483296
+    Path: event:/Music/Biomes/InsidetheGlaciers
+  Title:
+    Guid:
+      Data1: 2000118566
+      Data2: 1304468088
+      Data3: 90891170
+      Data4: 1274298878
+    Path: event:/Music/Other/TaleofaCruelWorld
+  Credits:
+    Guid:
+      Data1: 1351435452
+      Data2: 1327565831
+      Data3: -697934159
+      Data4: -1562450359
+    Path: event:/Music/Other/MemoryofaCruelWorld
+  FullDay:
+    Guid:
+      Data1: -398687929
+      Data2: 1257171541
+      Data3: 2024989350
+      Data4: 1698125847
+    Path: event:/Music/Other/Extras/LegendStrife
