@@ -1408,7 +1408,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_AssetsPPU: 8
   m_RefResolutionX: 160
-  m_RefResolutionY: 160
+  m_RefResolutionY: 185
   m_UpscaleRT: 0
   m_PixelSnapping: 0
   m_CropFrameX: 0
@@ -105634,15 +105634,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe6a795fd7ef5044ebb8adfd77c8ecf8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 5
-  jumpingPower: 10
-  jumpTime: 20
+  speed: 10
+  jumpingPower: 15
+  jumpTime: 12
   health: 100
   flightTime: 500
-  slamSpeed: 20
+  slamSpeed: 25
   camYOffset: 4
-  gravityf: 75
-  terminalVel: 15
+  gravityf: 100
+  terminalVel: 30
   wings: 0
   RB: {fileID: 2130318005}
   GroundCheck: {fileID: 1257932783}
