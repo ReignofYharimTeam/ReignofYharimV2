@@ -22,9 +22,9 @@ public class Lighting : MonoBehaviour
 
 	void Update() // most of this is based off the old system, but this is easy to understand and can be changed later
 	{
-		int count = Time.instance.count;
+		int count = WorldTime.instance.count;
 		// formula is (count-start)/(end-start)
-		bool day = Time.instance.day;
+		bool day = WorldTime.instance.day;
 
 		if (!day)
 		{

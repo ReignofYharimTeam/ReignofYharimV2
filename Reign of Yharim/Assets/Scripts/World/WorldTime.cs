@@ -2,9 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Time : MonoBehaviour
+public class WorldTime : MonoBehaviour
 {
-	public static Time instance;
+	public static WorldTime instance;
 	public int count = 270;
 	public bool day = true;
 
