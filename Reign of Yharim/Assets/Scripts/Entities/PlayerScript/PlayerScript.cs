@@ -2,6 +2,12 @@ using UnityEngine;
 
 public class PlayerScript : MonoBehaviour, IEntity
 {
+    public Vector2 velocity
+    {
+        get => RB.velocity;
+        set => RB.velocity = value;
+    }
+    public bool canMove;
     public float speed = 5f;
     public float jumpingPower = 16f;
     public int jumpTime = 50;
@@ -25,6 +31,8 @@ public class PlayerScript : MonoBehaviour, IEntity
     private bool onGround = false;
     private float slamVel = 0f;
     private float jumpVel = 0f;
+    [Range(0, 2)]public float acceleration = 1;
+    [Range(0, 2)]public float deacceleration = 1;
 
     [SerializeField] private Rigidbody2D RB;
     [SerializeField] private Transform GroundCheck;
@@ -70,23 +78,33 @@ public class PlayerScript : MonoBehaviour, IEntity
 
     private void Update()
     {
-        move = Input.GetAxis("Horizontal");
+        if(canMove){  
 
-        if ((Input.GetButtonDown("Jump") && onGround) || (Input.GetButtonDown("Jump") && onSlope))
-        {
-            jumpVel = jumpingPower;
-            jump = true;
+            if(Input.GetAxisRaw("Horizontal") == Mathf.Sign(move))
+                move = Mathf.SmoothStep(move, Input.GetAxisRaw("Horizontal"), acceleration);
+            else 
+                move = Mathf.SmoothStep(move, Input.GetAxisRaw("Horizontal"), deacceleration);
+
+            if (Input.GetButtonDown("Jump") && (onGround || onSlope))
+            {
+                jumpVel = jumpingPower;
+                jump = true;
+            }
+            if (Input.GetButtonUp("Jump"))
+                jump = false;
+            if (Input.GetButtonDown("Vertical") && Input.GetAxis("Vertical") < 0)
+            {
+                slamVel = velocity.y;
+                slam = true;
+            }
+            if (Input.GetButtonUp("Vertical") && Input.GetAxis("Vertical") < 0)
+                slam = false;
         }
-        if (Input.GetButtonUp("Jump"))
-            jump = false;
-        if (Input.GetButtonDown("Vertical") && Input.GetAxis("Vertical") < 0)
-        {
-            slamVel = RB.velocity.y;
-            slam = true;
-        }
-        if (Input.GetButtonUp("Vertical") && Input.GetAxis("Vertical") < 0)
+        else{
+            move = 0;
             slam = false;
-
+            jump = false;
+        }
         Camera.main.transform.position = new Vector3(transform.position.x, transform.position.y + camYOffset, -10);
     }
 
@@ -100,7 +118,7 @@ public class PlayerScript : MonoBehaviour, IEntity
         if (onSlope && onGround)
         {
             Debug.Log("onSlope");
-            RB.velocity = Vector2.zero;
+            velocity = Vector2.zero;
             if (!HorizontalSlopeCheck())
             {
                 RB.position = new Vector2(RB.position.x, GroundCheck.position.y + 1.46f);
@@ -122,9 +140,9 @@ public class PlayerScript : MonoBehaviour, IEntity
         {
             Vector2 slopeNormalPerp = Vector2.Perpendicular(horizontalSlopeHit.normal).normalized;
             Debug.Log("x: " + slopeNormalPerp.x + "y: " + slopeNormalPerp.y);
-            RB.velocity = new Vector2(move * speed * -slopeNormalPerp.x, move * speed * -slopeNormalPerp.y);
+            velocity = new Vector2(move * speed * -slopeNormalPerp.x, move * speed * -slopeNormalPerp.y);
         }
-        else RB.velocity = new Vector2(move * speed, RB.velocity.y);
+        else velocity = new Vector2(move * speed, velocity.y);
 
         // jump-flight code
         if (jump)
@@ -139,7 +157,7 @@ public class PlayerScript : MonoBehaviour, IEntity
             else
             if (jump && _jumpTime > 0)
             {
-                RB.velocity = new Vector2(RB.velocity.x, jumpVel);
+                velocity = new Vector2(velocity.x, jumpVel);
 
                 _jumpTime--;
                 if (_jumpTime <= 0)
@@ -152,15 +170,15 @@ public class PlayerScript : MonoBehaviour, IEntity
         {
             if (slamVel > -slamSpeed)
                 slamVel -= slamSpeed / 10f;
-            RB.velocity = new Vector2(RB.velocity.x, slamVel);
+            velocity = new Vector2(velocity.x, slamVel);
         }
 
         // gravity
-        if (RB.velocity.y > -terminalVel && !onSlope && !jump)
-            RB.velocity = new Vector2(RB.velocity.x, RB.velocity.y - gravityf * (Time.fixedDeltaTime / 2));
-        if (RB.velocity.y < -terminalVel && !slam && !jump)
+        if (velocity.y > -terminalVel && !onSlope && !jump)
+            velocity = new Vector2(velocity.x, velocity.y - gravityf * (Time.fixedDeltaTime / 2));
+        if (velocity.y < -terminalVel && !slam && !jump)
         {
-            RB.velocity = new Vector2(RB.velocity.x, -terminalVel);
+            velocity = new Vector2(velocity.x, -terminalVel);
         }
     }
 }
