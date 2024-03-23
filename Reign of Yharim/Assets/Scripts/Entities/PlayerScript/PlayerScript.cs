@@ -119,45 +119,19 @@ public class PlayerScript : MonoBehaviour, IEntity
         Debug.DrawLine(GroundCheck.position, GroundCheck.position + new Vector3(1.1f, 0), Color.red);
         Debug.DrawLine(GroundCheck.position, GroundCheck.position - new Vector3(1.1f, 0), Color.red);
 
-        acceleration = speed / 10f;
+        acceleration = speed / 15f;
 
         Debug.Log(move);
         if (canMove)
         {
             if (move > 0)
-            {
-                if (speed > currentSpeed)
-                {
-                    currentSpeed += acceleration;
-                }
-                else
-                {
-                    currentSpeed -= acceleration;
-                }
-            }
+                currentSpeed = Mathf.MoveTowards(currentSpeed, speed, acceleration);
             else if (move < 0)
-            {
-                if (-speed < currentSpeed)
-                {
-                    currentSpeed -= acceleration;
-                }
-                else
-                {
-                    currentSpeed += acceleration;
-                }
-            }
+                currentSpeed = Mathf.MoveTowards(currentSpeed, -speed, acceleration);
             else
-            {
-                if (currentSpeed < 0)
-                {
-                    currentSpeed += acceleration;
-                }
-                else if (currentSpeed > 0)
-                {
-                    currentSpeed -= acceleration;
-                }
-            }
+                currentSpeed = Mathf.MoveTowards(currentSpeed, 0, acceleration);
         }
+
         if (onSlope && onGround)
         {
             Debug.Log("onSlope");
@@ -189,7 +163,7 @@ public class PlayerScript : MonoBehaviour, IEntity
         else velocity = new Vector2(currentSpeed, velocity.y);
 
         // jump-flight code
-        if (jump)
+        if (jump && canMove)
         {
             if (wings && _flightTime > 0)
             {
