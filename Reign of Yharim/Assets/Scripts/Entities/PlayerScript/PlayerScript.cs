@@ -15,6 +15,8 @@ public class PlayerScript : MonoBehaviour, IEntity
     public int flightTime = 5;
     public float slamSpeed = 15f;
     public float camYOffset = 4;
+    public bool camFollowX = true;
+    public bool camFollowY = true;
     public float gravityf = 8f;
     public float terminalVel = 8f;
     public bool wings = false;
@@ -106,7 +108,10 @@ public class PlayerScript : MonoBehaviour, IEntity
         }
         if (Input.GetButtonUp("Vertical") && Input.GetAxis("Vertical") < 0)
             slam = false;
-        Camera.main.transform.position = new Vector3(transform.position.x, transform.position.y + camYOffset, -10);
+        if (camFollowX)
+            Camera.main.transform.position = new Vector3 (transform.position.x, Camera.main.transform.position.y, -10);
+        if (camFollowY)
+            Camera.main.transform.position = new Vector3(Camera.main.transform.position.x, transform.position.y + camYOffset, -10);
     }
 
     private void FixedUpdate()
