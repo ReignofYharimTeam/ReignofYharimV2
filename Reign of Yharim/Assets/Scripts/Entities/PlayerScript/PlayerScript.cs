@@ -4,6 +4,7 @@ public class PlayerScript : MonoBehaviour, IEntity
 {
     public float speed = 5f;
     public float jumpingPower = 16f;
+    public int jumpTime = 50;
     public int health = 100;
     public int flightTime = 5;
     public float slamSpeed = 15f;
@@ -17,9 +18,11 @@ public class PlayerScript : MonoBehaviour, IEntity
     private bool jump = false;
     private bool slam = false;
     private int _flightTime;
+    private int _jumpTime;
     private RaycastHit2D horizontalSlopeHit;
     private readonly float MAX_ANGLE = 50f;
     private bool onSlope = false;
+    private bool onGround = false;
     private float slamVel = 0f;
     private float jumpVel = 0f;
 
@@ -28,37 +31,39 @@ public class PlayerScript : MonoBehaviour, IEntity
     [SerializeField] private LayerMask GroundLayer;
     [SerializeField] private PhysicsMaterial2D MaxFriction;
     [SerializeField] private PhysicsMaterial2D ZeroFriction;
+    [SerializeField] private BoxCollider2D BoxCollider;
 
     public SpriteRenderer SpriteRenderer => GetComponent<SpriteRenderer>();
 
     private void Start()
     {
         _flightTime = flightTime;
+        _jumpTime = jumpTime;
     }
 
     public void AI(float DeltaTime) { /**/ }
 
-    private bool isGrounded()
+    private bool isGroundededCheck()
     {
-        return Physics2D.OverlapCapsule(GroundCheck.position, new Vector2(1f, 0.1f), CapsuleDirection2D.Horizontal, 0, GroundLayer);
+        return Physics2D.OverlapBox(GroundCheck.position, new Vector2(1.95f, 0.5f), 0, GroundLayer);
     }
 
     private bool HorizontalSlopeCheck()
     {
-        RaycastHit2D Righthit = Physics2D.Raycast(GroundCheck.position + new Vector3(0, 0), transform.right, 0.55f, GroundLayer);
-        RaycastHit2D Lefthit = Physics2D.Raycast(GroundCheck.position + new Vector3(0, 0), -transform.right, 0.55f, GroundLayer);
+        RaycastHit2D Righthit = Physics2D.Raycast(GroundCheck.position, transform.right, 1.25f, GroundLayer);
+        RaycastHit2D Lefthit = Physics2D.Raycast(GroundCheck.position, -transform.right, 1.25f, GroundLayer);
 
         if (Righthit)
         {
             horizontalSlopeHit = Righthit;
             if (Vector2.Angle(Righthit.normal, Vector2.up) < MAX_ANGLE)
-                return true;
+                return isGroundededCheck();
         }
         else if (Lefthit)
         {
             horizontalSlopeHit = Lefthit;
             if (Vector2.Angle(Lefthit.normal, Vector2.up) < MAX_ANGLE)
-                return true;
+                return isGroundededCheck();
         }
         return false;
     }
@@ -66,11 +71,8 @@ public class PlayerScript : MonoBehaviour, IEntity
     private void Update()
     {
         move = Input.GetAxis("Horizontal");
-        bool grounded = isGrounded();
 
-        if (grounded)
-            _flightTime = flightTime;
-        if (Input.GetButtonDown("Jump") && grounded)
+        if ((Input.GetButtonDown("Jump") && onGround) || (Input.GetButtonDown("Jump") && onSlope))
         {
             jumpVel = jumpingPower;
             jump = true;
@@ -90,25 +92,36 @@ public class PlayerScript : MonoBehaviour, IEntity
 
     private void FixedUpdate()
     {
-        Debug.DrawLine(GroundCheck.position + new Vector3(0, 0f), GroundCheck.position + new Vector3(0.55f, 0), Color.red);
-        Debug.DrawLine(GroundCheck.position + new Vector3(0, 0f), GroundCheck.position + new Vector3(-0.55f, 0), Color.red);
+        Debug.DrawLine(GroundCheck.position, GroundCheck.position + new Vector3(1.25f, 0), Color.red);
+        Debug.DrawLine(GroundCheck.position, GroundCheck.position - new Vector3(1.25f, 0), Color.red);
+        Debug.DrawLine(new Vector2(GroundCheck.position.x + 1, GroundCheck.position.y), new Vector2(GroundCheck.position.x + 1, GroundCheck.position.y - .5f), Color.red);
+        Debug.DrawLine(new Vector2(GroundCheck.position.x - 1, GroundCheck.position.y), new Vector2(GroundCheck.position.x - 1, GroundCheck.position.y - .5f), Color.red);
 
-        if (onSlope)
+        if (onSlope && onGround)
         {
-            RB.velocity = new Vector2(RB.velocity.x, 0);
-            onSlope = false;
+            Debug.Log("onSlope");
+            RB.velocity = Vector2.zero;
             if (!HorizontalSlopeCheck())
             {
-                RB.position = new Vector2(RB.position.x, horizontalSlopeHit.point.y + 1.77475f);
+                RB.position = new Vector2(RB.position.x, GroundCheck.position.y + 1.46f);
+                Debug.Log("leftSlope");
             }
         }
 
-        // left-right movement
-        if (HorizontalSlopeCheck() && !jump)
+        onSlope = HorizontalSlopeCheck();
+        onGround = isGroundededCheck();
+
+        if (onGround || onSlope)
         {
-            onSlope = true;
-            Debug.Log("HorizontalSlope");
+            _flightTime = flightTime;
+            _jumpTime = jumpTime;
+        }
+
+        // left-right movement
+        if (onSlope && onGround && !jump)
+        {
             Vector2 slopeNormalPerp = Vector2.Perpendicular(horizontalSlopeHit.normal).normalized;
+            Debug.Log("x: " + slopeNormalPerp.x + "y: " + slopeNormalPerp.y);
             RB.velocity = new Vector2(move * speed * -slopeNormalPerp.x, move * speed * -slopeNormalPerp.y);
         }
         else RB.velocity = new Vector2(move * speed, RB.velocity.y);
@@ -124,14 +137,12 @@ public class PlayerScript : MonoBehaviour, IEntity
                     jump = false;
             }
             else
-            if (jump && _flightTime > 0)
+            if (jump && _jumpTime > 0)
             {
                 RB.velocity = new Vector2(RB.velocity.x, jumpVel);
 
-                if (jumpVel > terminalVel / 2)
-                {
-                    jumpVel -= jumpingPower / flightTime;
-                } else
+                _jumpTime--;
+                if (_jumpTime <= 0)
                     jump = false;
             }
         }
@@ -145,9 +156,9 @@ public class PlayerScript : MonoBehaviour, IEntity
         }
 
         // gravity
-        if (RB.velocity.y > -terminalVel && !onSlope)
+        if (RB.velocity.y > -terminalVel && !onSlope && !jump)
             RB.velocity = new Vector2(RB.velocity.x, RB.velocity.y - gravityf * (Time.fixedDeltaTime / 2));
-        if (RB.velocity.y < -terminalVel && !slam)
+        if (RB.velocity.y < -terminalVel && !slam && !jump)
         {
             RB.velocity = new Vector2(RB.velocity.x, -terminalVel);
         }
