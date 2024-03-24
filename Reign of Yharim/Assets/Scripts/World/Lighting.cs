@@ -7,17 +7,10 @@ public class Lighting : MonoBehaviour
 {
 	private Light2D lighting;
 	public float maxLight = 1f, minLight = 0.1f;
-	public static Lighting instance;
 
 	void Start()
 	{
 		lighting = GetComponent<Light2D>();
-		
-        if (instance != null)
-		{
-			Debug.LogError($"Found more than one {this.name} script loaded");
-		}
-		instance = this;
 	}
 
 	void Update() // most of this is based off the old system, but this is easy to understand and can be changed later
