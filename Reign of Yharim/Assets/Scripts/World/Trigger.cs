@@ -30,7 +30,7 @@ public class Trigger : MonoBehaviour
 
 	public void Load()
 	{
-		if (triggerType == TriggerType.BiomeLoading || triggerType == TriggerType.ArenaLoading || triggerType == TriggerType.EventStarter)
+		if ((triggerType == TriggerType.BiomeLoading || triggerType == TriggerType.ArenaLoading || triggerType == TriggerType.EventStarter) && sceneToLoad != null)
 		{
 			Debug.Log($"Loading {sceneToLoad.name}");
 			bool sceneloaded = false;
@@ -56,7 +56,7 @@ public class Trigger : MonoBehaviour
 	
 	public void Unload()
 	{
-		if (triggerType == TriggerType.BiomeLoading || triggerType == TriggerType.ArenaLoading || triggerType == TriggerType.EventStarter)
+		if ((triggerType == TriggerType.BiomeLoading || triggerType == TriggerType.ArenaLoading || triggerType == TriggerType.EventStarter) && sceneToUnload != null)
 		{
 			Debug.Log($"Unloading {sceneToUnload.name}");
 			for (int j = 0; j < SceneManager.sceneCount; j++)
@@ -79,13 +79,19 @@ public class Trigger : MonoBehaviour
 	public void TriggerEnter2D(Collider2D collision)
 	{
 		if (triggerType == TriggerType.ObjectToggling)
+		{
 			ToggleObj();
+		}
+		Unload();
+		Load();
 	}
 
 	public void TriggerExit2D(Collider2D collision)
 	{
 		if (triggerType == TriggerType.ObjectToggling)
+		{
 			ToggleObj();
+		}
 	}
 
 	public void TriggerStay2D(Collider2D collision) {}
