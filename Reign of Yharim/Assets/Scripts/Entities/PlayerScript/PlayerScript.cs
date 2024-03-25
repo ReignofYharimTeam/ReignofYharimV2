@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class PlayerScript : MonoBehaviour, IEntity
 {
+    public static PlayerScript instance;
     public Vector2 velocity
     {
         get => RB.velocity;
@@ -47,6 +48,11 @@ public class PlayerScript : MonoBehaviour, IEntity
 
     private void Start()
     {
+		if (instance != null)
+		{
+			Debug.LogError($"Found more than one {this.name} script loaded");
+		}
+		instance = this;
         _flightTime = flightTime;
         _jumpTime = jumpTime;
     }
