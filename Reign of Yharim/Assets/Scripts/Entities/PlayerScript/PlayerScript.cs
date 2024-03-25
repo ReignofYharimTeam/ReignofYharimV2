@@ -22,8 +22,8 @@ public class PlayerScript : MonoBehaviour, IEntity
     public bool wings = false;
     public float acceleration = 0;
     public float currentSpeed = 0;
+    public bool flipped = false;
 
-    private bool flipped = false;
     private float move = 0f;
     private bool jump = false;
     private bool slam = false;
@@ -125,9 +125,15 @@ public class PlayerScript : MonoBehaviour, IEntity
         if (canMove)
         {
             if (move > 0)
+            {
                 currentSpeed = Mathf.MoveTowards(currentSpeed, speed, acceleration);
+                flipped = false;
+            }
             else if (move < 0)
+            {
                 currentSpeed = Mathf.MoveTowards(currentSpeed, -speed, acceleration);
+                flipped = true;
+            }
             else
                 currentSpeed = Mathf.MoveTowards(currentSpeed, 0, acceleration);
         }
