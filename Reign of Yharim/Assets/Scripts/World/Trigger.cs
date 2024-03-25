@@ -23,7 +23,7 @@ using UnityEditor;
 public class Trigger : MonoBehaviour
 {
 	public TriggerType triggerType;
-	public BoxCollider2D boxCollider;
+	public Collider2D collider2d;
 	public SceneAsset sceneToLoad, sceneToUnload;
 	public GameObject objectToToggle;
 	public Vector3 newPlayerPos;
@@ -73,18 +73,20 @@ public class Trigger : MonoBehaviour
 
 	public void ToggleObj()
 	{
-		objectToToggle.SetActive(objectToToggle.activeSelf);
+		objectToToggle.SetActive(!objectToToggle.activeSelf);
 	}
 
-	public void OnTriggerEnter2D(Collider collision) 
+	public void TriggerEnter2D(Collider2D collision)
 	{
 		if (triggerType == TriggerType.ObjectToggling)
 			ToggleObj();
 	}
 
-	public void OnTriggerExit2D(Collider collision) 
+	public void TriggerExit2D(Collider2D collision)
 	{
 		if (triggerType == TriggerType.ObjectToggling)
 			ToggleObj();
 	}
+
+	public void TriggerStay2D(Collider2D collision) {}
 }

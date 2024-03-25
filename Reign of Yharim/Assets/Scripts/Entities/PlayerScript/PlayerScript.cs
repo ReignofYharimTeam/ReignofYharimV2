@@ -231,4 +231,21 @@ public class PlayerScript : MonoBehaviour, IEntity
             velocity = new Vector2(velocity.x, -terminalVel);
         }
     }
+    public void OnTriggerEnter2D(Collider2D collision)
+	{
+		if (collision.gameObject.TryGetComponent<Trigger>(out Trigger trig))
+			trig.TriggerEnter2D(collision);
+	}
+
+	public void OnTriggerExit2D(Collider2D collision)
+	{
+		if (collision.gameObject.TryGetComponent<Trigger>(out Trigger trig))
+			trig.TriggerExit2D(collision);
+	}
+    
+    public void OnTriggerStay2D(Collider2D collision)
+	{
+		if (collision.gameObject.TryGetComponent<Trigger>(out Trigger trig))
+			trig.TriggerStay2D(collision);
+	}
 }
