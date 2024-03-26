@@ -134,7 +134,7 @@ GameObject:
   - component: {fileID: 65226973}
   - component: {fileID: 65226972}
   m_Layer: 0
-  m_Name: Time
+  m_Name: World
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -154,6 +154,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   count: 270
   day: 1
+  wasDay: 0
+  showSun: 1
+  dayBg: {r: 0, g: 0, b: 0, a: 0}
+  nightbg: {r: 0, g: 0, b: 0, a: 0}
+  cam: {fileID: 1410809685}
 --- !u!4 &65226973
 Transform:
   m_ObjectHideFlags: 0

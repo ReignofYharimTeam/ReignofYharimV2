@@ -20,6 +20,7 @@ public class AudioManager : MonoBehaviour
 	private Bus musicBus; // the music group set in the mixer
 	private Bus SFXBus; // the sfx group set in the mixer
 	public EventInstance mainTheme, forestTheme;
+	public string currentTheme;
 
 	private void Awake()
 	{
@@ -33,6 +34,7 @@ public class AudioManager : MonoBehaviour
 		forestTheme.start();
 		forestTheme.setVolume(0f);
 		mainTheme = CreateEventInstance(FMODEvents.instance.Credits);
+		currentTheme = FMODEvents.instance.Credits.Path.Replace("event:/", "");
 		mainTheme.start();
 		mainTheme.setVolume(0f);
 
@@ -93,10 +95,10 @@ public class AudioManager : MonoBehaviour
 			forestTheme.getVolume(out forvol); // get the forest theme volume
 		}
 		forestTheme.setVolume(0f); // if it is almost muted, then just set it to 0; this avoids a previous error caused by it going below zero volume
-		mainTheme.setVolume(1f);
+		mainTheme.setVolume(1f); // make sure the volume isnt 0 for some reason
 		mainTheme = CreateEventInstance(eventReference); // set the new main theme
 		mainTheme.start(); // play the new main theme
-		
+		currentTheme = eventReference.Path.Replace("event:/", "");
 	}
 
 	public void PlayForestTheme(EventReference eventReference)
@@ -111,6 +113,7 @@ public class AudioManager : MonoBehaviour
 		forestTheme.setVolume(1f); // make sure its not too loud
 		forestTheme = CreateEventInstance(eventReference); // set the new forest theme
 		forestTheme.start(); // start it
+		currentTheme = eventReference.Path.Replace("event:/", "");
 	}
 
 	public bool soundPaused = false;

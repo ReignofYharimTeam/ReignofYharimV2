@@ -20,10 +20,9 @@ using UnityEditor;
 	BossFight
 }
 
-public class Trigger : MonoBehaviour
+public class EventTrigger : MonoBehaviour
 {
 	public TriggerType triggerType;
-	public Collider2D collider2d;
 	public SceneAsset sceneToLoad, sceneToUnload;
 	public GameObject objectToToggle;
 	public Vector3 newPlayerPos;
@@ -76,9 +75,9 @@ public class Trigger : MonoBehaviour
 		objectToToggle.SetActive(!objectToToggle.activeSelf);
 	}
 
-	public void TriggerEnter2D(Collider2D collision)
+	public void TriggerEnter(Collider2D collision)
 	{
-		if (triggerType == TriggerType.ObjectToggling)
+		if (collision.gameObject == gameObject && triggerType == TriggerType.ObjectToggling)
 		{
 			ToggleObj();
 		}
@@ -86,13 +85,23 @@ public class Trigger : MonoBehaviour
 		Load();
 	}
 
-	public void TriggerExit2D(Collider2D collision)
+	public void TriggerExit(Collider2D collision)
 	{
-		if (triggerType == TriggerType.ObjectToggling)
+		if (collision.gameObject == gameObject && triggerType == TriggerType.ObjectToggling)
 		{
 			ToggleObj();
 		}
 	}
 
-	public void TriggerStay2D(Collider2D collision) {}
+	public void TriggerStay(Collider2D collision) 
+	{
+		if (collision.gameObject == gameObject && triggerType == TriggerType.BiomeDetection)	
+		{	
+			int index = gameObject.scene.name.IndexOf("_");
+			if (index >= 0)
+			{
+				BiomeSystem.instance.currentBiome = gameObject.scene.name.Substring(0, index); // cuts everything past the first _ from the scene name to become the biome name, same as the old system
+			}
+		}
+	}
 }

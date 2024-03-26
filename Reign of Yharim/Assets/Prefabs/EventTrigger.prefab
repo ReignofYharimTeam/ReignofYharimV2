@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 1295344292276676378}
   - component: {fileID: -6609522119583081674}
   m_Layer: 0
-  m_Name: Trigger
+  m_Name: EventTrigger
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -46,7 +46,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   triggerType: 1
-  collider2d: {fileID: -6609522119583081674}
   sceneToLoad: {fileID: 0}
   sceneToUnload: {fileID: 0}
   objectToToggle: {fileID: 0}
