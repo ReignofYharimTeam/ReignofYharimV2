@@ -26,6 +26,7 @@ public class EventTrigger : MonoBehaviour
 	public SceneAsset sceneToLoad, sceneToUnload;
 	public GameObject objectToToggle;
 	public Vector3 newPlayerPos;
+	public bool toggleOnExit = true;
 
 	public void Load()
 	{
@@ -70,16 +71,16 @@ public class EventTrigger : MonoBehaviour
 		}
 	}
 
-	public void ToggleObj()
+	public void ToggleObj(bool toggle)
 	{
-		objectToToggle.SetActive(!objectToToggle.activeSelf);
+		objectToToggle.SetActive(toggle);
 	}
 
 	public void TriggerEnter(Collider2D collision)
 	{
-		if (collision.gameObject == gameObject && triggerType == TriggerType.ObjectToggling)
+		if (triggerType == TriggerType.ObjectToggling)
 		{
-			ToggleObj();
+			ToggleObj(false);
 		}
 		Unload();
 		Load();
@@ -87,16 +88,16 @@ public class EventTrigger : MonoBehaviour
 
 	public void TriggerExit(Collider2D collision)
 	{
-		if (collision.gameObject == gameObject && triggerType == TriggerType.ObjectToggling)
+		if (triggerType == TriggerType.ObjectToggling && toggleOnExit)
 		{
-			ToggleObj();
+			ToggleObj(true);
 		}
 	}
 
 	public void TriggerStay(Collider2D collision) 
 	{
-		if (collision.gameObject == gameObject && triggerType == TriggerType.BiomeDetection)	
-		{	
+		if (triggerType == TriggerType.BiomeDetection)	
+		{
 			int index = gameObject.scene.name.IndexOf("_");
 			if (index >= 0)
 			{

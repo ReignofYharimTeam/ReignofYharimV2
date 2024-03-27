@@ -3579,7 +3579,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 0
-      m_TileSpriteIndex: 20
+      m_TileSpriteIndex: 36
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -16472,8 +16472,8 @@ Tilemap:
     m_Data: {fileID: 139287762, guid: 7b12ad8eea89d0c428b1a1bcc533dcf1, type: 3}
   - m_RefCount: 44
     m_Data: {fileID: 1732285739, guid: 7b12ad8eea89d0c428b1a1bcc533dcf1, type: 3}
-  - m_RefCount: 1
-    m_Data: {fileID: -191814081, guid: 7b12ad8eea89d0c428b1a1bcc533dcf1, type: 3}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
   - m_RefCount: 0
     m_Data: {fileID: 0}
   - m_RefCount: 56
@@ -16504,8 +16504,8 @@ Tilemap:
     m_Data: {fileID: -117765299, guid: 7b12ad8eea89d0c428b1a1bcc533dcf1, type: 3}
   - m_RefCount: 4
     m_Data: {fileID: -701158491, guid: e578948d7298c824294ce855ac45303b, type: 3}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
+  - m_RefCount: 1
+    m_Data: {fileID: -191814081, guid: 7b12ad8eea89d0c428b1a1bcc533dcf1, type: 3}
   - m_RefCount: 1
     m_Data: {fileID: -1282145740, guid: e578948d7298c824294ce855ac45303b, type: 3}
   - m_RefCount: 21
@@ -28809,6 +28809,10 @@ PrefabInstance:
       propertyPath: m_Offset.y
       value: 59.90648
       objectReference: {fileID: 0}
+    - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
+      propertyPath: triggerType
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 6645631490065586296, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: m_Name
       value: Biome
@@ -29138,7 +29142,7 @@ MonoBehaviour:
   m_BlendStyleIndex: 0
   m_FalloffIntensity: 0.5
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 0.01
+  m_Intensity: 0.005
   m_LightVolumeIntensity: 1
   m_LightVolumeIntensityEnabled: 0
   m_ApplyToSortingLayers: 00000000
@@ -29238,8 +29242,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: -104.4729, y: 39.495, z: 0}
-    m_Extent: {x: 1070.8933, y: 51.8921, z: 0}
+    m_Center: {x: -104.460815, y: 39.4968, z: 0}
+    m_Extent: {x: 1070.8928, y: 51.892002, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0

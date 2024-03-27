@@ -103,6 +103,7 @@ public class AudioManager : MonoBehaviour
 
 	public void PlayForestTheme(EventReference eventReference)
 	{
+		forestTheme.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
 		mainTheme.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT); // stop the main theme
 		float forvol = 0f;
 		while (forvol < 1f) // if its not at full volume...

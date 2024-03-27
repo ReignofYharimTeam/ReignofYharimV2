@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6978448835680599765}
   - component: {fileID: 1295344292276676378}
-  - component: {fileID: -6609522119583081674}
+  - component: {fileID: 3190379442333128071}
   m_Layer: 0
   m_Name: EventTrigger
   m_TagString: Untagged
@@ -50,8 +50,9 @@ MonoBehaviour:
   sceneToUnload: {fileID: 0}
   objectToToggle: {fileID: 0}
   newPlayerPos: {x: 0, y: 0, z: 0}
---- !u!61 &-6609522119583081674
-BoxCollider2D:
+  toggleOnExit: 1
+--- !u!60 &3190379442333128071
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -92,6 +93,16 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 1, y: 1}
-  m_EdgeRadius: 0
+  m_Points:
+    m_Paths:
+    - - {x: 1.8766403, y: 11.39977}
+      - {x: -85.31687, y: 11.103824}
+      - {x: -89.72195, y: 6.6094923}
+      - {x: -89.719086, y: 2.6304207}
+      - {x: -92.2392, y: 2.5737476}
+      - {x: -92.23335, y: -2.2103834}
+      - {x: 1.6201005, y: -1.205563}
+      - {x: 1.7311401, y: -1.1620121}
+      - {x: 1.8660827, y: -1.1021779}
+      - {x: 1.9367437, y: -1.0356951}
+  m_UseDelaunayMesh: 0
