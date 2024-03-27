@@ -88,4 +88,28 @@ Reign\ of\ Yharim\ FMOD/[Aa]ssets/StreamingAssets/**/*.bank.meta
 # If the source bank files are kept outside of the StreamingAssets folder then these can be ignored.
 # Log files can be ignored.
 Reign\ of\ Yharim\ FMOD/fmod_editor.log
+
+# Packed Addressables
+Reign\ of\ Yharim/[Aa]ssets/[Aa]ddressable[Aa]ssets[Dd]ata/*/*.bin*
+
+# Temporary auto-generated Android Assets
+Reign\ of\ Yharim/[Aa]ssets/[Ss]treamingAssets/aa.meta
+Reign\ of\ Yharim/[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# Never ignore DLLs in the FMOD subfolder.
+!Reign\ of\ Yharim/[Aa]ssets/Plugins/FMOD/**/lib/*
+
+# Don't ignore images and gizmos used by FMOD in the Unity Editor.
+!Reign\ of\ Yharim/[Aa]ssets/Gizmos/FMOD/*
+!Reign\ of\ Yharim/[Aa]ssets/Editor Default Resources/FMOD/*
+                    
+# Ignore the Cache folder since it is updated locally.
+Reign\ of\ Yharim/[Aa]ssets/Plugins/FMOD/Cache/*
+                    
+# Ignore bank files in the StreamingAssets folder.
+Reign\ of\ Yharim/[Aa]ssets/StreamingAssets/**/*.bank
+Reign\ of\ Yharim/[Aa]ssets/StreamingAssets/**/*.bank.meta
+                    
+# If the source bank files are kept outside of the StreamingAssets folder then these can be ignored.
+# Log files can be ignored.
 Reign\ of\ Yharim/fmod_editor.log
