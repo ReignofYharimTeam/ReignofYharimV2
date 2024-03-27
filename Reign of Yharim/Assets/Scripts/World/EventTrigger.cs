@@ -1,0 +1,108 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Tilemaps;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+using TMPro;
+using FMODUnity;
+using FMOD.Studio;
+using UnityEditor;
+
+[System.Serializable] public enum TriggerType
+{
+	BiomeLoading,
+	ObjectToggling,
+	CutsceneStarting,
+	BiomeDetection,
+	ArenaLoading,
+	EventStarter,
+	BossFight
+}
+
+public class EventTrigger : MonoBehaviour
+{
+	public TriggerType triggerType;
+	public SceneAsset sceneToLoad, sceneToUnload;
+	public GameObject objectToToggle;
+	public Vector3 newPlayerPos;
+	public bool toggleOnExit = true;
+
+	public void Load()
+	{
+		if ((triggerType == TriggerType.BiomeLoading || triggerType == TriggerType.ArenaLoading || triggerType == TriggerType.EventStarter) && sceneToLoad != null)
+		{
+			Debug.Log($"Loading {sceneToLoad.name}");
+			bool sceneloaded = false;
+			for (int j = 0; j < SceneManager.sceneCount; j++)
+			{
+				Scene loadedScene = SceneManager.GetSceneAt(j);
+				if (loadedScene.name == sceneToLoad.name)
+				{
+					sceneloaded = true;
+					break;
+				}
+			}
+			if (!sceneloaded)
+			{
+				SceneManager.LoadSceneAsync(sceneToLoad.name, LoadSceneMode.Additive);
+			}
+			if (triggerType == TriggerType.ArenaLoading)
+			{
+				PlayerScript.instance.transform.position = newPlayerPos;
+			}
+		}
+	}
+	
+	public void Unload()
+	{
+		if ((triggerType == TriggerType.BiomeLoading || triggerType == TriggerType.ArenaLoading || triggerType == TriggerType.EventStarter) && sceneToUnload != null)
+		{
+			Debug.Log($"Unloading {sceneToUnload.name}");
+			for (int j = 0; j < SceneManager.sceneCount; j++)
+			{
+				Scene loadedScene = SceneManager.GetSceneAt(j);
+				if (loadedScene.name == sceneToUnload.name)
+				{
+					SceneManager.UnloadSceneAsync(sceneToUnload.name);
+					break;
+				}
+			}
+		}
+	}
+
+	public void ToggleObj(bool toggle)
+	{
+		objectToToggle.SetActive(toggle);
+	}
+
+	public void TriggerEnter(Collider2D collision)
+	{
+		if (triggerType == TriggerType.ObjectToggling)
+		{
+			ToggleObj(false);
+		}
+		Unload();
+		Load();
+	}
+
+	public void TriggerExit(Collider2D collision)
+	{
+		if (triggerType == TriggerType.ObjectToggling && toggleOnExit)
+		{
+			ToggleObj(true);
+		}
+	}
+
+	public void TriggerStay(Collider2D collision) 
+	{
+		if (triggerType == TriggerType.BiomeDetection)	
+		{
+			int index = gameObject.scene.name.IndexOf("_");
+			if (index >= 0)
+			{
+				BiomeSystem.instance.currentBiome = gameObject.scene.name.Substring(0, index); // cuts everything past the first _ from the scene name to become the biome name, same as the old system
+			}
+		}
+	}
+}

@@ -6,7 +6,9 @@ public class WorldTime : MonoBehaviour
 {
 	public static WorldTime instance;
 	public int count = 270;
-	public bool day = true;
+	public bool day = true, wasDay = false, showSun = true;
+	public Color dayBg, nightBg;
+	public Camera cam;
 
 	IEnumerator Start()
 	{
