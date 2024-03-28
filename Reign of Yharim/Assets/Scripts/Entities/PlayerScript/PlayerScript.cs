@@ -96,7 +96,10 @@ public class PlayerScript : MonoBehaviour, IEntity
 
 	private void Update()
 	{
-		move = 0;
+        Debug.DrawLine(GroundCheck.position, GroundCheck.position + new Vector3(1.1f, 0), Color.red);
+        Debug.DrawLine(GroundCheck.position, GroundCheck.position - new Vector3(1.1f, 0), Color.red);
+
+        move = 0;
 		if (Input.GetAxisRaw("Horizontal") != 0)
 			move = Input.GetAxisRaw("Horizontal");
 
@@ -122,12 +125,8 @@ public class PlayerScript : MonoBehaviour, IEntity
 
 	private void FixedUpdate()
 	{
-		Debug.DrawLine(GroundCheck.position, GroundCheck.position + new Vector3(1.1f, 0), Color.red);
-		Debug.DrawLine(GroundCheck.position, GroundCheck.position - new Vector3(1.1f, 0), Color.red);
-
         acceleration = speed / 15f;
 
-        Debug.Log(move);
         if (canMove)
         {
             if (move > 0)
