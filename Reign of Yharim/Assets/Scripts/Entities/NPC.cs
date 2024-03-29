@@ -14,6 +14,8 @@ public abstract class NPC : MonoBehaviour, IEntity
     public SpriteRenderer Renderer;
     public BoxCollider2D Collider;
     public int health = 100;
+    public float gravityTerminalVelocity = 30;
+    public float gravity = 8f;
     public Vector2 position
     {
         get => RB.position;
@@ -90,7 +92,7 @@ public abstract class NPC : MonoBehaviour, IEntity
 
     private void Start()
     {
-        Player = GameObject.Find("JacobBryson");
+        Player = GameObject.FindGameObjectWithTag("Player");
         PlayerRB = Player.GetComponent<Rigidbody2D>();
         RB.gravityScale = 0f;
         RB.freezeRotation = true;
@@ -125,10 +127,7 @@ public abstract class NPC : MonoBehaviour, IEntity
 
                 case easingFunction.Linear:
                 default:
-                    position = new Vector2(
-                        Mathf.MoveTowards(position.x, movingToo.x, movingTooSpeed),
-                        Mathf.MoveTowards(position.y, movingToo.y, movingTooSpeed)
-                    );
+                    position = Vector2.Lerp(position, movingToo, movingTooSpeed * Time.fixedDeltaTime);
                     break;
             }
         }
@@ -136,11 +135,11 @@ public abstract class NPC : MonoBehaviour, IEntity
         {
             if (gravityOn)
             {
-                if (velocity.y > -30)
-                    velocity = new Vector2(velocity.x, velocity.y - 8f * (Time.fixedDeltaTime / 2));
-                if (velocity.y < -30)
+                if (velocity.y > -gravityTerminalVelocity)
+                    velocity = new Vector2(velocity.x, velocity.y - gravity * (Time.fixedDeltaTime / 2));
+                if (velocity.y < -gravityTerminalVelocity)
                 {
-                    velocity = new Vector2(velocity.x, -30);
+                    velocity = new Vector2(velocity.x, -gravityTerminalVelocity);
                 }
             }
         }
