@@ -24,6 +24,7 @@ public class PlayerScript : MonoBehaviour, IEntity
 	public float acceleration = 0;
 	public float currentSpeed = 0;
 	public bool flipped = false;
+	public float accelerationCoefficient = 15f;
 	
 	private float move = 0f;
 	private bool jump = false;
@@ -125,7 +126,7 @@ public class PlayerScript : MonoBehaviour, IEntity
 
 	private void FixedUpdate()
 	{
-        acceleration = speed / 15f;
+        acceleration = speed / accelerationCoefficient;
 
         if (canMove)
         {
