@@ -10,9 +10,12 @@ public enum easingFunction
 
 public abstract class NPC : MonoBehaviour, IEntity
 {
+    [SerializeField]
     public Rigidbody2D RB;
+    [SerializeField]
     public SpriteRenderer Renderer;
-    public BoxCollider2D Collider;
+    [SerializeField]
+    public Collider2D Collider;
     public int health = 100;
     public float gravityTerminalVelocity = 30;
     public float gravity = 8f;
@@ -86,20 +89,21 @@ public abstract class NPC : MonoBehaviour, IEntity
         return PlayerRB;
     }
 
-    public abstract void AI(float DeltaTime);
-
     public abstract void AIStart();
+
+    public abstract void AI(float DeltaTime);
 
     private void Start()
     {
-        Player = GameObject.FindGameObjectWithTag("Player");
+        AIStart();
+        Player = GameObject.Find("JacobBryson");
+        Debug.Log(Player);
         PlayerRB = Player.GetComponent<Rigidbody2D>();
-        RB.gravityScale = 0f;
         RB.freezeRotation = true;
+        RB.gravityScale = 0f;
         RB.drag = 0;
         RB.angularDrag = 0;
         RB.mass = 1;
-        AIStart();
 
         MaxHealth = health;
     }
@@ -127,21 +131,14 @@ public abstract class NPC : MonoBehaviour, IEntity
 
                 case easingFunction.Linear:
                 default:
-                    position = Vector2.Lerp(position, movingToo, movingTooSpeed * Time.fixedDeltaTime);
+                    position = Vector2.MoveTowards(position, movingToo, movingTooSpeed * Time.fixedDeltaTime);
                     break;
             }
         }
         else
         {
             if (gravityOn)
-            {
-                if (velocity.y > -gravityTerminalVelocity)
-                    velocity = new Vector2(velocity.x, velocity.y - gravity * (Time.fixedDeltaTime / 2));
-                if (velocity.y < -gravityTerminalVelocity)
-                {
-                    velocity = new Vector2(velocity.x, -gravityTerminalVelocity);
-                }
-            }
+                velocity = EntityHelper.gravityCalculator(velocity, gravity, Time.fixedDeltaTime, gravityTerminalVelocity);
         }
     }
 }
