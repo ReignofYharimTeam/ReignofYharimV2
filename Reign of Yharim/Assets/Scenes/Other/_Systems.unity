@@ -1071,7 +1071,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5443688961647660514, guid: 96d2bbf5bf551ea41a2922a433d6bc55, type: 3}
       propertyPath: musicVolume
-      value: 1
+      value: 0.473
       objectReference: {fileID: 0}
     - target: {fileID: 8604778431027719099, guid: 96d2bbf5bf551ea41a2922a433d6bc55, type: 3}
       propertyPath: m_LocalPosition.x
