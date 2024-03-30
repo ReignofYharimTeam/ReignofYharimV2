@@ -8,6 +8,10 @@ public class testNPC : NPC
     {
         Gravity(false);
         isAerialEnemy(true);
+
+        doAfterSeconds(10, () => {
+            Debug.Log("waited for 10 seconds");
+        });
     }
 
     public override void AI(float DeltaTime)

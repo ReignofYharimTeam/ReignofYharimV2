@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using UnityEngine;
 
 public enum easingFunction
@@ -40,6 +42,7 @@ public abstract class NPC : MonoBehaviour, IEntity
     private Vector2 smoothDampVel = Vector2.zero;
     private GameObject Player;
     private Rigidbody2D PlayerRB;
+    private static int tick = 0;
 
     public SpriteRenderer SpriteRenderer => Renderer;
 
@@ -89,6 +92,22 @@ public abstract class NPC : MonoBehaviour, IEntity
         return PlayerRB;
     }
 
+    public int getTick()
+    {
+        return tick;
+    }
+
+    public void doAfterSeconds(float seconds, Action FUNC)
+    {
+        StartCoroutine(beginWait(seconds, FUNC));
+    }
+
+    private IEnumerator beginWait(float seconds, Action FUNC)
+    {
+        yield return new WaitForSeconds(seconds);
+        FUNC();
+    }
+
     public abstract void AIStart();
 
     public abstract void AI(float DeltaTime);
@@ -116,6 +135,13 @@ public abstract class NPC : MonoBehaviour, IEntity
     private void FixedUpdate()
     {
         AI(Time.fixedDeltaTime);
+
+        tick++;
+
+        if (tick >= 50)
+        {
+            tick = 0;
+        }
 
         if (flying)
         {
