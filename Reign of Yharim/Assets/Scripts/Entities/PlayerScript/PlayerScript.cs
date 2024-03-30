@@ -203,12 +203,8 @@ public class PlayerScript : MonoBehaviour, IEntity
 		}
 
 		// gravity
-		if (velocity.y > -terminalVel && !onSlope && !jump)
-			velocity = new Vector2(velocity.x, velocity.y - gravityf * (Time.fixedDeltaTime / 2));
-		if (velocity.y < -terminalVel && !slam && !jump)
-		{
-			velocity = new Vector2(velocity.x, -terminalVel);
-		}
+		if (velocity.y > -terminalVel && !onSlope && !jump && !slam)
+			velocity = EntityHelper.gravityCalculator(velocity, gravityf, Time.fixedDeltaTime, terminalVel);
 	}
 
 	public void OnTriggerEnter2D(Collider2D collision)

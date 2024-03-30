@@ -134,14 +134,7 @@ public abstract class NPC : MonoBehaviour, IEntity
         else
         {
             if (gravityOn)
-            {
-                if (velocity.y > -gravityTerminalVelocity)
-                    velocity = new Vector2(velocity.x, velocity.y - gravity * (Time.fixedDeltaTime / 2));
-                if (velocity.y < -gravityTerminalVelocity)
-                {
-                    velocity = new Vector2(velocity.x, -gravityTerminalVelocity);
-                }
-            }
+                velocity = EntityHelper.gravityCalculator(velocity, gravity, Time.fixedDeltaTime, gravityTerminalVelocity);
         }
     }
 }
