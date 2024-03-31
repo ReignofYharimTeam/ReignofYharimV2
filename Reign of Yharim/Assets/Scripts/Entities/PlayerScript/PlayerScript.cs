@@ -15,6 +15,7 @@ public class PlayerScript : MonoBehaviour, IEntity
 	public float jumpingPower = 16f;
 	public int jumpTime = 50;
 	public int health = 100;
+	public int maxHealth;
 	public int flightTime = 5;
 	public float slamSpeed = 15f;
 	public float camYOffset = 4;
@@ -39,7 +40,6 @@ public class PlayerScript : MonoBehaviour, IEntity
 	private bool onGround = false;
 	private float slamVel = 0f;
 	private float jumpVel = 0f;
-	private int maxHealth;
 	private bool invulnerable = false;
 	private bool iFrameImmune = false;
 	private float iFrames = 1f;

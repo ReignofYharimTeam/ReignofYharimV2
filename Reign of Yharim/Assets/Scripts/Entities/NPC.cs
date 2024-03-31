@@ -19,6 +19,7 @@ public abstract class NPC : MonoBehaviour, IEntity
     [SerializeField]
     public Collider2D Collider;
     public int health = 100;
+    public int maxHealth;
     public int damageValue;
     public float gravityTerminalVelocity = 30;
     public float gravity = 8f;
@@ -39,7 +40,6 @@ public abstract class NPC : MonoBehaviour, IEntity
     private bool gravityOn = true;
     private bool invulnerable = false;
     private bool flying = true;
-    private int maxHealth;
     private Vector2 smoothDampVel = Vector2.zero;
     private GameObject Player;
     private Rigidbody2D PlayerRB;
