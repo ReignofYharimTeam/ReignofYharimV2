@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using UnityEngine;
 
 public class PlayerScript : MonoBehaviour, IEntity
@@ -37,6 +39,10 @@ public class PlayerScript : MonoBehaviour, IEntity
 	private bool onGround = false;
 	private float slamVel = 0f;
 	private float jumpVel = 0f;
+	private int maxHealth;
+	private bool invulnerable = false;
+	private bool iFrameImmune = false;
+	private float iFrames = 1f;
 
 	[SerializeField] private Rigidbody2D RB;
 	[SerializeField] private Transform GroundCheck;
@@ -51,11 +57,12 @@ public class PlayerScript : MonoBehaviour, IEntity
 	{
 		if (instance != null)
 		{
-			Debug.LogError($"Found more than one {this.name} script loaded");
+			Debug.LogError($"Found more than one {name} script loaded");
 		}
 		instance = this;
 		_flightTime = flightTime;
 		_jumpTime = jumpTime;
+		maxHealth = health;
 	}
 
 	public void AI(float DeltaTime) { /**/ }
@@ -208,9 +215,30 @@ public class PlayerScript : MonoBehaviour, IEntity
 			velocity = EntityHelper.gravityCalculator(velocity, gravityf, Time.fixedDeltaTime, terminalVel);
 	}
 
+	public void setHealth(float health)
+	{
+		if (health > maxHealth)
+		{
+			this.health = maxHealth;
+		}
+		else this.health = Mathf.FloorToInt(health);
+	}
+
+	public void damage(float damage)
+	{
+		if (!invulnerable)
+		{
+			if (iFrameImmune == false)
+			{
+				StartCoroutine(Immunity());
+				health = Mathf.FloorToInt(health - damage);
+			}
+		}
+	}
+
 	public void OnTriggerEnter2D(Collider2D collision)
 	{
-		if (collision.gameObject.TryGetComponent<EventTrigger>(out EventTrigger trig))
+		if (collision.gameObject.TryGetComponent(out EventTrigger trig))
 		{
 			trig.TriggerEnter(collision);
 		}
@@ -218,7 +246,7 @@ public class PlayerScript : MonoBehaviour, IEntity
 
 	public void OnTriggerExit2D(Collider2D collision)
 	{
-		if (collision.gameObject.TryGetComponent<EventTrigger>(out EventTrigger trig))
+		if (collision.gameObject.TryGetComponent(out EventTrigger trig))
 		{
 			trig.TriggerExit(collision);
 		}
@@ -226,9 +254,15 @@ public class PlayerScript : MonoBehaviour, IEntity
 	
 	public void OnTriggerStay2D(Collider2D collision)
 	{
-		if (collision.gameObject.TryGetComponent<EventTrigger>(out EventTrigger trig))
+		if (collision.gameObject.TryGetComponent(out EventTrigger trig))
 		{
 			trig.TriggerStay(collision);
 		}
+	}
+	public IEnumerator Immunity()
+	{
+		iFrameImmune = true;
+		yield return new WaitForSeconds(iFrames);
+		iFrameImmune = false;
 	}
 }

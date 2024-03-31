@@ -19,6 +19,7 @@ public abstract class NPC : MonoBehaviour, IEntity
     [SerializeField]
     public Collider2D Collider;
     public int health = 100;
+    public int damageValue;
     public float gravityTerminalVelocity = 30;
     public float gravity = 8f;
     public Vector2 position
@@ -38,11 +39,13 @@ public abstract class NPC : MonoBehaviour, IEntity
     private bool gravityOn = true;
     private bool invulnerable = false;
     private bool flying = true;
-    private int MaxHealth;
+    private int maxHealth;
     private Vector2 smoothDampVel = Vector2.zero;
     private GameObject Player;
     private Rigidbody2D PlayerRB;
     private static int tick = 0;
+    private bool iFrameImmune = false;
+    private float iFrames = 1f;
 
     public SpriteRenderer SpriteRenderer => Renderer;
 
@@ -70,16 +73,23 @@ public abstract class NPC : MonoBehaviour, IEntity
 
     public void setHealth(float health)
     {
-        if (health > MaxHealth)
+        if (health > maxHealth)
         {
-            this.health = MaxHealth;
+            this.health = maxHealth;
         }
         else this.health = Mathf.FloorToInt(health);
     }
 
     public void damage(float damage)
     {
-        if (!invulnerable) health = Mathf.FloorToInt(health - damage);
+        if (!invulnerable)
+        {
+            if (iFrameImmune == false)
+            {
+                StartCoroutine(Immunity());
+                health = Mathf.FloorToInt(health - damage);
+            }
+        }
     }
 
     public Vector2 getPlayerPosition()
@@ -124,7 +134,7 @@ public abstract class NPC : MonoBehaviour, IEntity
         RB.angularDrag = 0;
         RB.mass = 1;
 
-        MaxHealth = health;
+        maxHealth = health;
     }
 
     private void Update()
@@ -166,5 +176,11 @@ public abstract class NPC : MonoBehaviour, IEntity
             if (gravityOn)
                 velocity = EntityHelper.gravityCalculator(velocity, gravity, Time.fixedDeltaTime, gravityTerminalVelocity);
         }
+    }
+    public IEnumerator Immunity()
+    {
+        iFrameImmune = true;
+        yield return new WaitForSeconds(iFrames);
+        iFrameImmune = false;
     }
 }

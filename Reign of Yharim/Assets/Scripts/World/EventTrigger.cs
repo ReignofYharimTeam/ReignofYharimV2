@@ -79,7 +79,7 @@ public class EventTrigger : MonoBehaviour
 		}
 	}
 
-	public void TriggerEnter(Collider2D collision)
+	public void TriggerEnter(Collider2D collision) 
 	{
 		if (triggerType == TriggerType.ObjectToggling)
 		{

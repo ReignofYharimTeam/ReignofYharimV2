@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class testNPC : NPC
 {
+    
     public override void AIStart()
     {
         Gravity(false);
