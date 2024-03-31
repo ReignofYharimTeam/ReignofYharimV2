@@ -24,6 +24,7 @@ public class PlayerScript : MonoBehaviour, IEntity
 	public float acceleration = 0;
 	public float currentSpeed = 0;
 	public bool flipped = false;
+	public float accelerationCoefficient = 15f;
 	
 	private float move = 0f;
 	private bool jump = false;
@@ -125,7 +126,7 @@ public class PlayerScript : MonoBehaviour, IEntity
 
 	private void FixedUpdate()
 	{
-        acceleration = speed / 15f;
+        acceleration = speed / accelerationCoefficient;
 
         if (canMove)
         {
@@ -203,12 +204,8 @@ public class PlayerScript : MonoBehaviour, IEntity
 		}
 
 		// gravity
-		if (velocity.y > -terminalVel && !onSlope && !jump)
-			velocity = new Vector2(velocity.x, velocity.y - gravityf * (Time.fixedDeltaTime / 2));
-		if (velocity.y < -terminalVel && !slam && !jump)
-		{
-			velocity = new Vector2(velocity.x, -terminalVel);
-		}
+		if (velocity.y > -terminalVel && !onSlope && !jump && !slam)
+			velocity = EntityHelper.gravityCalculator(velocity, gravityf, Time.fixedDeltaTime, terminalVel);
 	}
 
 	public void OnTriggerEnter2D(Collider2D collision)

@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using UnityEngine;
 
 public enum easingFunction
@@ -10,9 +12,12 @@ public enum easingFunction
 
 public abstract class NPC : MonoBehaviour, IEntity
 {
+    [SerializeField]
     public Rigidbody2D RB;
+    [SerializeField]
     public SpriteRenderer Renderer;
-    public BoxCollider2D Collider;
+    [SerializeField]
+    public Collider2D Collider;
     public int health = 100;
     public float gravityTerminalVelocity = 30;
     public float gravity = 8f;
@@ -37,6 +42,7 @@ public abstract class NPC : MonoBehaviour, IEntity
     private Vector2 smoothDampVel = Vector2.zero;
     private GameObject Player;
     private Rigidbody2D PlayerRB;
+    private static int tick = 0;
 
     public SpriteRenderer SpriteRenderer => Renderer;
 
@@ -86,20 +92,37 @@ public abstract class NPC : MonoBehaviour, IEntity
         return PlayerRB;
     }
 
-    public abstract void AI(float DeltaTime);
+    public int getTick()
+    {
+        return tick;
+    }
+
+    public void doAfterSeconds(float seconds, Action FUNC)
+    {
+        StartCoroutine(beginWait(seconds, FUNC));
+    }
+
+    private IEnumerator beginWait(float seconds, Action FUNC)
+    {
+        yield return new WaitForSeconds(seconds);
+        FUNC();
+    }
 
     public abstract void AIStart();
 
+    public abstract void AI(float DeltaTime);
+
     private void Start()
     {
-        Player = GameObject.FindGameObjectWithTag("Player");
+        AIStart();
+        Player = GameObject.Find("JacobBryson");
+        Debug.Log(Player);
         PlayerRB = Player.GetComponent<Rigidbody2D>();
-        RB.gravityScale = 0f;
         RB.freezeRotation = true;
+        RB.gravityScale = 0f;
         RB.drag = 0;
         RB.angularDrag = 0;
         RB.mass = 1;
-        AIStart();
 
         MaxHealth = health;
     }
@@ -112,6 +135,13 @@ public abstract class NPC : MonoBehaviour, IEntity
     private void FixedUpdate()
     {
         AI(Time.fixedDeltaTime);
+
+        tick++;
+
+        if (tick >= 50)
+        {
+            tick = 0;
+        }
 
         if (flying)
         {
@@ -127,21 +157,14 @@ public abstract class NPC : MonoBehaviour, IEntity
 
                 case easingFunction.Linear:
                 default:
-                    position = Vector2.Lerp(position, movingToo, movingTooSpeed * Time.fixedDeltaTime);
+                    position = Vector2.MoveTowards(position, movingToo, movingTooSpeed * Time.fixedDeltaTime);
                     break;
             }
         }
         else
         {
             if (gravityOn)
-            {
-                if (velocity.y > -gravityTerminalVelocity)
-                    velocity = new Vector2(velocity.x, velocity.y - gravity * (Time.fixedDeltaTime / 2));
-                if (velocity.y < -gravityTerminalVelocity)
-                {
-                    velocity = new Vector2(velocity.x, -gravityTerminalVelocity);
-                }
-            }
+                velocity = EntityHelper.gravityCalculator(velocity, gravity, Time.fixedDeltaTime, gravityTerminalVelocity);
         }
     }
 }
