@@ -84,9 +84,10 @@ public abstract class NPC : MonoBehaviour, IEntity
     {
         if (!invulnerable)
         {
-            if (iFrameImmune == false)
+            if (!iFrameImmune)
             {
-                StartCoroutine(Immunity());
+                iFrameImmune = true;
+                doAfterSeconds(iFrames, () => { iFrameImmune = false; });
                 health = Mathf.FloorToInt(health - damage);
             }
         }
@@ -128,6 +129,7 @@ public abstract class NPC : MonoBehaviour, IEntity
         Player = GameObject.Find("JacobBryson");
         Debug.Log(Player);
         PlayerRB = Player.GetComponent<Rigidbody2D>();
+        RB.sharedMaterial = PlayerRB.sharedMaterial;
         RB.freezeRotation = true;
         RB.gravityScale = 0f;
         RB.drag = 0;
@@ -176,11 +178,5 @@ public abstract class NPC : MonoBehaviour, IEntity
             if (gravityOn)
                 velocity = EntityHelper.gravityCalculator(velocity, gravity, Time.fixedDeltaTime, gravityTerminalVelocity);
         }
-    }
-    public IEnumerator Immunity()
-    {
-        iFrameImmune = true;
-        yield return new WaitForSeconds(iFrames);
-        iFrameImmune = false;
     }
 }

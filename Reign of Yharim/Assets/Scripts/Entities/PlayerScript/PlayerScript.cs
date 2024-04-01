@@ -69,7 +69,7 @@ public class PlayerScript : MonoBehaviour, IEntity
 
 	private bool isGroundededCheck()
 	{
-		return Physics2D.OverlapBox(GroundCheck.position, new Vector2(1.95f, 0.5f), 0, GroundLayer);
+		return Physics2D.OverlapBox(GroundCheck.position, GroundCheck.GetComponent<BoxCollider2D>().size, 0, GroundLayer);
 	}
 
 	private bool isLeftClearForSlope()
