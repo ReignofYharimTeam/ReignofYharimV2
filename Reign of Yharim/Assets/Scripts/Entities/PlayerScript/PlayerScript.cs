@@ -23,8 +23,8 @@ public class PlayerScript : MonoBehaviour, IEntity
 	public bool wings = false;
 	public float acceleration = 0;
 	public float currentSpeed = 0;
-
-	private bool flipped = false;
+	public bool flipped = false;
+	
 	private float move = 0f;
 	private bool jump = false;
 	private bool slam = false;
@@ -125,55 +125,35 @@ public class PlayerScript : MonoBehaviour, IEntity
 		Debug.DrawLine(GroundCheck.position, GroundCheck.position + new Vector3(1.1f, 0), Color.red);
 		Debug.DrawLine(GroundCheck.position, GroundCheck.position - new Vector3(1.1f, 0), Color.red);
 
-		acceleration = speed / 10f;
+        acceleration = speed / 15f;
 
-		Debug.Log(move);
-		if (canMove)
-		{
-			if (move > 0)
-			{
-				if (speed > currentSpeed)
-				{
-					currentSpeed += acceleration;
-				}
-				else
-				{
-					currentSpeed -= acceleration;
-				}
-			}
-			else if (move < 0)
-			{
-				if (-speed < currentSpeed)
-				{
-					currentSpeed -= acceleration;
-				}
-				else
-				{
-					currentSpeed += acceleration;
-				}
-			}
-			else
-			{
-				if (currentSpeed < 0)
-				{
-					currentSpeed += acceleration;
-				}
-				else if (currentSpeed > 0)
-				{
-					currentSpeed -= acceleration;
-				}
-			}
-		}
-		if (onSlope && onGround)
-		{
-			Debug.Log("onSlope");
-			velocity = Vector2.zero;
-			if (!HorizontalSlopeCheck())
-			{
-				RB.position = new Vector2(RB.position.x, GroundCheck.position.y + 1.46f);
-				Debug.Log("leftSlope");
-			}
-		}
+        Debug.Log(move);
+        if (canMove)
+        {
+            if (move > 0)
+            {
+                currentSpeed = Mathf.MoveTowards(currentSpeed, speed, acceleration);
+                flipped = false;
+            }
+            else if (move < 0)
+            {
+                currentSpeed = Mathf.MoveTowards(currentSpeed, -speed, acceleration);
+                flipped = true;
+            }
+            else
+                currentSpeed = Mathf.MoveTowards(currentSpeed, 0, acceleration);
+        }
+
+        if (onSlope && onGround)
+        {
+            Debug.Log("onSlope");
+            velocity = Vector2.zero;
+            if (!HorizontalSlopeCheck())
+            {
+                RB.position = new Vector2(RB.position.x, GroundCheck.position.y + 1.46f);
+                Debug.Log("leftSlope");
+            }
+        }
 
 		onSlope = HorizontalSlopeCheck();
 		onGround = isGroundededCheck();
@@ -194,20 +174,20 @@ public class PlayerScript : MonoBehaviour, IEntity
 		}
 		else velocity = new Vector2(currentSpeed, velocity.y);
 
-		// jump-flight code
-		if (jump)
-		{
-			if (wings && _flightTime > 0)
-			{
-				// TODO: wing flight n such
-				_flightTime--;
-				if (_flightTime <= 0)
-					jump = false;
-			}
-			else
-			if (jump && _jumpTime > 0)
-			{
-				velocity = new Vector2(velocity.x, jumpVel);
+        // jump-flight code
+        if (jump && canMove)
+        {
+            if (wings && _flightTime > 0)
+            {
+                // TODO: wing flight n such
+                _flightTime--;
+                if (_flightTime <= 0)
+                    jump = false;
+            }
+            else
+            if (jump && _jumpTime > 0)
+            {
+                velocity = new Vector2(velocity.x, jumpVel);
 
 				_jumpTime--;
 				if (_jumpTime <= 0)
