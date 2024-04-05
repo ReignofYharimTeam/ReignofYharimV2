@@ -11,58 +11,32 @@ public class CollisionBox : MonoBehaviour
 {
     public ColliderType colliderType;
     public NPC npcClass;
-    private static PlayerScript player;
-    private static GameObject playerColliderParent;
-    private static List<Collider2D> playerHurtColliders = new List<Collider2D>();
+    public PlayerScript playerClass;
 
+    /* This entire script will be present in the NPC's hitbox and hurtbox only. 
+     * The player's hitbox doesn't need anything right now, as attacking will come with the item system.
+     * This script needs to get a playerscript for when it encounters the player's hurtbox. It can then damage the player's health. 
+     * The player's hurtbox will never need a script, as it only exists for this NPC collider script to be able to damage the player.
+     */
     private void Start()
     {
-        player = GameObject.Find("JacobBryson").GetComponent<PlayerScript>();
-
-        // get's hitbox parent
-        foreach (Transform child in player.transform)
-        {
-            if (child.name.Equals("HurtBoxes"))
-            {
-                playerColliderParent = child.gameObject;
-                break;
-            }
-        }
-
-        // get's all colliders
-        foreach (Transform child in playerColliderParent.transform)
-        {
-            playerHurtColliders.Add(child.gameObject.GetComponent<BoxCollider2D>());
-        }
+        playerClass = GameObject.Find("JacobBryson").GetComponent<PlayerScript>();
     }
 
-    public void OnTriggerStay2D(Collider2D collision)
+    private void OnTriggerStay2D(Collider2D collision)
     {
-        foreach (Collider2D child in playerHurtColliders)
+        if (collision.gameObject.TryGetComponent(out CollisionBox collisionBox) && transform.parent != collision.transform.parent) 
         {
-            Debug.Log("check children");
-            if (collision == child)
+            if (colliderType == ColliderType.Hurtbox && collisionBox.colliderType == ColliderType.Hitbox) 
             {
-                Debug.Log("hit Player");
-                if (collision.gameObject.TryGetComponent(out CollisionBox collisionBox) && this.transform.parent != collision.transform.parent)
-                {
-
-                    if (colliderType == ColliderType.Hurtbox && collisionBox.colliderType == ColliderType.Hitbox)
-                    {
-                        if (npcClass != null)
-                        {
-                            Debug.Log("gaming!!");
-                            npcClass.damage(collisionBox.npcClass.damageValue);
-                        }
-                        else if (player != null)
-                        {
-                            Debug.Log("youch!!");
-                            player.damage(collisionBox.npcClass.damageValue);
-                        }
-                    }
-                }
-                break;
+                npcClass.damage(collisionBox.npcClass.damageValue); 
             }
+        }
+
+        if (collision.gameObject.name == "PlayerHurtBox" && colliderType == ColliderType.Hitbox) 
+        {
+            if (npcClass.canDamagePlayer == true) 
+                playerClass.damage(npcClass.damageValue);
         }
     }
 }
