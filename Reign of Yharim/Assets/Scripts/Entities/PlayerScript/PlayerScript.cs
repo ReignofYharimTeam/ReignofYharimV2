@@ -53,7 +53,12 @@ public class PlayerScript : MonoBehaviour, IEntity
 
 	public SpriteRenderer SpriteRenderer => GetComponent<SpriteRenderer>();
 
-	private void Start()
+    public int jumpSaveTime;
+    private int jumpSaveCounter;
+    public int coyoteTime;//must be smaller than jumpTime
+    private int coyoteCounter;//doesn't count coyots
+
+    private void Start()
 	{
 		if (instance != null)
 		{
@@ -111,10 +116,15 @@ public class PlayerScript : MonoBehaviour, IEntity
 		if (Input.GetAxisRaw("Horizontal") != 0)
 			move = Input.GetAxisRaw("Horizontal");
 
-		if (Input.GetButtonDown("Jump") && (onGround || onSlope))
+		if (Input.GetButtonDown("Jump") || jumpSaveCounter>0)
 		{
-			jumpVel = jumpingPower;
-			jump = true;
+            if(onGround || onSlope)
+            {
+			    jumpVel = jumpingPower;
+			    jump = true;
+                jumpSaveCounter = 0;
+            }
+            else if(jumpSaveCounter < 0) jumpSaveCounter = jumpSaveTime;
 		}
 		if (Input.GetButtonUp("Jump"))
 			jump = false;
@@ -133,6 +143,8 @@ public class PlayerScript : MonoBehaviour, IEntity
 
 	private void FixedUpdate()
 	{
+        jumpSaveCounter -= 1;
+        coyoteCounter -= 1;
         acceleration = speed / accelerationCoefficient;
 
         if (canMove)
@@ -163,7 +175,10 @@ public class PlayerScript : MonoBehaviour, IEntity
         }
 
 		onSlope = HorizontalSlopeCheck();
-		onGround = isGroundededCheck();
+		if(isGroundededCheck())
+		    onGround = true;
+        else if(onGround && coyoteCounter < -1 && !jump) coyoteCounter = coyoteTime;
+        else if(coyoteCounter < 0) onGround = false; 
 
 		if (onGround || onSlope)
 		{

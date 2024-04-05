@@ -1923,6 +1923,8 @@ MonoBehaviour:
   BoxCollider: {fileID: 2130318008}
   LeftCheck: {fileID: 2023532313}
   RightCheck: {fileID: 1311031150}
+  jumpSaveTime: 5
+  coyoteTime: 5
 --- !u!50 &2130318005
 Rigidbody2D:
   serializedVersion: 4
