@@ -189,7 +189,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   currentBiome: 
   prevBiome: 
-  daythemenum: 0
 --- !u!1 &69864914
 GameObject:
   m_ObjectHideFlags: 0
@@ -1897,12 +1896,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe6a795fd7ef5044ebb8adfd77c8ecf8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  playerSpawn:
+    savePosition: {x: 0, y: 0}
+    saveScene: {fileID: 0}
   canMove: 1
   speed: 10
   jumpingPower: 15
   jumpTime: 12
   health: 100
-  maxHealth: 0
+  maxHealth: 100
   flightTime: 500
   slamSpeed: 25
   camYOffset: 4
@@ -1911,10 +1913,14 @@ MonoBehaviour:
   gravityf: 100
   terminalVel: 30
   wings: 0
+  fallImmune: 0
   acceleration: 1
   currentSpeed: 0
   flipped: 0
   accelerationCoefficient: 10
+  invulnerable: 0
+  iFrameImmune: 0
+  lastGroundedPos: {x: 0, y: 0, z: 0}
   RB: {fileID: 2130318005}
   GroundCheck: {fileID: 1257932783}
   GroundLayer:

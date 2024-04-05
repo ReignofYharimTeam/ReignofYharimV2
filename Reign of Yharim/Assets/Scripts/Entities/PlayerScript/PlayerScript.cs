@@ -1,10 +1,18 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using UnityEditor;
+
+[System.Serializable] public class SpawnPoint
+{
+	public Vector2 savePosition;
+	public SceneAsset saveScene;
+}
 
 public class PlayerScript : MonoBehaviour, IEntity
 {
 	public static PlayerScript instance;
+	public SpawnPoint playerSpawn;
 	public Vector2 velocity
 	{
 		get => RB.velocity;
@@ -29,6 +37,8 @@ public class PlayerScript : MonoBehaviour, IEntity
 	public float currentSpeed = 0;
 	public bool flipped = false;
 	public float accelerationCoefficient = 15f;
+	public bool invulnerable = false;
+	public bool iFrameImmune = false;
 	
 	private float move = 0f;
 	private bool jump = false;
@@ -42,9 +52,8 @@ public class PlayerScript : MonoBehaviour, IEntity
 	private bool wasGrounded = false;
 	private float slamVel = 0f;
 	private float jumpVel = 0f;
-	public bool invulnerable = false;
-	public bool iFrameImmune = false;
-	public float iFrames = 1f;
+	private float iFrames = 1f;
+	private bool hasRevive = false;
 
 	[SerializeField] private Vector3 lastGroundedPos;
 	[SerializeField] private Rigidbody2D RB;
@@ -256,8 +265,15 @@ public class PlayerScript : MonoBehaviour, IEntity
 				Debug.Log($"-{damage} health, ouch!");
 				StartCoroutine(Immunity());
 				health = Mathf.FloorToInt(health - damage);
+				if (health == 0 && !hasRevive)
+					I_AM_KILLING_YOU();
 			}
 		}
+	}
+
+	public void I_AM_KILLING_YOU()
+	{
+
 	}
 
 	public void OnTriggerEnter2D(Collider2D collision)
