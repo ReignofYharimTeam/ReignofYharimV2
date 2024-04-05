@@ -24,7 +24,7 @@ public class EventTrigger : MonoBehaviour
 {
 	public TriggerType triggerType;
 	public SceneAsset sceneToLoad, sceneToUnload;
-	public GameObject objectToToggle;
+	public GameObject[] objectsToToggle;
 	public Vector3 newPlayerPos;
 	public bool toggleOnExit = true;
 
@@ -73,10 +73,13 @@ public class EventTrigger : MonoBehaviour
 
 	public void ToggleObj(bool toggle)
 	{
-		objectToToggle.SetActive(toggle);
+		for (int i = 0; i < objectsToToggle.Length; i++)
+		{
+			objectsToToggle[i].SetActive(toggle);
+		}
 	}
 
-	public void TriggerEnter(Collider2D collision)
+	public void TriggerEnter(Collider2D collision) 
 	{
 		if (triggerType == TriggerType.ObjectToggling)
 		{

@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using UnityEngine;
 
 public class PlayerScript : MonoBehaviour, IEntity
@@ -13,6 +15,7 @@ public class PlayerScript : MonoBehaviour, IEntity
 	public float jumpingPower = 16f;
 	public int jumpTime = 50;
 	public int health = 100;
+	public int maxHealth;
 	public int flightTime = 5;
 	public float slamSpeed = 15f;
 	public float camYOffset = 4;
@@ -24,6 +27,7 @@ public class PlayerScript : MonoBehaviour, IEntity
 	public float acceleration = 0;
 	public float currentSpeed = 0;
 	public bool flipped = false;
+	public float accelerationCoefficient = 15f;
 	
 	private float move = 0f;
 	private bool jump = false;
@@ -36,6 +40,9 @@ public class PlayerScript : MonoBehaviour, IEntity
 	private bool onGround = false;
 	private float slamVel = 0f;
 	private float jumpVel = 0f;
+	private bool invulnerable = false;
+	private bool iFrameImmune = false;
+	private float iFrames = 1f;
 
 	[SerializeField] private Rigidbody2D RB;
 	[SerializeField] private Transform GroundCheck;
@@ -50,18 +57,19 @@ public class PlayerScript : MonoBehaviour, IEntity
 	{
 		if (instance != null)
 		{
-			Debug.LogError($"Found more than one {this.name} script loaded");
+			Debug.LogError($"Found more than one {name} script loaded");
 		}
 		instance = this;
 		_flightTime = flightTime;
 		_jumpTime = jumpTime;
+		maxHealth = health;
 	}
 
 	public void AI(float DeltaTime) { /**/ }
 
 	private bool isGroundededCheck()
 	{
-		return Physics2D.OverlapBox(GroundCheck.position, new Vector2(1.95f, 0.5f), 0, GroundLayer);
+		return Physics2D.OverlapBox(GroundCheck.position, GroundCheck.GetComponent<BoxCollider2D>().size, 0, GroundLayer);
 	}
 
 	private bool isLeftClearForSlope()
@@ -96,7 +104,10 @@ public class PlayerScript : MonoBehaviour, IEntity
 
 	private void Update()
 	{
-		move = 0;
+        Debug.DrawLine(GroundCheck.position, GroundCheck.position + new Vector3(1.1f, 0), Color.red);
+        Debug.DrawLine(GroundCheck.position, GroundCheck.position - new Vector3(1.1f, 0), Color.red);
+
+        move = 0;
 		if (Input.GetAxisRaw("Horizontal") != 0)
 			move = Input.GetAxisRaw("Horizontal");
 
@@ -122,12 +133,8 @@ public class PlayerScript : MonoBehaviour, IEntity
 
 	private void FixedUpdate()
 	{
-		Debug.DrawLine(GroundCheck.position, GroundCheck.position + new Vector3(1.1f, 0), Color.red);
-		Debug.DrawLine(GroundCheck.position, GroundCheck.position - new Vector3(1.1f, 0), Color.red);
+        acceleration = speed / accelerationCoefficient;
 
-        acceleration = speed / 15f;
-
-        Debug.Log(move);
         if (canMove)
         {
             if (move > 0)
@@ -204,17 +211,34 @@ public class PlayerScript : MonoBehaviour, IEntity
 		}
 
 		// gravity
-		if (velocity.y > -terminalVel && !onSlope && !jump)
-			velocity = new Vector2(velocity.x, velocity.y - gravityf * (Time.fixedDeltaTime / 2));
-		if (velocity.y < -terminalVel && !slam && !jump)
+		if (velocity.y > -terminalVel && !onSlope && !jump && !slam)
+			velocity = EntityHelper.gravityCalculator(velocity, gravityf, Time.fixedDeltaTime, terminalVel);
+	}
+
+	public void setHealth(float health)
+	{
+		if (health > maxHealth)
 		{
-			velocity = new Vector2(velocity.x, -terminalVel);
+			this.health = maxHealth;
+		}
+		else this.health = Mathf.FloorToInt(health);
+	}
+
+	public void damage(float damage)
+	{
+		if (!invulnerable)
+		{
+			if (iFrameImmune == false)
+			{
+				StartCoroutine(Immunity());
+				health = Mathf.FloorToInt(health - damage);
+			}
 		}
 	}
 
 	public void OnTriggerEnter2D(Collider2D collision)
 	{
-		if (collision.gameObject.TryGetComponent<EventTrigger>(out EventTrigger trig))
+		if (collision.gameObject.TryGetComponent(out EventTrigger trig))
 		{
 			trig.TriggerEnter(collision);
 		}
@@ -222,7 +246,7 @@ public class PlayerScript : MonoBehaviour, IEntity
 
 	public void OnTriggerExit2D(Collider2D collision)
 	{
-		if (collision.gameObject.TryGetComponent<EventTrigger>(out EventTrigger trig))
+		if (collision.gameObject.TryGetComponent(out EventTrigger trig))
 		{
 			trig.TriggerExit(collision);
 		}
@@ -230,9 +254,15 @@ public class PlayerScript : MonoBehaviour, IEntity
 	
 	public void OnTriggerStay2D(Collider2D collision)
 	{
-		if (collision.gameObject.TryGetComponent<EventTrigger>(out EventTrigger trig))
+		if (collision.gameObject.TryGetComponent(out EventTrigger trig))
 		{
 			trig.TriggerStay(collision);
 		}
+	}
+	public IEnumerator Immunity()
+	{
+		iFrameImmune = true;
+		yield return new WaitForSeconds(iFrames);
+		iFrameImmune = false;
 	}
 }
