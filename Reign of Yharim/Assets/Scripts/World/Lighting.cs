@@ -26,7 +26,7 @@ public class Lighting : MonoBehaviour
 
 		if (count >= 1000 && day)
 		{
-			lighting.intensity = minLight + ((((count-1000f)/(19.5f*60f-1000f))-maxLight)/(minLight-maxLight));
+			lighting.intensity = minLight + ((((count-1000f)/(19.5f*60f-1000f))-maxLight)/(minLight-maxLight)); // why did i say this was easy to understand idfk whats even going on here anymore bruhhh
 		}
 
 		if (count < 472 && day)

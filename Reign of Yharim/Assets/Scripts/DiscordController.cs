@@ -22,7 +22,7 @@ public class DiscordController : MonoBehaviour {
 		{
 			if (res == Discord.Result.Ok)
 			{
-				Debug.Log("Everything is fine!");
+				Debug.Log("Discord Running");
 			}
 		});
 	}

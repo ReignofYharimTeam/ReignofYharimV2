@@ -56,7 +56,6 @@ public class CollisionBox : MonoBehaviour
                         }
                         else if (player != null)
                         {
-                            Debug.Log("youch!!");
                             player.damage(collisionBox.npcClass.damageValue);
                         }
                     }

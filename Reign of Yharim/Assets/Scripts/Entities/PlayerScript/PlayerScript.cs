@@ -24,6 +24,7 @@ public class PlayerScript : MonoBehaviour, IEntity
 	public float gravityf = 8f;
 	public float terminalVel = 8f;
 	public bool wings = false;
+	public bool fallImmune = false;
 	public float acceleration = 0;
 	public float currentSpeed = 0;
 	public bool flipped = false;
@@ -38,12 +39,14 @@ public class PlayerScript : MonoBehaviour, IEntity
 	private readonly float MAX_ANGLE = 50f;
 	private bool onSlope = false;
 	private bool onGround = false;
+	private bool wasGrounded = false;
 	private float slamVel = 0f;
 	private float jumpVel = 0f;
-	private bool invulnerable = false;
-	private bool iFrameImmune = false;
-	private float iFrames = 1f;
+	public bool invulnerable = false;
+	public bool iFrameImmune = false;
+	public float iFrames = 1f;
 
+	[SerializeField] private Vector3 lastGroundedPos;
 	[SerializeField] private Rigidbody2D RB;
 	[SerializeField] private Transform GroundCheck;
 	[SerializeField] private LayerMask GroundLayer;
@@ -104,10 +107,10 @@ public class PlayerScript : MonoBehaviour, IEntity
 
 	private void Update()
 	{
-        Debug.DrawLine(GroundCheck.position, GroundCheck.position + new Vector3(1.1f, 0), Color.red);
-        Debug.DrawLine(GroundCheck.position, GroundCheck.position - new Vector3(1.1f, 0), Color.red);
+		Debug.DrawLine(GroundCheck.position, GroundCheck.position + new Vector3(1.1f, 0), Color.red);
+		Debug.DrawLine(GroundCheck.position, GroundCheck.position - new Vector3(1.1f, 0), Color.red);
 
-        move = 0;
+		move = 0;
 		if (Input.GetAxisRaw("Horizontal") != 0)
 			move = Input.GetAxisRaw("Horizontal");
 
@@ -133,34 +136,34 @@ public class PlayerScript : MonoBehaviour, IEntity
 
 	private void FixedUpdate()
 	{
-        acceleration = speed / accelerationCoefficient;
+		acceleration = speed / accelerationCoefficient;
 
-        if (canMove)
-        {
-            if (move > 0)
-            {
-                currentSpeed = Mathf.MoveTowards(currentSpeed, speed, acceleration);
-                flipped = false;
-            }
-            else if (move < 0)
-            {
-                currentSpeed = Mathf.MoveTowards(currentSpeed, -speed, acceleration);
-                flipped = true;
-            }
-            else
-                currentSpeed = Mathf.MoveTowards(currentSpeed, 0, acceleration);
-        }
+		if (canMove)
+		{
+			if (move > 0)
+			{
+				currentSpeed = Mathf.MoveTowards(currentSpeed, speed, acceleration);
+				flipped = false;
+			}
+			else if (move < 0)
+			{
+				currentSpeed = Mathf.MoveTowards(currentSpeed, -speed, acceleration);
+				flipped = true;
+			}
+			else
+				currentSpeed = Mathf.MoveTowards(currentSpeed, 0, acceleration);
+		}
 
-        if (onSlope && onGround)
-        {
-            Debug.Log("onSlope");
-            velocity = Vector2.zero;
-            if (!HorizontalSlopeCheck())
-            {
-                RB.position = new Vector2(RB.position.x, GroundCheck.position.y + 1.46f);
-                Debug.Log("leftSlope");
-            }
-        }
+		if (onSlope && onGround)
+		{
+			Debug.Log("onSlope");
+			velocity = Vector2.zero;
+			if (!HorizontalSlopeCheck())
+			{
+				RB.position = new Vector2(RB.position.x, GroundCheck.position.y + 1.46f);
+				Debug.Log("leftSlope");
+			}
+		}
 
 		onSlope = HorizontalSlopeCheck();
 		onGround = isGroundededCheck();
@@ -169,6 +172,26 @@ public class PlayerScript : MonoBehaviour, IEntity
 		{
 			_flightTime = flightTime;
 			_jumpTime = jumpTime;
+			if (!wasGrounded)
+			{
+				wasGrounded = true;
+				if (lastGroundedPos.y > gameObject.transform.position.y)
+				{
+					float falldmgmulti = 1f;
+					if (slam)
+						falldmgmulti = slamSpeed/10;
+					if (wings || fallImmune)
+						falldmgmulti = 0f;
+					float falldmg = (10f*((lastGroundedPos.y-gameObject.transform.position.y)-25f))*falldmgmulti;
+					if (falldmg >= 1)
+						damage(falldmg);
+				}
+			}
+			lastGroundedPos = gameObject.transform.position;
+		}
+		else if (wasGrounded)
+		{
+			wasGrounded = false;
 		}
 
 		// left-right movement
@@ -181,20 +204,20 @@ public class PlayerScript : MonoBehaviour, IEntity
 		}
 		else velocity = new Vector2(currentSpeed, velocity.y);
 
-        // jump-flight code
-        if (jump && canMove)
-        {
-            if (wings && _flightTime > 0)
-            {
-                // TODO: wing flight n such
-                _flightTime--;
-                if (_flightTime <= 0)
-                    jump = false;
-            }
-            else
-            if (jump && _jumpTime > 0)
-            {
-                velocity = new Vector2(velocity.x, jumpVel);
+		// jump-flight code
+		if (jump && canMove)
+		{
+			if (wings && _flightTime > 0)
+			{
+				// TODO: wing flight n such
+				_flightTime--;
+				if (_flightTime <= 0)
+					jump = false;
+			}
+			else
+			if (jump && _jumpTime > 0)
+			{
+				velocity = new Vector2(velocity.x, jumpVel);
 
 				_jumpTime--;
 				if (_jumpTime <= 0)
@@ -228,8 +251,9 @@ public class PlayerScript : MonoBehaviour, IEntity
 	{
 		if (!invulnerable)
 		{
-			if (iFrameImmune == false)
+			if (!iFrameImmune)
 			{
+				Debug.Log($"-{damage} health, ouch!");
 				StartCoroutine(Immunity());
 				health = Mathf.FloorToInt(health - damage);
 			}
