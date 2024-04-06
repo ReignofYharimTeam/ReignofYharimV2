@@ -103,7 +103,7 @@ public abstract class NPC : MonoBehaviour, IEntity
             Vector2 knockback = (PlayerScript.instance.position - position).normalized;
             Debug.Log(knockback);
             PlayerScript.instance.currentSpeed = knockback.x * PlayerScript.instance.XKnockback;
-            PlayerScript.instance.velocity = new Vector2(knockback.x * PlayerScript.instance.XKnockback, knockback.y * PlayerScript.instance.XKnockback + PlayerScript.instance.YKnockbackJumpUp);
+            PlayerScript.instance.velocity = new Vector2(knockback.x * PlayerScript.instance.XKnockback, knockback.y * PlayerScript.instance.YKnockback + PlayerScript.instance.YKnockbackJumpUp);
             playerImmunityToThisNpc = true;
             doAfterSeconds(iFrames, () =>
             {
