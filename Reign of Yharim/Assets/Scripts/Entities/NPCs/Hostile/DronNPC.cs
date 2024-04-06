@@ -12,6 +12,6 @@ public class DronNPC : NPC
     }
     public override void AI(float DeltaTime)
     {
-        moveToPosition(dronMustDestroy.transform.position, 5f, easingFunction.SmoothStep);
+        moveToPosition(dronMustDestroy.transform.position, Random.Range(0.1f, 5.5f), easingFunction.SmoothStep); //dron has intentionally shaky movement
     }
 }

@@ -17,6 +17,6 @@ public class testNPC : NPC
 
     public override void AI(float DeltaTime)
     {
-        moveToPosition(getPlayerPosition(), 3f);
+        moveToPosition(getPlayerPosition(), 5f);
     }
 }
