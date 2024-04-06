@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using UnityEngine;
 
@@ -28,8 +27,9 @@ public class PlayerScript : MonoBehaviour, IEntity
 	public float currentSpeed = 0;
 	public bool flipped = false;
 	public float accelerationCoefficient = 15f;
-	
-	private float move = 0f;
+    public float maxCoyoteTime = 1f;
+
+    private float move = 0f;
 	private bool jump = false;
 	private bool slam = false;
 	private int _flightTime;
@@ -42,7 +42,10 @@ public class PlayerScript : MonoBehaviour, IEntity
 	private float jumpVel = 0f;
 	private bool invulnerable = false;
 	private bool iFrameImmune = false;
-	private float iFrames = 1f;
+	private float iFramesPerSecond = 1f;
+	private bool coyoteTicker = false;
+	private float coyoteTime = 1f;
+	private bool coyoteJump = false;
 
 	[SerializeField] private Rigidbody2D RB;
 	[SerializeField] private Transform GroundCheck;
@@ -104,20 +107,45 @@ public class PlayerScript : MonoBehaviour, IEntity
 
 	private void Update()
 	{
-        Debug.DrawLine(GroundCheck.position, GroundCheck.position + new Vector3(1.1f, 0), Color.red);
-        Debug.DrawLine(GroundCheck.position, GroundCheck.position - new Vector3(1.1f, 0), Color.red);
+		Debug.DrawLine(GroundCheck.position, GroundCheck.position + new Vector3(1.1f, 0), Color.red);
+		Debug.DrawLine(GroundCheck.position, GroundCheck.position - new Vector3(1.1f, 0), Color.red);
 
-        move = 0;
+		move = 0;
 		if (Input.GetAxisRaw("Horizontal") != 0)
 			move = Input.GetAxisRaw("Horizontal");
 
-		if (Input.GetButtonDown("Jump") && (onGround || onSlope))
+		if (Input.GetButtonDown("Jump"))
 		{
-			jumpVel = jumpingPower;
-			jump = true;
+			if (onGround || onSlope)
+			{
+				jumpVel = jumpingPower;
+				jump = true;
+			} else
+			{
+				coyoteTicker = true;
+			}
 		}
-		if (Input.GetButtonUp("Jump"))
-			jump = false;
+
+        if (!Input.GetButton("Jump") && !coyoteTicker)
+            jump = false;
+
+        if (coyoteTicker)
+		{
+            if (coyoteTime > 0)
+            {
+                Debug.Log("tickingdown");
+                coyoteTime -= Time.deltaTime;
+                if (onGround || onSlope)
+                {
+                    jumpVel = jumpingPower;
+                    jump = true;
+                    coyoteTicker = false;
+                    coyoteJump = true;
+                }
+            }
+            else coyoteTicker = false;
+        }
+		
 		if (Input.GetButtonDown("Vertical") && Input.GetAxis("Vertical") < 0)
 		{
 			slamVel = velocity.y;
@@ -126,47 +154,49 @@ public class PlayerScript : MonoBehaviour, IEntity
 		if (Input.GetButtonUp("Vertical") && Input.GetAxis("Vertical") < 0)
 			slam = false;
 		if (camFollowX)
-			Camera.main.transform.position = new Vector3 (transform.position.x, Camera.main.transform.position.y, -10);
+			Camera.main.transform.position = new Vector3(transform.position.x, Camera.main.transform.position.y, -10);
 		if (camFollowY)
 			Camera.main.transform.position = new Vector3(Camera.main.transform.position.x, transform.position.y + camYOffset, -10);
 	}
 
 	private void FixedUpdate()
 	{
-        acceleration = speed / accelerationCoefficient;
+		acceleration = speed / accelerationCoefficient;
 
-        if (canMove)
-        {
-            if (move > 0)
-            {
-                currentSpeed = Mathf.MoveTowards(currentSpeed, speed, acceleration);
-                flipped = false;
-            }
-            else if (move < 0)
-            {
-                currentSpeed = Mathf.MoveTowards(currentSpeed, -speed, acceleration);
-                flipped = true;
-            }
-            else
-                currentSpeed = Mathf.MoveTowards(currentSpeed, 0, acceleration);
-        }
+		if (canMove)
+		{
+			if (move > 0)
+			{
+				currentSpeed = Mathf.MoveTowards(currentSpeed, speed, acceleration);
+				flipped = false;
+			}
+			else if (move < 0)
+			{
+				currentSpeed = Mathf.MoveTowards(currentSpeed, -speed, acceleration);
+				flipped = true;
+			}
+			else
+				currentSpeed = Mathf.MoveTowards(currentSpeed, 0, acceleration);
+		}
 
-        if (onSlope && onGround)
-        {
-            Debug.Log("onSlope");
-            velocity = Vector2.zero;
-            if (!HorizontalSlopeCheck())
-            {
-                RB.position = new Vector2(RB.position.x, GroundCheck.position.y + 1.46f);
-                Debug.Log("leftSlope");
-            }
-        }
+		if (onSlope && onGround)
+		{
+			velocity = Vector2.zero;
+			if (!HorizontalSlopeCheck())
+			{
+				RB.position = new Vector2(RB.position.x, GroundCheck.position.y + 1.46f);
+			}
+		}
 
 		onSlope = HorizontalSlopeCheck();
 		onGround = isGroundededCheck();
 
+		Debug.Log(coyoteTime);
+
 		if (onGround || onSlope)
 		{
+			Debug.Log("onground");
+			coyoteTime = maxCoyoteTime;
 			_flightTime = flightTime;
 			_jumpTime = jumpTime;
 		}
@@ -175,14 +205,13 @@ public class PlayerScript : MonoBehaviour, IEntity
 		if (onSlope && onGround && !jump && isRightClearForSlope() && isLeftClearForSlope())
 		{
 			Vector2 slopeNormalPerp = Vector2.Perpendicular(horizontalSlopeHit.normal).normalized;
-			Debug.Log("x: " + slopeNormalPerp.x + "y: " + slopeNormalPerp.y);
 
 			velocity = new Vector2(currentSpeed * -slopeNormalPerp.x, currentSpeed * -slopeNormalPerp.y);
 		}
 		else velocity = new Vector2(currentSpeed, velocity.y);
 
-        // jump-flight code
-        if (jump && canMove)
+		// jump-flight code
+		if (canMove)
         {
             if (wings && _flightTime > 0)
             {
@@ -191,11 +220,10 @@ public class PlayerScript : MonoBehaviour, IEntity
                 if (_flightTime <= 0)
                     jump = false;
             }
-            else
-            if (jump && _jumpTime > 0)
+            else if ((jump && _jumpTime > 0) || coyoteJump)
             {
                 velocity = new Vector2(velocity.x, jumpVel);
-
+				coyoteJump = false;
 				_jumpTime--;
 				if (_jumpTime <= 0)
 					jump = false;
@@ -259,10 +287,10 @@ public class PlayerScript : MonoBehaviour, IEntity
 			trig.TriggerStay(collision);
 		}
 	}
-	public IEnumerator Immunity()
+	private IEnumerator Immunity()
 	{
 		iFrameImmune = true;
-		yield return new WaitForSeconds(iFrames);
+		yield return new WaitForSeconds(iFramesPerSecond);
 		iFrameImmune = false;
 	}
 }
