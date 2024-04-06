@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using UnityEngine;
 
 public enum easingFunction
@@ -17,8 +19,11 @@ public abstract class NPC : MonoBehaviour, IEntity
     [SerializeField]
     public Collider2D Collider;
     public int health = 100;
+    public int maxHealth;
+    public int damageValue;
     public float gravityTerminalVelocity = 30;
     public float gravity = 8f;
+    public bool canDamagePlayer;
     public Vector2 position
     {
         get => RB.position;
@@ -36,10 +41,13 @@ public abstract class NPC : MonoBehaviour, IEntity
     private bool gravityOn = true;
     private bool invulnerable = false;
     private bool flying = true;
-    private int MaxHealth;
     private Vector2 smoothDampVel = Vector2.zero;
     private GameObject Player;
     private Rigidbody2D PlayerRB;
+    private static int tick = 0;
+    private bool iFrameImmune = false;
+    private float iFrames = 1f;
+    private bool playerImmunityToThisNpc = false;
 
     public SpriteRenderer SpriteRenderer => Renderer;
 
@@ -67,16 +75,41 @@ public abstract class NPC : MonoBehaviour, IEntity
 
     public void setHealth(float health)
     {
-        if (health > MaxHealth)
+        if (health > maxHealth)
         {
-            this.health = MaxHealth;
+            this.health = maxHealth;
         }
         else this.health = Mathf.FloorToInt(health);
     }
 
     public void damage(float damage)
     {
-        if (!invulnerable) health = Mathf.FloorToInt(health - damage);
+        if (!invulnerable)
+        {
+            if (!iFrameImmune)
+            {
+                iFrameImmune = true;
+                doAfterSeconds(iFrames, () => { iFrameImmune = false; });
+                health = Mathf.FloorToInt(health - damage);
+            }
+        }
+    }
+
+    public void damagePlayer()
+    {
+        if (!playerImmunityToThisNpc)
+        {
+            PlayerScript.instance.damage(damageValue);
+            Vector2 knockback = (PlayerScript.instance.position - position).normalized;
+            Debug.Log(knockback);
+            PlayerScript.instance.currentSpeed = knockback.x * PlayerScript.instance.XKnockback;
+            PlayerScript.instance.velocity = new Vector2(knockback.x * PlayerScript.instance.XKnockback, knockback.y * PlayerScript.instance.YKnockback + PlayerScript.instance.YKnockbackJumpUp);
+            playerImmunityToThisNpc = true;
+            doAfterSeconds(iFrames, () =>
+            {
+                playerImmunityToThisNpc = false;
+            });
+        }
     }
 
     public Vector2 getPlayerPosition()
@@ -89,6 +122,22 @@ public abstract class NPC : MonoBehaviour, IEntity
         return PlayerRB;
     }
 
+    public int getTick()
+    {
+        return tick;
+    }
+
+    public void doAfterSeconds(float seconds, Action FUNC)
+    {
+        StartCoroutine(beginWait(seconds, FUNC));
+    }
+
+    private IEnumerator beginWait(float seconds, Action FUNC)
+    {
+        yield return new WaitForSeconds(seconds);
+        FUNC();
+    }
+
     public abstract void AIStart();
 
     public abstract void AI(float DeltaTime);
@@ -99,13 +148,14 @@ public abstract class NPC : MonoBehaviour, IEntity
         Player = GameObject.Find("JacobBryson");
         Debug.Log(Player);
         PlayerRB = Player.GetComponent<Rigidbody2D>();
+        RB.sharedMaterial = PlayerRB.sharedMaterial;
         RB.freezeRotation = true;
         RB.gravityScale = 0f;
         RB.drag = 0;
         RB.angularDrag = 0;
         RB.mass = 1;
 
-        MaxHealth = health;
+        maxHealth = health;
     }
 
     private void Update()
@@ -116,6 +166,13 @@ public abstract class NPC : MonoBehaviour, IEntity
     private void FixedUpdate()
     {
         AI(Time.fixedDeltaTime);
+
+        tick++;
+
+        if (tick >= 50)
+        {
+            tick = 0;
+        }
 
         if (flying)
         {
