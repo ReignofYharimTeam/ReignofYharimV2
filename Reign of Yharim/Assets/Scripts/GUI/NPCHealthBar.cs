@@ -3,15 +3,15 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class HealthBar : MonoBehaviour
+public class NPCHealthBar : MonoBehaviour
 {
     public Image barTexture;
-    public PlayerScript playerScript;
+    public NPC npcScript;
     [SerializeField] [Range(0, 100)] private int barStep = 69;
 
     private void Update()
     {
-        float healthPercent = Mathf.Clamp01(playerScript.health / (float)playerScript.maxHealth);
+        float healthPercent = Mathf.Clamp01(npcScript.health / (float)npcScript.maxHealth);
         float healthFill = (int)(healthPercent * barStep) / (float)barStep;
         barTexture.fillAmount = healthFill;
     }
