@@ -9,7 +9,12 @@ public class PlayerScript : MonoBehaviour, IEntity
 		get => RB.velocity;
 		set => RB.velocity = value;
 	}
-	public bool canMove = true;
+    public Vector2 position
+    {
+        get => RB.position;
+        set => RB.position = value;
+    }
+    public bool canMove = true;
 	public float speed = 5f;
 	public float jumpingPower = 16f;
 	public int jumpTime = 50;
@@ -28,6 +33,9 @@ public class PlayerScript : MonoBehaviour, IEntity
 	public bool flipped = false;
 	public float accelerationCoefficient = 15f;
     public float maxCoyoteTime = 1f;
+	public float XKnockback = 25f;
+    public float YKnockback = 25f;
+	public float YKnockbackJumpUp = 10f;
 
     private float move = 0f;
 	private bool jump = false;
@@ -133,7 +141,6 @@ public class PlayerScript : MonoBehaviour, IEntity
 		{
             if (coyoteTime > 0)
             {
-                Debug.Log("tickingdown");
                 coyoteTime -= Time.deltaTime;
                 if (onGround || onSlope)
                 {
@@ -184,18 +191,16 @@ public class PlayerScript : MonoBehaviour, IEntity
 			velocity = Vector2.zero;
 			if (!HorizontalSlopeCheck())
 			{
-				RB.position = new Vector2(RB.position.x, GroundCheck.position.y + 1.46f);
+				position = new Vector2(position.x, GroundCheck.position.y + 1.46f);
 			}
 		}
 
 		onSlope = HorizontalSlopeCheck();
 		onGround = isGroundededCheck();
 
-		Debug.Log(coyoteTime);
 
 		if (onGround || onSlope)
 		{
-			Debug.Log("onground");
 			coyoteTime = maxCoyoteTime;
 			_flightTime = flightTime;
 			_jumpTime = jumpTime;
