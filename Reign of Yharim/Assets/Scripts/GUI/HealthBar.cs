@@ -11,7 +11,7 @@ public class HealthBar : MonoBehaviour
 
     private void Update()
     {
-        float healthPercent = Mathf.Clamp01(playerScript.health / (float)playerScript.maxHealth);
+        float healthPercent = Mathf.Clamp01(playerScript.Health.health / (float)playerScript.Health.maxHealth);
         float healthFill = (int)(healthPercent * barStep) / (float)barStep;
         barTexture.fillAmount = healthFill;
     }

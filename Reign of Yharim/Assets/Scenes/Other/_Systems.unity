@@ -893,6 +893,7 @@ GameObject:
   - component: {fileID: 1410809687}
   - component: {fileID: 1410809688}
   - component: {fileID: 1410809689}
+  - component: {fileID: 1410809690}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -1047,6 +1048,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   attenuationObject: {fileID: 0}
+--- !u!114 &1410809690
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1410809682}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aaa13ac2b7ede6543813c907d8b1fffc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Player: {fileID: 2130318007}
+  Camera: {fileID: 1410809686}
+  camFollowX: 1
+  camFollowY: 1
+  camYOffset: 4
 --- !u!1 &1445920747
 GameObject:
   m_ObjectHideFlags: 0
@@ -1577,6 +1595,7 @@ GameObject:
   - component: {fileID: 2130318005}
   - component: {fileID: 2130318008}
   - component: {fileID: 2130318004}
+  - component: {fileID: 2130318010}
   - component: {fileID: 2130318009}
   m_Layer: 7
   m_Name: JacobBryson
@@ -1597,17 +1616,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe6a795fd7ef5044ebb8adfd77c8ecf8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Health: {fileID: 2130318010}
   canMove: 1
   speed: 10
   jumpingPower: 15
   jumpTime: 12
-  health: 100
-  maxHealth: 0
   flightTime: 500
   slamSpeed: 25
-  camYOffset: 4
-  camFollowX: 1
-  camFollowY: 1
   gravityf: 100
   terminalVel: 30
   wings: 0
@@ -1620,15 +1635,13 @@ MonoBehaviour:
   YKnockback: 25
   YKnockbackJumpUp: 10
   RB: {fileID: 2130318005}
-  GroundCheck: {fileID: 1257932783}
+  GroundCheck: {fileID: 1257932784}
+  PlayerCollider: {fileID: 2130318008}
+  LeftCheck: {fileID: 2023532314}
+  RightCheck: {fileID: 1311031151}
   GroundLayer:
     serializedVersion: 2
     m_Bits: 64
-  BoxCollider: {fileID: 2130318008}
-  LeftCheck: {fileID: 2023532313}
-  RightCheck: {fileID: 1311031150}
-  jumpSaveTime: 5
-  coyoteTime: 5
 --- !u!50 &2130318005
 Rigidbody2D:
   serializedVersion: 4
@@ -1772,6 +1785,20 @@ MonoBehaviour:
   - {x: 0.5, y: -0.5, z: 0}
   - {x: 0.5, y: 0.5, z: 0}
   - {x: -0.5, y: 0.5, z: 0}
+--- !u!114 &2130318010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2130318001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e869620c6b27ef14aa6a020914aa2622, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _health: 0
+  maxHealth: 100
 --- !u!1001 &2144944042
 PrefabInstance:
   m_ObjectHideFlags: 0

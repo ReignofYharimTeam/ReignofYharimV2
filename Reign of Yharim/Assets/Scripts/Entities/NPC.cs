@@ -99,7 +99,7 @@ public abstract class NPC : MonoBehaviour, IEntity
     {
         if (!playerImmunityToThisNpc)
         {
-            PlayerScript.instance.damage(damageValue);
+            PlayerScript.instance.Health.damage(damageValue);
             Vector2 knockback = (PlayerScript.instance.position - position).normalized;
             Debug.Log(knockback);
             PlayerScript.instance.currentSpeed = knockback.x * PlayerScript.instance.XKnockback;
