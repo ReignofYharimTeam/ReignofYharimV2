@@ -35,8 +35,8 @@ public class CollisionBox : MonoBehaviour
 
         if (collision.gameObject.name == "PlayerHurtBox" && colliderType == ColliderType.Hitbox) 
         {
-            if (npcClass.canDamagePlayer == true) 
-                playerClass.damage(npcClass.damageValue);
+            if (npcClass.canDamagePlayer)
+                npcClass.damagePlayer(npcClass.damageValue);
         }
     }
 }

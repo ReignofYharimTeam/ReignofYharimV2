@@ -256,11 +256,7 @@ public class PlayerScript : MonoBehaviour, IEntity
 	{
 		if (!invulnerable)
 		{
-			if (iFrameImmune == false)
-			{
-				StartCoroutine(Immunity());
-				health = Mathf.FloorToInt(health - damage);
-			}
+			health = Mathf.FloorToInt(health - damage);
 		}
 	}
 
@@ -286,11 +282,5 @@ public class PlayerScript : MonoBehaviour, IEntity
 		{
 			trig.TriggerStay(collision);
 		}
-	}
-	private IEnumerator Immunity()
-	{
-		iFrameImmune = true;
-		yield return new WaitForSeconds(iFramesPerSecond);
-		iFrameImmune = false;
 	}
 }

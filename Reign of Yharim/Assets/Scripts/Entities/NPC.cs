@@ -47,6 +47,7 @@ public abstract class NPC : MonoBehaviour, IEntity
     private static int tick = 0;
     private bool iFrameImmune = false;
     private float iFrames = 1f;
+    private bool playerImmunityToThisNpc = false;
 
     public SpriteRenderer SpriteRenderer => Renderer;
 
@@ -91,6 +92,19 @@ public abstract class NPC : MonoBehaviour, IEntity
                 doAfterSeconds(iFrames, () => { iFrameImmune = false; });
                 health = Mathf.FloorToInt(health - damage);
             }
+        }
+    }
+
+    public void damagePlayer(float damage)
+    {
+        if (!playerImmunityToThisNpc)
+        {
+            PlayerScript.instance.damage(damage);
+            playerImmunityToThisNpc = true;
+            doAfterSeconds(iFrames, () =>
+            {
+                playerImmunityToThisNpc = false;
+            });
         }
     }
 
