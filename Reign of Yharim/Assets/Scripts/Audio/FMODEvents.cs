@@ -16,8 +16,6 @@ public class FMODEvents : MonoBehaviour
 	public EventReference WaterAmbience;
 	public EventReference LavaAmbience;
 
-	[Header("Enemy SFX")]
-
 	[Header("Menu SFX")]
 	public EventReference _055Roar;
 	public EventReference TitleClick;
@@ -39,9 +37,8 @@ public class FMODEvents : MonoBehaviour
 	public EventReference Tundra;
 	public EventReference TundraUnderground;
 
-	[Header("Event Music")]
-
 	[Header("Other Music")]
+	public EventReference Death;
 	public EventReference Title;
 	public EventReference Credits;
 	public EventReference FullDay;

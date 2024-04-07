@@ -258,20 +258,25 @@ public class PlayerScript : MonoBehaviour, IEntity
 
 	public void damage(float damage)
 	{
+		Debug.Log($"-{damage} health, ouch!");
 		if (!invulnerable)
 		{
 			if (!iFrameImmune)
 			{
-				Debug.Log($"-{damage} health, ouch!");
-				StartCoroutine(Immunity());
+				FMODUnity.EventReference[] hitEvents = {
+					FMODEvents.instance.PlayerHit1, 
+					FMODEvents.instance.PlayerHit2, 
+					FMODEvents.instance.PlayerHit3};
+				AudioManager.instance.PlayOneShot(hitEvents[(new System.Random()).Next(hitEvents.Length)]);
 				health = Mathf.FloorToInt(health - damage);
-				if (health == 0 && !hasRevive)
-					I_AM_KILLING_YOU();
+				if (health <= 0 && !hasRevive)
+					Jerma();
+				StartCoroutine(Immunity());
 			}
 		}
 	}
 
-	public void I_AM_KILLING_YOU()
+	public void Jerma()
 	{
 
 	}

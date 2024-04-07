@@ -11,11 +11,10 @@ using UnityEditor;
 
 [System.Serializable] public enum TriggerType
 {
-	BiomeLoading,
+	SceneLoading,
 	ObjectToggling,
 	CutsceneStarting,
 	BiomeDetection,
-	ArenaLoading,
 	EventStarter,
 	BossFight
 }
@@ -25,12 +24,12 @@ public class EventTrigger : MonoBehaviour
 	public TriggerType triggerType;
 	public SceneAsset sceneToLoad, sceneToUnload;
 	public GameObject[] objectsToToggle;
-	public Vector3 newPlayerPos;
+	public Vector2 newPlayerPos;
 	public bool toggleOnExit = true;
 
 	public void Load()
 	{
-		if ((triggerType == TriggerType.BiomeLoading || triggerType == TriggerType.ArenaLoading || triggerType == TriggerType.EventStarter) && sceneToLoad != null)
+		if ((triggerType == TriggerType.SceneLoading || triggerType == TriggerType.EventStarter) && sceneToLoad != null)
 		{
 			Debug.Log($"Loading {sceneToLoad.name}");
 			bool sceneloaded = false;
@@ -47,16 +46,16 @@ public class EventTrigger : MonoBehaviour
 			{
 				SceneManager.LoadSceneAsync(sceneToLoad.name, LoadSceneMode.Additive);
 			}
-			if (triggerType == TriggerType.ArenaLoading)
+			if (newPlayerPos != new Vector2())
 			{
-				PlayerScript.instance.transform.position = newPlayerPos;
+				PlayerScript.instance.gameObject.transform.position = newPlayerPos;
 			}
 		}
 	}
 	
 	public void Unload()
 	{
-		if ((triggerType == TriggerType.BiomeLoading || triggerType == TriggerType.ArenaLoading || triggerType == TriggerType.EventStarter) && sceneToUnload != null)
+		if ((triggerType == TriggerType.SceneLoading || triggerType == TriggerType.EventStarter) && sceneToUnload != null)
 		{
 			Debug.Log($"Unloading {sceneToUnload.name}");
 			for (int j = 0; j < SceneManager.sceneCount; j++)
@@ -71,19 +70,41 @@ public class EventTrigger : MonoBehaviour
 		}
 	}
 
-	public void ToggleObj(bool toggle)
-	{
-		for (int i = 0; i < objectsToToggle.Length; i++)
-		{
-			objectsToToggle[i].SetActive(toggle);
-		}
-	}
+
+	//public bool disabledd = true;
+	//public void ToggleObj(bool toggle)
+	//{
+	//	for (int i = 0; i < objectsToToggle.Length; i++)
+	//	{
+	//		if (objectsToToggle[i].TryGetComponent<SpriteRenderer>(out SpriteRenderer rend))
+	//		{
+	//			if (disabledd && toggle)
+	//			{
+	//				while (rend.color.a > 0)
+	//				{	
+	//					rend.color -= new Color(0, 0, 0, .01f);
+	//				}
+	//				disabledd = true;
+	//			}
+	//
+	//			else if (!disabledd && !toggle)
+	//			{
+	//				while (rend.color.a < 1)
+	//				{	
+	//					rend.color += new Color(0, 0, 0, .01f);
+	//				}
+	//				disabledd = false;
+	//			}
+	//		}
+	//	}
+	//}
+
 
 	public void TriggerEnter(Collider2D collision) 
 	{
 		if (triggerType == TriggerType.ObjectToggling)
 		{
-			ToggleObj(false);
+			//ToggleObj(false);
 		}
 		Unload();
 		Load();
@@ -93,7 +114,7 @@ public class EventTrigger : MonoBehaviour
 	{
 		if (triggerType == TriggerType.ObjectToggling && toggleOnExit)
 		{
-			ToggleObj(true);
+			//ToggleObj(true);
 		}
 	}
 
