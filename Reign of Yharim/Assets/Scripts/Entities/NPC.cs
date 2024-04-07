@@ -23,6 +23,7 @@ public abstract class NPC : MonoBehaviour, IEntity
     public int damageValue;
     public float gravityTerminalVelocity = 30;
     public float gravity = 8f;
+    public bool canDamagePlayer;
     public Vector2 position
     {
         get => RB.position;
@@ -46,6 +47,7 @@ public abstract class NPC : MonoBehaviour, IEntity
     private static int tick = 0;
     private bool iFrameImmune = false;
     private float iFrames = 1f;
+    private bool playerImmunityToThisNpc = false;
 
     public SpriteRenderer SpriteRenderer => Renderer;
 
@@ -90,6 +92,23 @@ public abstract class NPC : MonoBehaviour, IEntity
                 doAfterSeconds(iFrames, () => { iFrameImmune = false; });
                 health = Mathf.FloorToInt(health - damage);
             }
+        }
+    }
+
+    public void damagePlayer()
+    {
+        if (!playerImmunityToThisNpc)
+        {
+            PlayerScript.instance.damage(damageValue);
+            Vector2 knockback = (PlayerScript.instance.position - position).normalized;
+            Debug.Log(knockback);
+            PlayerScript.instance.currentSpeed = knockback.x * PlayerScript.instance.XKnockback;
+            PlayerScript.instance.velocity = new Vector2(knockback.x * PlayerScript.instance.XKnockback, knockback.y * PlayerScript.instance.YKnockback + PlayerScript.instance.YKnockbackJumpUp);
+            playerImmunityToThisNpc = true;
+            doAfterSeconds(iFrames, () =>
+            {
+                playerImmunityToThisNpc = false;
+            });
         }
     }
 
