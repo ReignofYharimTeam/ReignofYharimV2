@@ -176,11 +176,13 @@ public class PlayerScript : MonoBehaviour, IEntity
 			{
 				currentSpeed = Mathf.MoveTowards(currentSpeed, speed, acceleration);
 				flipped = false;
+				transform.localScale = new Vector2(1, 1);
 			}
 			else if (move < 0)
 			{
 				currentSpeed = Mathf.MoveTowards(currentSpeed, -speed, acceleration);
 				flipped = true;
+				transform.localScale = new Vector2(-1, 1);
 			}
 			else
 				currentSpeed = Mathf.MoveTowards(currentSpeed, 0, acceleration);
