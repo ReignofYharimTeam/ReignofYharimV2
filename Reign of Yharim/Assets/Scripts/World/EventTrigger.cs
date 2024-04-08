@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -21,6 +22,7 @@ using UnityEditor;
 
 public class EventTrigger : MonoBehaviour
 {
+	public static bool APRILFOOLS = (DateTime.Now.Day == 1 && DateTime.Now.Month == 4);
 	public TriggerType triggerType;
 	public SceneAsset sceneToLoad, sceneToUnload;
 	public GameObject[] objectsToToggle;
@@ -70,35 +72,35 @@ public class EventTrigger : MonoBehaviour
 		}
 	}
 
-
-	//public bool disabledd = true;
-	//public void ToggleObj(bool toggle)
-	//{
-	//	for (int i = 0; i < objectsToToggle.Length; i++)
-	//	{
-	//		if (objectsToToggle[i].TryGetComponent<SpriteRenderer>(out SpriteRenderer rend))
-	//		{
-	//			if (disabledd && toggle)
-	//			{
-	//				while (rend.color.a > 0)
-	//				{	
-	//					rend.color -= new Color(0, 0, 0, .01f);
-	//				}
-	//				disabledd = true;
-	//			}
-	//
-	//			else if (!disabledd && !toggle)
-	//			{
-	//				while (rend.color.a < 1)
-	//				{	
-	//					rend.color += new Color(0, 0, 0, .01f);
-	//				}
-	//				disabledd = false;
-	//			}
-	//		}
-	//	}
-	//}
-
+	/* 
+	public bool disabledd = true;
+	public void ToggleObj(bool toggle)
+	{
+		for (int i = 0; i < objectsToToggle.Length; i++)
+		{
+			if (objectsToToggle[i].TryGetComponent<SpriteRenderer>(out SpriteRenderer rend))
+			{
+				if (disabledd && toggle)
+				{
+					while (rend.color.a > 0)
+					{	
+						rend.color -= new Color(0, 0, 0, .01f);
+					}
+					disabledd = true;
+				}
+	
+				else if (!disabledd && !toggle)
+				{
+					while (rend.color.a < 1)
+					{	
+						rend.color += new Color(0, 0, 0, .01f);
+					}
+					disabledd = false;
+				}
+			}
+		}
+	}
+	*/
 
 	public void TriggerEnter(Collider2D collision) 
 	{
@@ -125,7 +127,7 @@ public class EventTrigger : MonoBehaviour
 			int index = gameObject.scene.name.IndexOf("_");
 			if (index >= 0)
 			{
-				BiomeSystem.instance.currentBiome = gameObject.scene.name.Substring(0, index); // cuts everything past the first _ from the scene name to become the biome name, same as the old system
+				BiomeSystem.instance.currentBiome = gameObject.scene.name.Substring(0, index);  // cuts everything past the first _ from the scene name to become the biome name, same as the old system
 			}
 		}
 	}

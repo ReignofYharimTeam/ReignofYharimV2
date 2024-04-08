@@ -38,11 +38,11 @@ public class AudioManager : MonoBehaviour
 		mainTheme.start();
 		mainTheme.setVolume(0f);
 
-		GameObject settingsobj = GameObject.Find("[Settings]");
+		GameObject settingsobj = GameObject.Find("[Game Settings]");
 		if (settingsobj == null)
 		{
-			settingsobj = new GameObject { name = "[Settings]" };
-			settingsobj.AddComponent<Settings>();
+			settingsobj = new GameObject { name = "[Game Settings]" };
+			settingsobj.AddComponent<GameSettings>();
 			DontDestroyOnLoad(settingsobj);
 		}
 
@@ -51,14 +51,14 @@ public class AudioManager : MonoBehaviour
 		musicBus = RuntimeManager.GetBus("bus:/Music");
 		SFXBus = RuntimeManager.GetBus("bus:/SFX");
 
-		musicVolume = Settings.instance.musicVolume;
-		SFXVolume = Settings.instance.SFXVolume;
+		musicVolume = GameSettings.instance.musicVolume;
+		SFXVolume = GameSettings.instance.SFXVolume;
 	}
 
 	void Update()
 	{
-		musicVolume = Settings.instance.musicVolume;
-		SFXVolume = Settings.instance.SFXVolume;
+		musicVolume = GameSettings.instance.musicVolume;
+		SFXVolume = GameSettings.instance.SFXVolume;
 		musicBus.setVolume(musicVolume);
 		SFXBus.setVolume(SFXVolume);
 	}

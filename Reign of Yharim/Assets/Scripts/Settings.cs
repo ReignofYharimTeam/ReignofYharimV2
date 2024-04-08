@@ -1,10 +1,22 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEditor;
 
-public class Settings : MonoBehaviour
+[System.Serializable] public class SpawnPoint
 {
-	public static Settings instance;
+	public Vector2 savePosition;
+	public string saveScene = "Forest_SpawnPlains";
+}
+
+public class GameSettings : MonoBehaviour
+{
+	
+	public static GameSettings instance;
+	
+	[Header("Game")]
+	public SpawnPoint playerSpawn;
 
 	[Header("Audio")]
 	[Range(0, 1)]

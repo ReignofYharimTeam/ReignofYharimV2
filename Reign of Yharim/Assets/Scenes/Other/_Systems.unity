@@ -189,7 +189,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   currentBiome: 
   prevBiome: 
-  daythemenum: 0
 --- !u!1 &69864914
 GameObject:
   m_ObjectHideFlags: 0
@@ -450,7 +449,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   barTexture: {fileID: 448951221}
-  playerScript: {fileID: 2130318004}
   barStep: 69
 --- !u!1 &1197147714 stripped
 GameObject:
@@ -1372,6 +1370,7 @@ MonoBehaviour:
   gravityf: 100
   terminalVel: 30
   wings: 0
+  fallImmune: 0
   acceleration: 1
   currentSpeed: 0
   flipped: 0
@@ -1380,6 +1379,7 @@ MonoBehaviour:
   XKnockback: 25
   YKnockback: 5
   YKnockbackJumpUp: 15
+  lastGroundedPos: {x: 0, y: 0, z: 0}
   RB: {fileID: 2130318005}
   GroundCheck: {fileID: 1257932783}
   GroundLayer:
