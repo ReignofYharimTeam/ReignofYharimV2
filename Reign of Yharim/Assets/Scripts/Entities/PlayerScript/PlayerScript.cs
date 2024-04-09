@@ -1,5 +1,8 @@
+using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEditor;
 
 public class PlayerScript : MonoBehaviour, IEntity
 {
@@ -28,6 +31,7 @@ public class PlayerScript : MonoBehaviour, IEntity
 	public float gravityf = 8f;
 	public float terminalVel = 8f;
 	public bool wings = false;
+	public bool fallImmune = false;
 	public float acceleration = 0;
 	public float currentSpeed = 0;
 	public bool flipped = false;
@@ -45,16 +49,18 @@ public class PlayerScript : MonoBehaviour, IEntity
 	private RaycastHit2D horizontalSlopeHit;
 	private readonly float MAX_ANGLE = 50f;
 	private bool onSlope = false;
-	private bool onGround = false;
+	private bool onGround = false, wasGrounded = false;
 	private float slamVel = 0f;
 	private float jumpVel = 0f;
+	private bool hasRevive = false;
 	private bool invulnerable = false;
-	private bool iFrameImmune = false;
-	private float iFramesPerSecond = 1f;
+	//private bool iFrameImmune = false;
+	//private float iFramesPerSecond = 1f;
 	private bool coyoteTicker = false;
 	private float coyoteTime = 1f;
 	private bool coyoteJump = false;
 
+	[SerializeField] private Vector3 lastGroundedPos;
 	[SerializeField] private Rigidbody2D RB;
 	[SerializeField] private Transform GroundCheck;
 	[SerializeField] private LayerMask GroundLayer;
@@ -206,6 +212,32 @@ public class PlayerScript : MonoBehaviour, IEntity
 			coyoteTime = maxCoyoteTime;
 			_flightTime = flightTime;
 			_jumpTime = jumpTime;
+			if (!wasGrounded)
+			{
+				wasGrounded = true;
+				if (lastGroundedPos.y > gameObject.transform.position.y)
+				{
+					float falldmgmulti = 1f;
+					if (slam)
+						falldmgmulti = slamSpeed/10;
+					if (wings || fallImmune)
+						falldmgmulti = 0f;
+					float falldmg = (10f*((lastGroundedPos.y-gameObject.transform.position.y)-25f))*falldmgmulti;
+					if (falldmg >= 1)
+					{
+						if (health == maxHealth)
+						{
+							falldmg = maxHealth-1;
+						}
+						damage(falldmg);
+					}
+				}
+			}
+			lastGroundedPos = gameObject.transform.position;
+		}
+		else if (wasGrounded)
+		{
+			wasGrounded = false;
 		}
 
 		// left-right movement
@@ -224,6 +256,7 @@ public class PlayerScript : MonoBehaviour, IEntity
             {
                 // TODO: wing flight n such
                 _flightTime--;
+				lastGroundedPos = gameObject.transform.position;
                 if (_flightTime <= 0)
                     jump = false;
             }
@@ -263,8 +296,21 @@ public class PlayerScript : MonoBehaviour, IEntity
 	{
 		if (!invulnerable)
 		{
+			FMODUnity.EventReference[] hitEvents = {
+				FMODEvents.instance.PlayerHit1, 
+				FMODEvents.instance.PlayerHit2, 
+				FMODEvents.instance.PlayerHit3};
+			AudioManager.instance.PlayOneShot(hitEvents[(new System.Random()).Next(hitEvents.Length)]);
 			health = Mathf.FloorToInt(health - damage);
+			if (health <= 0 && !hasRevive)
+				Jerma();
+			else{}
 		}
+	}
+	
+	public void Jerma()
+	{
+		SceneManager.LoadSceneAsync("Dead");
 	}
 
 	public void OnTriggerEnter2D(Collider2D collision)

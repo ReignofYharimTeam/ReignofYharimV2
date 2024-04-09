@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -11,26 +12,26 @@ using UnityEditor;
 
 [System.Serializable] public enum TriggerType
 {
-	BiomeLoading,
+	SceneLoading,
 	ObjectToggling,
 	CutsceneStarting,
 	BiomeDetection,
-	ArenaLoading,
 	EventStarter,
 	BossFight
 }
 
 public class EventTrigger : MonoBehaviour
 {
+	public static bool APRILFOOLS = (DateTime.Now.Day == 1 && DateTime.Now.Month == 4);
 	public TriggerType triggerType;
 	public SceneAsset sceneToLoad, sceneToUnload;
 	public GameObject[] objectsToToggle;
-	public Vector3 newPlayerPos;
+	public Vector2 newPlayerPos;
 	public bool toggleOnExit = true;
 
 	public void Load()
 	{
-		if ((triggerType == TriggerType.BiomeLoading || triggerType == TriggerType.ArenaLoading || triggerType == TriggerType.EventStarter) && sceneToLoad != null)
+		if ((triggerType == TriggerType.SceneLoading || triggerType == TriggerType.EventStarter) && sceneToLoad != null)
 		{
 			Debug.Log($"Loading {sceneToLoad.name}");
 			bool sceneloaded = false;
@@ -47,16 +48,16 @@ public class EventTrigger : MonoBehaviour
 			{
 				SceneManager.LoadSceneAsync(sceneToLoad.name, LoadSceneMode.Additive);
 			}
-			if (triggerType == TriggerType.ArenaLoading)
+			if (newPlayerPos != new Vector2())
 			{
-				PlayerScript.instance.transform.position = newPlayerPos;
+				PlayerScript.instance.gameObject.transform.position = newPlayerPos;
 			}
 		}
 	}
 	
 	public void Unload()
 	{
-		if ((triggerType == TriggerType.BiomeLoading || triggerType == TriggerType.ArenaLoading || triggerType == TriggerType.EventStarter) && sceneToUnload != null)
+		if ((triggerType == TriggerType.SceneLoading || triggerType == TriggerType.EventStarter) && sceneToUnload != null)
 		{
 			Debug.Log($"Unloading {sceneToUnload.name}");
 			for (int j = 0; j < SceneManager.sceneCount; j++)
@@ -71,19 +72,41 @@ public class EventTrigger : MonoBehaviour
 		}
 	}
 
+	/* 
+	public bool disabledd = true;
 	public void ToggleObj(bool toggle)
 	{
 		for (int i = 0; i < objectsToToggle.Length; i++)
 		{
-			objectsToToggle[i].SetActive(toggle);
+			if (objectsToToggle[i].TryGetComponent<SpriteRenderer>(out SpriteRenderer rend))
+			{
+				if (disabledd && toggle)
+				{
+					while (rend.color.a > 0)
+					{	
+						rend.color -= new Color(0, 0, 0, .01f);
+					}
+					disabledd = true;
+				}
+	
+				else if (!disabledd && !toggle)
+				{
+					while (rend.color.a < 1)
+					{	
+						rend.color += new Color(0, 0, 0, .01f);
+					}
+					disabledd = false;
+				}
+			}
 		}
 	}
+	*/
 
 	public void TriggerEnter(Collider2D collision) 
 	{
 		if (triggerType == TriggerType.ObjectToggling)
 		{
-			ToggleObj(false);
+			//ToggleObj(false);
 		}
 		Unload();
 		Load();
@@ -93,7 +116,7 @@ public class EventTrigger : MonoBehaviour
 	{
 		if (triggerType == TriggerType.ObjectToggling && toggleOnExit)
 		{
-			ToggleObj(true);
+			//ToggleObj(true);
 		}
 	}
 
@@ -104,7 +127,7 @@ public class EventTrigger : MonoBehaviour
 			int index = gameObject.scene.name.IndexOf("_");
 			if (index >= 0)
 			{
-				BiomeSystem.instance.currentBiome = gameObject.scene.name.Substring(0, index); // cuts everything past the first _ from the scene name to become the biome name, same as the old system
+				BiomeSystem.instance.currentBiome = gameObject.scene.name.Substring(0, index);  // cuts everything past the first _ from the scene name to become the biome name, same as the old system
 			}
 		}
 	}

@@ -9,9 +9,12 @@ EditorBuildSettings:
     path: Assets/Scenes/JacobBrysonTest.unity
     guid: 2cda990e2423bbf4892e6590ba056729
   - enabled: 1
-    path: Assets/Scenes/Biomes/Forest_SpawnPlains.unity
+    path: Assets/Scenes/Biomes/SpawnPlains/Forest_SpawnPlains.unity
     guid: a1c26769caf1d264888e4f8af60dd6d2
   - enabled: 1
     path: Assets/Scenes/Other/_Systems.unity
     guid: 7a51b26a055254841a0c0a639dd11868
+  - enabled: 1
+    path: Assets/Scenes/Other/Dead.unity
+    guid: c71cd07abb16b6b4fa66f3d8791e4d52
   m_configObjects: {}
