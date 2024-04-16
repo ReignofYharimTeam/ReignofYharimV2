@@ -29,45 +29,47 @@ public class EventTrigger : MonoBehaviour
 	public Vector2 newPlayerPos;
 	public bool toggleOnExit = true;
 
-	public void Load()
+	public void Load(string scenetoload = "")
 	{
-		if ((triggerType == TriggerType.SceneLoading || triggerType == TriggerType.EventStarter) && sceneToLoad != null)
+		if (scenetoload == "")
 		{
-			Debug.Log($"Loading {sceneToLoad.name}");
-			bool sceneloaded = false;
-			for (int j = 0; j < SceneManager.sceneCount; j++)
+			scenetoload = sceneToLoad.name;
+		}
+		Debug.Log($"Loading {scenetoload}");
+		bool sceneloaded = false;
+		for (int j = 0; j < SceneManager.sceneCount; j++)
+		{
+			Scene loadedScene = SceneManager.GetSceneAt(j);
+			if (loadedScene.name == scenetoload)
 			{
-				Scene loadedScene = SceneManager.GetSceneAt(j);
-				if (loadedScene.name == sceneToLoad.name)
-				{
-					sceneloaded = true;
-					break;
-				}
+				sceneloaded = true;
+				break;
 			}
-			if (!sceneloaded)
-			{
-				SceneManager.LoadSceneAsync(sceneToLoad.name, LoadSceneMode.Additive);
-			}
-			if (newPlayerPos != new Vector2())
-			{
-				PlayerScript.instance.gameObject.transform.position = newPlayerPos;
-			}
+		}
+		if (!sceneloaded)
+		{
+			SceneManager.LoadSceneAsync(scenetoload, LoadSceneMode.Additive);
+		}
+		if (newPlayerPos != new Vector2())
+		{
+			PlayerScript.instance.gameObject.transform.position = newPlayerPos;
 		}
 	}
 	
-	public void Unload()
+	public void Unload(string scenetounload = "")
 	{
-		if ((triggerType == TriggerType.SceneLoading || triggerType == TriggerType.EventStarter) && sceneToUnload != null)
+		if (scenetounload == "")
 		{
-			Debug.Log($"Unloading {sceneToUnload.name}");
-			for (int j = 0; j < SceneManager.sceneCount; j++)
+			scenetounload = sceneToUnload.name;
+		}
+		Debug.Log($"Unloading {scenetounload}");
+		for (int j = 0; j < SceneManager.sceneCount; j++)
+		{
+			Scene loadedScene = SceneManager.GetSceneAt(j);
+			if (loadedScene.name == scenetounload)
 			{
-				Scene loadedScene = SceneManager.GetSceneAt(j);
-				if (loadedScene.name == sceneToUnload.name)
-				{
-					SceneManager.UnloadSceneAsync(sceneToUnload.name);
-					break;
-				}
+				SceneManager.UnloadSceneAsync(scenetounload);
+				break;
 			}
 		}
 	}
@@ -108,8 +110,11 @@ public class EventTrigger : MonoBehaviour
 		{
 			//ToggleObj(false);
 		}
-		Unload();
-		Load();
+		if (triggerType == TriggerType.SceneLoading || triggerType == TriggerType.EventStarter) 
+		{
+			Unload(sceneToUnload.name);
+			Load(sceneToLoad.name);
+		}
 	}
 
 	public void TriggerExit(Collider2D collision)

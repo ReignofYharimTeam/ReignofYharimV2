@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -13,7 +14,7 @@ public class Lighting : MonoBehaviour
 		lighting = GetComponent<Light2D>();
 	}
 
-	void Update() // most of this is based off the old system, but this is easy to understand and can be changed later
+	void Update()
 	{
 		int count = WorldTime.instance.count;
 		// formula is (count-start)/(end-start)
@@ -26,12 +27,12 @@ public class Lighting : MonoBehaviour
 
 		if (count >= 1000 && day)
 		{
-			lighting.intensity = minLight + ((((count-1000f)/(19.5f*60f-1000f))-maxLight)/(minLight-maxLight)); // why did i say this was easy to understand idfk whats even going on here anymore bruhhh
+			lighting.intensity = Mathf.Lerp(minLight, maxLight, (count-1000f)/(19.5f*60f-1000f));
 		}
 
 		if (count < 472 && day)
 		{
-			lighting.intensity = (minLight*2) + ((((count-4.5f*60f)/(472f-4.5f*60f))-minLight)/(maxLight-minLight));
+			lighting.intensity = Mathf.Lerp(minLight, maxLight, (count-4.5f*60f)/(472f-4.5f*60f));
 		}
 
 		if (count < 1000 && count >= 472)
