@@ -413,7 +413,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 176861472}
         m_TargetAssemblyTypeName: DeathScreen, Assembly-CSharp
-        m_MethodName: Respawn
+        m_MethodName: StartRespawn
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
