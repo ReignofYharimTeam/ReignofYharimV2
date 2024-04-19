@@ -32,6 +32,8 @@ public class PlayerScript : MonoBehaviour, IEntity
 	public float terminalVel = 8f;
 	public bool wings = false;
 	public bool fallImmune = false;
+	public float safeFallDistance = 25f;
+	public float preFallDmgMulti = 10f;
 	public float acceleration = 0;
 	public float currentSpeed = 0;
 	public bool flipped = false;
@@ -60,7 +62,7 @@ public class PlayerScript : MonoBehaviour, IEntity
 	private float coyoteTime = 1f;
 	private bool coyoteJump = false;
 
-	[SerializeField] private Vector3 lastGroundedPos;
+	[SerializeField] private float lastGroundedY;
 	[SerializeField] private Rigidbody2D RB;
 	[SerializeField] private Transform GroundCheck;
 	[SerializeField] private LayerMask GroundLayer;
@@ -213,25 +215,21 @@ public class PlayerScript : MonoBehaviour, IEntity
 			if (!wasGrounded)
 			{
 				wasGrounded = true;
-				if (lastGroundedPos.y > gameObject.transform.position.y)
+				if (lastGroundedY > gameObject.transform.position.y)
 				{
 					float falldmgmulti = 1f;
 					if (slam)
 						falldmgmulti = slamSpeed/10;
 					if (wings || fallImmune)
 						falldmgmulti = 0f;
-					float falldmg = (10f*((lastGroundedPos.y-gameObject.transform.position.y)-25f))*falldmgmulti;
+					float falldmg = (preFallDmgMulti*((lastGroundedY-gameObject.transform.position.y)-safeFallDistance))*falldmgmulti;
 					if (falldmg >= 1)
 					{
-						if (health == maxHealth)
-						{
-							falldmg = maxHealth-1;
-						}
 						damage(falldmg);
 					}
 				}
 			}
-			lastGroundedPos = gameObject.transform.position;
+			lastGroundedY = gameObject.transform.position.y;
 		}
 		else if (wasGrounded)
 		{
@@ -254,7 +252,7 @@ public class PlayerScript : MonoBehaviour, IEntity
             {
                 // TODO: wing flight n such
                 _flightTime--;
-				lastGroundedPos = gameObject.transform.position;
+				lastGroundedY = gameObject.transform.position.y;
                 if (_flightTime <= 0)
                     jump = false;
             }
