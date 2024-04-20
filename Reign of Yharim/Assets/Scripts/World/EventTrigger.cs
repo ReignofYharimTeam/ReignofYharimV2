@@ -13,7 +13,6 @@ using UnityEditor;
 [System.Serializable] public enum TriggerType
 {
 	SceneLoading,
-	ObjectToggling,
 	CutsceneStarting,
 	BiomeDetection,
 	EventStarter,
@@ -25,15 +24,16 @@ public class EventTrigger : MonoBehaviour
 	public static bool APRILFOOLS = (DateTime.Now.Day == 1 && DateTime.Now.Month == 4);
 	public TriggerType triggerType;
 	public SceneAsset sceneToLoad, sceneToUnload;
-	public GameObject[] objectsToToggle;
 	public Vector2 newPlayerPos;
-	public bool toggleOnExit = true;
+	public bool toggleOnExit = true, fadeBlack;
+	
 
-	public void Load(string scenetoload = "")
+	public void Load(string scenetoload = "", bool fade = false)
 	{
 		if (scenetoload == "")
 		{
 			scenetoload = sceneToLoad.name;
+			fade = fadeBlack;
 		}
 		Debug.Log($"Loading {scenetoload}");
 		bool sceneloaded = false;
@@ -46,6 +46,10 @@ public class EventTrigger : MonoBehaviour
 				break;
 			}
 		}
+		if (fade)
+		{
+			FadeBlack(true);
+		}
 		if (!sceneloaded)
 		{
 			SceneManager.LoadSceneAsync(scenetoload, LoadSceneMode.Additive);
@@ -53,6 +57,10 @@ public class EventTrigger : MonoBehaviour
 		if (newPlayerPos != new Vector2())
 		{
 			PlayerScript.instance.gameObject.transform.position = newPlayerPos;
+		}
+		if (fade)
+		{
+			FadeBlack(false);
 		}
 	}
 	
@@ -74,56 +82,16 @@ public class EventTrigger : MonoBehaviour
 		}
 	}
 
-	/* 
-	public bool disabledd = true;
-	public void ToggleObj(bool toggle)
-	{
-		for (int i = 0; i < objectsToToggle.Length; i++)
-		{
-			if (objectsToToggle[i].TryGetComponent<SpriteRenderer>(out SpriteRenderer rend))
-			{
-				if (disabledd && toggle)
-				{
-					while (rend.color.a > 0)
-					{	
-						rend.color -= new Color(0, 0, 0, .01f);
-					}
-					disabledd = true;
-				}
-	
-				else if (!disabledd && !toggle)
-				{
-					while (rend.color.a < 1)
-					{	
-						rend.color += new Color(0, 0, 0, .01f);
-					}
-					disabledd = false;
-				}
-			}
-		}
-	}
-	*/
-
 	public void TriggerEnter(Collider2D collision) 
 	{
-		if (triggerType == TriggerType.ObjectToggling)
-		{
-			//ToggleObj(false);
-		}
 		if (triggerType == TriggerType.SceneLoading || triggerType == TriggerType.EventStarter) 
 		{
-			Unload(sceneToUnload.name);
-			Load(sceneToLoad.name);
+			Unload();
+			Load();
 		}
 	}
 
-	public void TriggerExit(Collider2D collision)
-	{
-		if (triggerType == TriggerType.ObjectToggling && toggleOnExit)
-		{
-			//ToggleObj(true);
-		}
-	}
+	public void TriggerExit(Collider2D collision) {}
 
 	public void TriggerStay(Collider2D collision) 
 	{
@@ -133,6 +101,29 @@ public class EventTrigger : MonoBehaviour
 			if (index >= 0)
 			{
 				BiomeSystem.instance.currentBiome = gameObject.scene.name.Substring(0, index);  // cuts everything past the first _ from the scene name to become the biome name, same as the old system
+			}
+		}
+	}
+
+	public static SpriteRenderer blackScreen;
+	public void FadeBlack(bool toggle)
+	{
+		if (blackScreen == null)
+		{
+			blackScreen = GameObject.Find("Black Screen").GetComponent<SpriteRenderer>();
+		}
+		if (toggle)
+		{
+			while (blackScreen.color.a < 1f)
+			{
+				blackScreen.color += new Color(0, 0, 0, 1f);
+			}
+		}
+		else
+		{
+			while (blackScreen.color.a > 0f)
+			{
+				blackScreen.color -= new Color(0, 0, 0, 1f);
 			}
 		}
 	}

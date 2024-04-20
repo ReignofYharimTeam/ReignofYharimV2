@@ -17,7 +17,7 @@ public class LoadingThing : MonoBehaviour
 		EventTrigger defl = GameObject.Find("Default Trigger").GetComponent<EventTrigger>();
 		defl.Load("_Systems");
 		Debug.Log("Systems loaded");
-		defl.Load(GameSettings.instance.saveScene);
+		defl.Load(GameSettings.instance.saveScene, true);
 		Debug.Log($"The {GameSettings.instance.saveScene} loaded");
 		yield return new WaitForSeconds(1f);
 		if (GameSettings.instance.savePosition != new Vector2())
