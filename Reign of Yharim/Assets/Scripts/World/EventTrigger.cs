@@ -28,12 +28,11 @@ public class EventTrigger : MonoBehaviour
 	public bool toggleOnExit = true, fadeBlack;
 	
 
-	public void Load(string scenetoload = "", bool fade = false)
+	public void Load(string scenetoload = "")
 	{
 		if (scenetoload == "")
 		{
 			scenetoload = sceneToLoad.name;
-			fade = fadeBlack;
 		}
 		Debug.Log($"Loading {scenetoload}");
 		bool sceneloaded = false;
@@ -46,7 +45,7 @@ public class EventTrigger : MonoBehaviour
 				break;
 			}
 		}
-		if (fade)
+		if (fadeBlack)
 		{
 			FadeBlack(true);
 		}
@@ -58,7 +57,7 @@ public class EventTrigger : MonoBehaviour
 		{
 			PlayerScript.instance.gameObject.transform.position = newPlayerPos;
 		}
-		if (fade)
+		if (fadeBlack)
 		{
 			FadeBlack(false);
 		}
