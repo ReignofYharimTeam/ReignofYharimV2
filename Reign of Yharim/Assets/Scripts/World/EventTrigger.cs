@@ -30,13 +30,13 @@ public class EventTrigger : MonoBehaviour
 
 	public void Load(string scenetoload = "")
 	{
-		if (scenetoload == "")
+		if (scenetoload == "") //if load is called without anything, set scenetoload to the variable
 		{
 			scenetoload = sceneToLoad.name;
 		}
 		Debug.Log($"Loading {scenetoload}");
 		bool sceneloaded = false;
-		for (int j = 0; j < SceneManager.sceneCount; j++)
+		for (int j = 0; j < SceneManager.sceneCount; j++) //sceneloaded will be true if the scene requested to load is already loaded
 		{
 			Scene loadedScene = SceneManager.GetSceneAt(j);
 			if (loadedScene.name == scenetoload)
@@ -49,7 +49,7 @@ public class EventTrigger : MonoBehaviour
 		{
 			FadeBlack(true);
 		}
-		if (!sceneloaded)
+		if (sceneloaded == false)
 		{
 			SceneManager.LoadSceneAsync(scenetoload, LoadSceneMode.Additive);
 		}
