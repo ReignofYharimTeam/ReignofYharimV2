@@ -13,7 +13,6 @@ using UnityEditor;
 [System.Serializable] public enum TriggerType
 {
 	SceneLoading,
-	ObjectToggling,
 	CutsceneStarting,
 	BiomeDetection,
 	EventStarter,
@@ -25,100 +24,73 @@ public class EventTrigger : MonoBehaviour
 	public static bool APRILFOOLS = (DateTime.Now.Day == 1 && DateTime.Now.Month == 4);
 	public TriggerType triggerType;
 	public SceneAsset sceneToLoad, sceneToUnload;
-	public GameObject[] objectsToToggle;
 	public Vector2 newPlayerPos;
-	public bool toggleOnExit = true;
+	public bool toggleOnExit = true, fadeBlack;
+	
 
-	public void Load()
+	public void Load(string scenetoload = "")
 	{
-		if ((triggerType == TriggerType.SceneLoading || triggerType == TriggerType.EventStarter) && sceneToLoad != null)
+		if (scenetoload == "")
 		{
-			Debug.Log($"Loading {sceneToLoad.name}");
-			bool sceneloaded = false;
-			for (int j = 0; j < SceneManager.sceneCount; j++)
+			scenetoload = sceneToLoad.name;
+		}
+		Debug.Log($"Loading {scenetoload}");
+		bool sceneloaded = false;
+		for (int j = 0; j < SceneManager.sceneCount; j++)
+		{
+			Scene loadedScene = SceneManager.GetSceneAt(j);
+			if (loadedScene.name == scenetoload)
 			{
-				Scene loadedScene = SceneManager.GetSceneAt(j);
-				if (loadedScene.name == sceneToLoad.name)
-				{
-					sceneloaded = true;
-					break;
-				}
+				sceneloaded = true;
+				break;
 			}
-			if (!sceneloaded)
-			{
-				SceneManager.LoadSceneAsync(sceneToLoad.name, LoadSceneMode.Additive);
-			}
-			if (newPlayerPos != new Vector2())
-			{
-				PlayerScript.instance.gameObject.transform.position = newPlayerPos;
-			}
+		}
+		if (fadeBlack)
+		{
+			FadeBlack(true);
+		}
+		if (!sceneloaded)
+		{
+			SceneManager.LoadSceneAsync(scenetoload, LoadSceneMode.Additive);
+		}
+		if (newPlayerPos != new Vector2())
+		{
+			PlayerScript.instance.gameObject.transform.position = newPlayerPos;
+		}
+		if (fadeBlack)
+		{
+			FadeBlack(false);
 		}
 	}
 	
-	public void Unload()
+	public void Unload(string scenetounload = "")
 	{
-		if ((triggerType == TriggerType.SceneLoading || triggerType == TriggerType.EventStarter) && sceneToUnload != null)
+		if (scenetounload == "")
 		{
-			Debug.Log($"Unloading {sceneToUnload.name}");
-			for (int j = 0; j < SceneManager.sceneCount; j++)
+			scenetounload = sceneToUnload.name;
+		}
+		Debug.Log($"Unloading {scenetounload}");
+		for (int j = 0; j < SceneManager.sceneCount; j++)
+		{
+			Scene loadedScene = SceneManager.GetSceneAt(j);
+			if (loadedScene.name == scenetounload)
 			{
-				Scene loadedScene = SceneManager.GetSceneAt(j);
-				if (loadedScene.name == sceneToUnload.name)
-				{
-					SceneManager.UnloadSceneAsync(sceneToUnload.name);
-					break;
-				}
+				SceneManager.UnloadSceneAsync(scenetounload);
+				break;
 			}
 		}
 	}
-
-	/* 
-	public bool disabledd = true;
-	public void ToggleObj(bool toggle)
-	{
-		for (int i = 0; i < objectsToToggle.Length; i++)
-		{
-			if (objectsToToggle[i].TryGetComponent<SpriteRenderer>(out SpriteRenderer rend))
-			{
-				if (disabledd && toggle)
-				{
-					while (rend.color.a > 0)
-					{	
-						rend.color -= new Color(0, 0, 0, .01f);
-					}
-					disabledd = true;
-				}
-	
-				else if (!disabledd && !toggle)
-				{
-					while (rend.color.a < 1)
-					{	
-						rend.color += new Color(0, 0, 0, .01f);
-					}
-					disabledd = false;
-				}
-			}
-		}
-	}
-	*/
 
 	public void TriggerEnter(Collider2D collision) 
 	{
-		if (triggerType == TriggerType.ObjectToggling)
+		if (triggerType == TriggerType.SceneLoading || triggerType == TriggerType.EventStarter) 
 		{
-			//ToggleObj(false);
+			Unload();
+			Load();
 		}
-		Unload();
-		Load();
 	}
 
-	public void TriggerExit(Collider2D collision)
-	{
-		if (triggerType == TriggerType.ObjectToggling && toggleOnExit)
-		{
-			//ToggleObj(true);
-		}
-	}
+	public void TriggerExit(Collider2D collision) {}
 
 	public void TriggerStay(Collider2D collision) 
 	{
@@ -128,6 +100,29 @@ public class EventTrigger : MonoBehaviour
 			if (index >= 0)
 			{
 				BiomeSystem.instance.currentBiome = gameObject.scene.name.Substring(0, index);  // cuts everything past the first _ from the scene name to become the biome name, same as the old system
+			}
+		}
+	}
+
+	public static SpriteRenderer blackScreen;
+	public void FadeBlack(bool toggle)
+	{
+		if (blackScreen == null)
+		{
+			blackScreen = GameObject.Find("Black Screen").GetComponent<SpriteRenderer>();
+		}
+		if (toggle)
+		{
+			while (blackScreen.color.a < 1f)
+			{
+				blackScreen.color += new Color(0, 0, 0, 1f);
+			}
+		}
+		else
+		{
+			while (blackScreen.color.a > 0f)
+			{
+				blackScreen.color -= new Color(0, 0, 0, 1f);
 			}
 		}
 	}

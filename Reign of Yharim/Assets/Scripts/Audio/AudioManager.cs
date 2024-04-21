@@ -24,10 +24,6 @@ public class AudioManager : MonoBehaviour
 
 	private void Awake()
 	{
-		if (instance != null)
-		{
-			Debug.LogError($"Found more than one {this.name} script loaded");
-		}
 		instance = this;
 
 		forestTheme = CreateEventInstance(FMODEvents.instance.FullDay);
