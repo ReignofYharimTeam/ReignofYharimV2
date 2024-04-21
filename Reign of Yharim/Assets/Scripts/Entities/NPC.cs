@@ -34,13 +34,17 @@ public abstract class NPC : MonoBehaviour, IEntity
         get => RB.velocity;
         set => RB.velocity = value;
     }
+    public float rotation
+    {
+        get => RB.rotation;
+        set => RB.rotation = value;
+    }
 
     private Vector2 movingToo;
     private float movingTooSpeed;
     private easingFunction moveStyle = easingFunction.Linear;
     private bool gravityOn = true;
     private bool invulnerable = false;
-    private bool flying = true;
     private Vector2 smoothDampVel = Vector2.zero;
     private GameObject Player;
     private Rigidbody2D PlayerRB;
@@ -66,11 +70,6 @@ public abstract class NPC : MonoBehaviour, IEntity
     public void invincible(bool on)
     {
         invulnerable = on;
-    }
-
-    public void isAerialEnemy(bool on)
-    {
-        flying = on;
     }
 
     public void setHealth(float health)
@@ -122,7 +121,7 @@ public abstract class NPC : MonoBehaviour, IEntity
         return PlayerRB;
     }
 
-    public int getTick()
+    public static int getTick()
     {
         return tick;
     }
@@ -158,11 +157,6 @@ public abstract class NPC : MonoBehaviour, IEntity
         maxHealth = health;
     }
 
-    private void Update()
-    {
-
-    }
-
     private void FixedUpdate()
     {
         AI(Time.fixedDeltaTime);
@@ -174,7 +168,7 @@ public abstract class NPC : MonoBehaviour, IEntity
             tick = 0;
         }
 
-        if (flying)
+        if (!gravityOn)
         {
             switch (moveStyle)
             {
@@ -192,10 +186,6 @@ public abstract class NPC : MonoBehaviour, IEntity
                     break;
             }
         }
-        else
-        {
-            if (gravityOn)
-                velocity = EntityHelper.gravityCalculator(velocity, gravity, Time.fixedDeltaTime, gravityTerminalVelocity);
-        }
+        else velocity = EntityHelper.gravityCalculator(velocity, gravity, Time.fixedDeltaTime, gravityTerminalVelocity);
     }
 }

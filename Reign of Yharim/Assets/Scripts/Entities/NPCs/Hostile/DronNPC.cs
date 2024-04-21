@@ -8,7 +8,6 @@ public class DronNPC : NPC
     public override void AIStart()
     {
         Gravity(false);
-        isAerialEnemy(true);
     }
     public override void AI(float DeltaTime)
     {
