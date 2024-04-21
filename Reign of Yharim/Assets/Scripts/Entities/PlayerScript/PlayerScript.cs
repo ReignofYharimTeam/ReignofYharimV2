@@ -101,8 +101,8 @@ public class PlayerScript : MonoBehaviour, IEntity
 
 	private bool HorizontalSlopeCheck()
 	{
-		RaycastHit2D Righthit = Physics2D.Raycast(GroundCheck.position, transform.right, 1.1f, GroundLayer);
-		RaycastHit2D Lefthit = Physics2D.Raycast(GroundCheck.position, -transform.right, 1.1f, GroundLayer);
+		RaycastHit2D Righthit = Physics2D.Raycast(GroundCheck.position, transform.right, 0.75f, GroundLayer);
+		RaycastHit2D Lefthit = Physics2D.Raycast(GroundCheck.position, -transform.right, 0.75f, GroundLayer);
 
 		if (Righthit)
 		{
@@ -121,8 +121,8 @@ public class PlayerScript : MonoBehaviour, IEntity
 
 	private void Update()
 	{
-		Debug.DrawLine(GroundCheck.position, GroundCheck.position + new Vector3(1.1f, 0), Color.red);
-		Debug.DrawLine(GroundCheck.position, GroundCheck.position - new Vector3(1.1f, 0), Color.red);
+		Debug.DrawLine(GroundCheck.position, GroundCheck.position + new Vector3(0.75f, 0), Color.red);
+		Debug.DrawLine(GroundCheck.position, GroundCheck.position - new Vector3(0.75f, 0), Color.red);
 
 		move = 0;
 		if (Input.GetAxisRaw("Horizontal") != 0)
@@ -199,7 +199,7 @@ public class PlayerScript : MonoBehaviour, IEntity
 			velocity = Vector2.zero;
 			if (!HorizontalSlopeCheck())
 			{
-				position = new Vector2(position.x, GroundCheck.position.y + 1.46f);
+				position = new Vector2(position.x, GroundCheck.position.y + 1.375f);
 			}
 		}
 
