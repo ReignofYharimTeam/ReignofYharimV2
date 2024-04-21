@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Unity.Mathematics;
 using UnityEngine;
 
 public enum easingFunction
@@ -36,8 +37,8 @@ public abstract class NPC : MonoBehaviour, IEntity
     }
     public float rotation
     {
-        get => RB.rotation;
-        set => RB.rotation = value;
+        get => transform.rotation.eulerAngles.z;
+        set => transform.rotation = Quaternion.Euler(0, 0, value);
     }
 
     private Vector2 movingToo;

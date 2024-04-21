@@ -12,10 +12,12 @@ public class testNPC : NPC
         doAfterSeconds(10, () => {
             Debug.Log("waited for 10 seconds");
         });
+        
     }
 
     public override void AI(float DeltaTime)
     {
+        rotation += 1;
         moveToPosition(getPlayerPosition(), 5f);
     }
 }
