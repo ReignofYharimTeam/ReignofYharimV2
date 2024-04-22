@@ -30,7 +30,7 @@ public class AudioManager : MonoBehaviour
 		forestTheme.start();
 		forestTheme.setVolume(0f);
 		mainTheme = CreateEventInstance(FMODEvents.instance.Credits);
-		currentTheme = FMODEvents.instance.Credits.Path.Replace("event:/", "");
+		currentTheme = FMODEvents.instance.Credits.ToString();
 		mainTheme.start();
 		mainTheme.setVolume(0f);
 
@@ -83,7 +83,7 @@ public class AudioManager : MonoBehaviour
 
 	public void PlayMainTheme(EventReference eventReference)
 	{
-		if (currentTheme != eventReference.Path.Replace("event:/", ""))
+		if (currentTheme != eventReference.ToString())
 		{	
 			mainTheme.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT); // stop the main theme
 			float forvol = 1f;
@@ -96,13 +96,13 @@ public class AudioManager : MonoBehaviour
 			mainTheme.setVolume(1f); // make sure the volume isnt 0 for some reason
 			mainTheme = CreateEventInstance(eventReference); // set the new main theme
 			mainTheme.start(); // play the new main theme
-			currentTheme = eventReference.Path.Replace("event:/", "");
+			currentTheme = eventReference.ToString();
 		}
 	}
 
 	public void PlayForestTheme(EventReference eventReference)
 	{
-		if (currentTheme != eventReference.Path.Replace("event:/", ""))
+		if (currentTheme != eventReference.ToString())
 		{
 			forestTheme.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
 			mainTheme.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT); // stop the main theme
@@ -115,7 +115,7 @@ public class AudioManager : MonoBehaviour
 			forestTheme.setVolume(1f); // make sure its not too loud
 			forestTheme = CreateEventInstance(eventReference); // set the new forest theme
 			forestTheme.start(); // start it
-			currentTheme = eventReference.Path.Replace("event:/", "");
+			currentTheme = eventReference.ToString();
 		}
 	}
 

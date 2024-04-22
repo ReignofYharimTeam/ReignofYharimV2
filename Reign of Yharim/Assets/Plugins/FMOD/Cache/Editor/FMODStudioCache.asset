@@ -190,6 +190,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &-5296478682177648435
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Music/Other/Death
+  m_EditorClassIdentifier: 
+  Path: event:/Music/Other/Death
+  Guid:
+    Data1: 1674169547
+    Data2: 1143764965
+    Data3: 214159290
+    Data4: 810311021
+  Banks:
+  - {fileID: -913530817328531306}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 48000
 --- !u!114 &-4448614730524449850
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -489,7 +516,7 @@ MonoBehaviour:
   Path: ../Reign of Yharim FMOD/Build/Desktop/SFX.bank
   Name: SFX
   StudioPath: bank:/SFX
-  lastModified: 638480167518276363
+  lastModified: 638462130105822885
   FileSizes:
   - Name: Desktop
     Value: 557408
@@ -537,7 +564,7 @@ MonoBehaviour:
   Path: ../Reign of Yharim FMOD/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 638480167516183364
+  lastModified: 638493176913810122
   FileSizes:
   - Name: Desktop
     Value: 1526
@@ -629,7 +656,7 @@ MonoBehaviour:
   Path: ../Reign of Yharim FMOD/Build/Desktop/Music.bank
   Name: Music
   StudioPath: bank:/Music
-  lastModified: 638482393815365243
+  lastModified: 638493176917387437
   FileSizes:
   - Name: Desktop
     Value: 33017056
@@ -676,14 +703,14 @@ MonoBehaviour:
   - {fileID: 3351881443555101849}
   - {fileID: 2198751885930123031}
   - {fileID: -4020191057652466169}
-  - {fileID: 4194120825893072197}
+  - {fileID: -5296478682177648435}
   EditorParameters:
   - {fileID: 2000439651127228934}
   MasterBanks:
   - {fileID: -1261424783620340877}
   StringsBanks:
   - {fileID: 5144991679547222242}
-  cacheTime: 638482393815365243
+  cacheTime: 638493176917387437
   cacheVersion: 131616
 --- !u!114 &1328073629946520326
 MonoBehaviour:
@@ -1024,33 +1051,6 @@ MonoBehaviour:
   IsGlobal: 1
   Labels: []
   Exists: 1
---- !u!114 &4194120825893072197
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Music/Other/Death
-  m_EditorClassIdentifier: 
-  Path: event:/Music/Other/Death
-  Guid:
-    Data1: 1674169547
-    Data2: 1143764965
-    Data3: 214159290
-    Data4: 810311021
-  Banks:
-  - {fileID: -913530817328531306}
-  IsStream: 1
-  Is3D: 0
-  IsOneShot: 0
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 53620
 --- !u!114 &4426179058910799995
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1118,7 +1118,7 @@ MonoBehaviour:
   Path: ../Reign of Yharim FMOD/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 638482393813137250
+  lastModified: 638493176913850415
   FileSizes:
   - Name: Desktop
     Value: 2164

@@ -164,9 +164,25 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
+      propertyPath: sceneToLoad.m_SceneName
+      value: Forest_Trophy Hall
+      objectReference: {fileID: 0}
+    - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
+      propertyPath: sceneToLoad.m_SceneAsset
+      value: 
+      objectReference: {fileID: 102900000, guid: 0bd3028af3264084fad85a480e4444ff, type: 3}
+    - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
+      propertyPath: sceneToUnload.m_SceneName
+      value: Forest_Spawn Plains
+      objectReference: {fileID: 0}
+    - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: objectsToToggle.Array.size
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
+      propertyPath: sceneToUnload.m_SceneAsset
+      value: 
+      objectReference: {fileID: 102900000, guid: a1c26769caf1d264888e4f8af60dd6d2, type: 3}
     - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: objectsToToggle.Array.data[0]
       value: 
@@ -8164,9 +8180,25 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
+      propertyPath: sceneToLoad.m_SceneName
+      value: Forest_Jacob House
+      objectReference: {fileID: 0}
+    - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
+      propertyPath: sceneToLoad.m_SceneAsset
+      value: 
+      objectReference: {fileID: 102900000, guid: 679d16300b1a36f499fa88a905eab284, type: 3}
+    - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
+      propertyPath: sceneToUnload.m_SceneName
+      value: Forest_Spawn Plains
+      objectReference: {fileID: 0}
+    - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: objectsToToggle.Array.size
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
+      propertyPath: sceneToUnload.m_SceneAsset
+      value: 
+      objectReference: {fileID: 102900000, guid: a1c26769caf1d264888e4f8af60dd6d2, type: 3}
     - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: objectsToToggle.Array.data[0]
       value: 
@@ -24129,9 +24161,25 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
+      propertyPath: sceneToLoad.m_SceneName
+      value: Forest_Jacob House
+      objectReference: {fileID: 0}
+    - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
+      propertyPath: sceneToLoad.m_SceneAsset
+      value: 
+      objectReference: {fileID: 102900000, guid: 679d16300b1a36f499fa88a905eab284, type: 3}
+    - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
+      propertyPath: sceneToUnload.m_SceneName
+      value: Forest_Spawn Plains
+      objectReference: {fileID: 0}
+    - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: objectsToToggle.Array.size
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
+      propertyPath: sceneToUnload.m_SceneAsset
+      value: 
+      objectReference: {fileID: 102900000, guid: a1c26769caf1d264888e4f8af60dd6d2, type: 3}
     - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: objectsToToggle.Array.data[0]
       value: 
@@ -344301,8 +344349,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: -104.46295, y: 39.4968, z: 0}
-    m_Extent: {x: 1070.896, y: 51.892902, z: 0}
+    m_Center: {x: -104.464264, y: 39.4935, z: 0}
+    m_Extent: {x: 1070.8955, y: 51.891502, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0

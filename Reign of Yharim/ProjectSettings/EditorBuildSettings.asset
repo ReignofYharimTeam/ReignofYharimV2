@@ -20,4 +20,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Biomes/SpawnPlains/Forest_Trophy Hall.unity
     guid: 0bd3028af3264084fad85a480e4444ff
+  - enabled: 1
+    path: Assets/Scenes/Biomes/SpawnPlains/Forest_Jacob House.unity
+    guid: 679d16300b1a36f499fa88a905eab284
   m_configObjects: {}
