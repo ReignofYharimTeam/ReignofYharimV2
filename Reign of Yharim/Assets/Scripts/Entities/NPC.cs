@@ -49,7 +49,7 @@ public abstract class NPC : MonoBehaviour, IEntity
     private Vector2 smoothDampVel = Vector2.zero;
     private GameObject Player;
     private Rigidbody2D PlayerRB;
-    private static int tick = 0;
+    private int tick = 0;
     private bool iFrameImmune = false;
     private float iFrames = 1f;
     private bool playerImmunityToThisNpc = false;
@@ -122,7 +122,7 @@ public abstract class NPC : MonoBehaviour, IEntity
         return PlayerRB;
     }
 
-    public static int getTick()
+    public int getTick()
     {
         return tick;
     }
