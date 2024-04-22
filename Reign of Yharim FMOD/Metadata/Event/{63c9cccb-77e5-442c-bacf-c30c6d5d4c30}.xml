@@ -93,7 +93,10 @@
 	<object class="MixerBusPanner" id="{9b300918-793a-4a69-9fab-207ec13160e6}" />
 	<object class="SingleSound" id="{6ce6d659-cd98-4ed7-8ba8-7af3f5ab095a}">
 		<property name="length">
-			<value>53.620680272108842</value>
+			<value>48</value>
+		</property>
+		<property name="timelockedOffset">
+			<value>1</value>
 		</property>
 		<relationship name="audioFile">
 			<destination>{3f93157a-d104-4e5b-9932-360b556c3563}</destination>
@@ -118,10 +121,10 @@
 	</object>
 	<object class="LoopRegion" id="{aa17d83d-6df2-4ec5-a981-cd32176ef742}">
 		<property name="position">
-			<value>2</value>
+			<value>0.60000000000000009</value>
 		</property>
 		<property name="length">
-			<value>46</value>
+			<value>46.899999999999999</value>
 		</property>
 		<relationship name="timeline">
 			<destination>{bd9b0f22-0985-43f0-ae11-ba6b5e99d991}</destination>

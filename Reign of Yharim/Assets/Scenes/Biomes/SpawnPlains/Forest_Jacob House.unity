@@ -7260,9 +7260,25 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
+      propertyPath: sceneToLoad.m_SceneName
+      value: Forest_Spawn Plains
+      objectReference: {fileID: 0}
+    - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
+      propertyPath: sceneToLoad.m_SceneAsset
+      value: 
+      objectReference: {fileID: 102900000, guid: a1c26769caf1d264888e4f8af60dd6d2, type: 3}
+    - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
+      propertyPath: sceneToUnload.m_SceneName
+      value: Forest_Jacob House
+      objectReference: {fileID: 0}
+    - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: objectsToToggle.Array.size
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
+      propertyPath: sceneToUnload.m_SceneAsset
+      value: 
+      objectReference: {fileID: 102900000, guid: 679d16300b1a36f499fa88a905eab284, type: 3}
     - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: objectsToToggle.Array.data[0]
       value: 
@@ -7571,9 +7587,25 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
+      propertyPath: sceneToLoad.m_SceneName
+      value: Forest_Spawn Plains
+      objectReference: {fileID: 0}
+    - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
+      propertyPath: sceneToLoad.m_SceneAsset
+      value: 
+      objectReference: {fileID: 102900000, guid: a1c26769caf1d264888e4f8af60dd6d2, type: 3}
+    - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
+      propertyPath: sceneToUnload.m_SceneName
+      value: Forest_Jacob House
+      objectReference: {fileID: 0}
+    - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: objectsToToggle.Array.size
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
+      propertyPath: sceneToUnload.m_SceneAsset
+      value: 
+      objectReference: {fileID: 102900000, guid: 679d16300b1a36f499fa88a905eab284, type: 3}
     - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: objectsToToggle.Array.data[0]
       value: 
