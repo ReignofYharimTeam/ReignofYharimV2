@@ -20,8 +20,7 @@ public class PlayerUIManager : MonoBehaviour
         { 
             inventoryOpened = false;
         }
-        
-        Debug.Log(inventoryOpened);
+       
         inventoryObject.SetActive(inventoryOpened);
     }
 }
