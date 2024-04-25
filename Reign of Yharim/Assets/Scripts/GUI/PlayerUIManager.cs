@@ -55,7 +55,5 @@ public class PlayerUIManager : MonoBehaviour
                 break;
             }
         }
-
-        
     }
 }
