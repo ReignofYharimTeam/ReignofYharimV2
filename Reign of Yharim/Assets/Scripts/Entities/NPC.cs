@@ -54,7 +54,7 @@ public abstract class NPC : MonoBehaviour, IEntity
     private float iFrames = 1f;
     private bool playerImmunityToThisNpc = false;
 
-    public SpriteRenderer SpriteRenderer => Renderer;
+    SpriteRenderer IEntity.SpriteRenderer => Renderer;
 
     public void moveToPosition(Vector2 position, float speed, easingFunction style = easingFunction.Linear)
     {
