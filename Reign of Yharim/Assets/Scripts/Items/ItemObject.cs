@@ -8,6 +8,8 @@ public enum State { InInventory, OnGround, InHand }
 
 abstract class ItemObject : MonoBehaviour
 {
+    [SerializeField]
+    public SpriteRenderer Renderer;
     public int maxStack = 1;
     public bool itemAffectedByWorldGravity = true;
     public float pngScaleInInventory = 1.0f;
@@ -15,15 +17,12 @@ abstract class ItemObject : MonoBehaviour
     public string itemName = string.Empty;
     public string itemDesc = string.Empty;
     public bool canDespawn = true;
-    public Image png;
+    public bool isHeld = false;
+    public Vector2 offsetFromHand = Vector2.zero;
 
     public abstract void onDropped();
     public abstract void onDespawn();
     public abstract void OnUpdate();
     public abstract void onUse(MouseButton button, bool isHeld = false);
-    
-    private void Start()
-    {
-        // TODO
-    }
+
 }

@@ -7,7 +7,6 @@ using static UnityEditor.Progress;
 public class ItemManager
 {
     private static Dictionary<string, ItemObject> items = new Dictionary<string, ItemObject>();
-    private static Dictionary<string, ItemStack> itemStacks = new Dictionary<string, ItemStack>();
 
     private static ItemObject Register(GameObject item, String ID)
     {
