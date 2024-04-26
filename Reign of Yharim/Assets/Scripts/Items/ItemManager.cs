@@ -4,9 +4,10 @@ using System.Collections.Generic;
 using UnityEngine;
 using static UnityEditor.Progress;
 
-public class ItemManager
+abstract class ItemManager
 {
     private static Dictionary<string, ItemObject> items = new Dictionary<string, ItemObject>();
+    public static GameObject emptyItemStack;
 
     private static ItemObject Register(GameObject item, String ID)
     {
@@ -18,8 +19,7 @@ public class ItemManager
     }
 
     // this is where all the Register(Gameobject) would go.
-    private static void RegisterItems()
+    public static void RegisterItems()
     {
     }
-
 }
