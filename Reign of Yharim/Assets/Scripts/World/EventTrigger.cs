@@ -100,7 +100,7 @@ public class EventTrigger : MonoBehaviour
 		{
 			SceneManager.LoadSceneAsync(scenetoload, LoadSceneMode.Additive);
 		}
-		if (newPlayerPos != new Vector2())
+		if (newPlayerPos != new Vector2(0, 0))
 		{
 			PlayerScript.instance.gameObject.transform.position = newPlayerPos;
 		}
@@ -132,8 +132,8 @@ public class EventTrigger : MonoBehaviour
 	{
 		if (triggerType == TriggerType.SceneLoading || triggerType == TriggerType.EventStarter) 
 		{
-			Unload();
-			Load();
+				Unload();
+				Load();
 		}
 	}
 

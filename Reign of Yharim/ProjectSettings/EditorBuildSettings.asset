@@ -29,4 +29,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Biomes/SpawnPlains/Forest_Smithy.unity
     guid: 7082fa28cc5700946b998ceb61cfd55f
+  - enabled: 1
+    path: Assets/Scenes/Biomes/SpawnPlains/Forest_Underground.unity
+    guid: 377fbdb565e1d4b4fab4f404373239d4
   m_configObjects: {}
