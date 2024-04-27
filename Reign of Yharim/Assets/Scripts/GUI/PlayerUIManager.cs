@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -11,7 +12,7 @@ public class PlayerUIManager : MonoBehaviour
     [SerializeField] private Sprite RegularHotbar;
     private bool inventoryOpened;
     private int selectedHand = 0;
-    private List<GameObject> Slots = new List<GameObject>();
+    public static List<GameObject> Slots = new List<GameObject>();
     private KeyCode[] numberKeyCodes = {
         KeyCode.Alpha1,
         KeyCode.Alpha2,
@@ -19,6 +20,8 @@ public class PlayerUIManager : MonoBehaviour
         KeyCode.Alpha4,
         KeyCode.Alpha5,
     };
+
+    public static GameObject Hand { get; private set; } = ItemManager.emptyItemStack;
 
     private void Start()
     {
@@ -34,6 +37,17 @@ public class PlayerUIManager : MonoBehaviour
         }
 
         Debug.Log(Slots[0]);
+    }
+
+    public static bool setHand(GameObject itemObject) 
+    {
+        if (itemObject.GetComponent<ItemStack>() != null)
+        {
+            Hand = itemObject;
+            return true;
+        }
+        Debug.LogErrorFormat("Attempted to set {} as hand. GameObject does not contain ItemStack.", itemObject);
+        return false;
     }
 
     private void Update()
