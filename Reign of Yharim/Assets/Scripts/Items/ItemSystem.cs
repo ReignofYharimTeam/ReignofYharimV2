@@ -9,6 +9,7 @@ public class ItemSystem : MonoBehaviour
 
     void Start()
     {
+        ItemManager.emptyItemStack = emptyItem;
         ItemManager.RegisterItems();
     }
 }
