@@ -11,7 +11,8 @@ class ItemStack : MonoBehaviour
     public Rigidbody2D RB;
     public ItemObject ItemObject { get; private set; }
     public uint itemStackValue;
-    public ItemStackState state;
+    public ItemStackState state { get; private set; }
+
 
     public enum ItemStackState
     {
@@ -24,7 +25,7 @@ class ItemStack : MonoBehaviour
     {
         GameObject newStack = Instantiate(ItemManager.emptyItemStack);
         ItemStack itemStack = newStack.GetComponent<ItemStack>();
-        if (itemStack == null )
+        if (itemStack == null)
         {
         }
         itemStack.ItemObjectPrefab = itemPrefab;
@@ -55,13 +56,59 @@ class ItemStack : MonoBehaviour
                 ItemObject.UpdateInHand();
                 break;
             case ItemStackState.Ground:
-                ItemObject.UpdateOnGround();
+                updateInGround();
                 break;
         }
+    }
 
+    private void updateInGround()
+    {
         if (ItemObject.itemAffectedByWorldGravity)
-        {
             RB.velocity = EntityHelper.gravityCalculator(RB.velocity, 5f, Time.deltaTime, 25f);
+        else
+            RB.velocity = new Vector2(RB.velocity.x, Mathf.MoveTowards(RB.velocity.y, 0, 0.25f));
+        RB.velocity = new Vector2(Mathf.MoveTowards(RB.velocity.x, 0, 0.25f), RB.velocity.y);
+
+        ItemObject.UpdateOnGround();
+    }
+
+    public void changeStateToGround(Vector2 position, Vector2 vel)
+    {
+        state = ItemStackState.Ground;
+        RB.velocity = vel;
+        RB.position = position;
+    }
+
+    public ItemObject changeStateToHand()
+    {
+        PlayerUIManager.setHand(this.gameObject);
+        state = ItemStackState.Hand;
+        return ItemObject;
+    }
+
+    public bool changeStateToInventory(int inventoryPos = -1)
+    {
+        if (inventoryPos == -1)
+        {
+            foreach (var slot in PlayerUIManager.Slots)
+            {
+                ItemSlot itemSlot = slot.GetComponent<ItemSlot>();
+                if (itemSlot.itemStack == ItemManager.emptyItemStack)
+                {
+                    slot.GetComponent<ItemSlot>().itemStack = this.gameObject;
+                    return true;
+                }
+                else continue;
+            }
+            return false;
+        } else if (inventoryPos > PlayerUIManager.Slots.Count-1) return false;
+        else
+        {
+            if (PlayerUIManager.Slots[inventoryPos].GetComponent<ItemSlot>() == ItemManager.emptyItemStack)
+            {
+                PlayerUIManager.Slots[inventoryPos].GetComponent<ItemSlot>().itemStack = this.gameObject;
+                return true;
+            } else return false;
         }
     }
 }
