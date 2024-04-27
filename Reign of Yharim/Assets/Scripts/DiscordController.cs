@@ -11,7 +11,7 @@ public class DiscordController : MonoBehaviour {
 	void OnEnable() 
 	{
 		DontDestroyOnLoad(gameObject);
-		discord = new Discord.Discord(1206833634603044864, (System.UInt64)Discord.CreateFlags.Default);
+		discord = new Discord.Discord(1206833634603044864, (int)Discord.CreateFlags.Default);
 		var activityManager = discord.GetActivityManager();
 		var activity = new Discord.Activity
 		{

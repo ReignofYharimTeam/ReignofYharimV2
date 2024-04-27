@@ -9,7 +9,7 @@ EditorBuildSettings:
     path: Assets/Scenes/Biomes/SpawnPlains/Forest_Spawn Plains.unity
     guid: a1c26769caf1d264888e4f8af60dd6d2
   - enabled: 1
-    path: Assets/Scenes/Other/_Systems.unity
+    path: Assets/Scenes/Other/Systems.unity
     guid: 7a51b26a055254841a0c0a639dd11868
   - enabled: 1
     path: Assets/Scenes/Other/Dead.unity
@@ -32,4 +32,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Biomes/SpawnPlains/Forest_Underground.unity
     guid: 377fbdb565e1d4b4fab4f404373239d4
+  - enabled: 1
+    path: Assets/Scenes/Other/No Scene.unity
+    guid: 428be188483f41a41b9c0f9db8e6617a
   m_configObjects: {}

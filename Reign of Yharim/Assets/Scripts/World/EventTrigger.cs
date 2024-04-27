@@ -72,7 +72,16 @@ public class EventTrigger : MonoBehaviour
 	public TriggerType triggerType;
 	public SceneField sceneToLoad, sceneToUnload;
 	public Vector2 newPlayerPos;
-	public bool toggleOnExit = true, fadeBlack;
+	public bool toggleOnExit = true; // unused
+	public bool fadeBlack;
+	public static SpriteRenderer blackscreen;
+	public SpriteRenderer blackScreen;
+
+	public void Start()
+	{
+		if (blackScreen!=null)
+			blackscreen = blackScreen;
+	}
 	
 
 	public void Load(string scenetoload = "")
@@ -92,10 +101,6 @@ public class EventTrigger : MonoBehaviour
 				break;
 			}
 		}
-		if (fadeBlack)
-		{
-			FadeBlack(true);
-		}
 		if (sceneloaded == false)
 		{
 			SceneManager.LoadSceneAsync(scenetoload, LoadSceneMode.Additive);
@@ -103,10 +108,6 @@ public class EventTrigger : MonoBehaviour
 		if (newPlayerPos != new Vector2(0, 0))
 		{
 			PlayerScript.instance.gameObject.transform.position = newPlayerPos;
-		}
-		if (fadeBlack)
-		{
-			FadeBlack(false);
 		}
 	}
 	
@@ -130,10 +131,20 @@ public class EventTrigger : MonoBehaviour
 
 	public void TriggerEnter(Collider2D collision) 
 	{
+		if (fadeBlack)
+		{
+			FadeToBlack(true);
+		}
 		if (triggerType == TriggerType.SceneLoading || triggerType == TriggerType.EventStarter) 
 		{
+			if (sceneToUnload.SceneName != "No Scene")
 				Unload();
+			if (sceneToLoad.SceneName != "No Scene")
 				Load();
+		}
+		if (fadeBlack)
+		{
+			FadeToBlack(false);
 		}
 	}
 
@@ -151,26 +162,28 @@ public class EventTrigger : MonoBehaviour
 		}
 	}
 
-	public static SpriteRenderer blackScreen;
-	public void FadeBlack(bool toggle)
+	public void FadeToBlack(bool toggle) 
 	{
-		if (blackScreen == null)
-		{
-			blackScreen = GameObject.Find("Black Screen").GetComponent<SpriteRenderer>();
-		}
+		/*
+		Color start = new Color(0,0,0,0);
+		Color end = new Color(0,0,0,0);
 		if (toggle)
 		{
-			while (blackScreen.color.a < 1f)
-			{
-				blackScreen.color += new Color(0, 0, 0, 1f);
-			}
+			start = new Color(0,0,0,0);
+			end = new Color(0,0,0,1);
 		}
 		else
 		{
-			while (blackScreen.color.a > 0f)
-			{
-				blackScreen.color -= new Color(0, 0, 0, 1f);
-			}
+			start = new Color(0,0,0,1);
+			end = new Color(0,0,0,0);
 		}
+		for (float t = 0f; t < 2; t += Time.deltaTime) 
+		{
+			float normalizedTime = t;
+			blackscreen.color = Color.Lerp(start, end, normalizedTime);
+		}
+		blackscreen.color = end;
+		*/
+		blackscreen.gameObject.SetActive(toggle);
 	}
 }
