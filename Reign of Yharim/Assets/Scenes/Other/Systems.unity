@@ -157,8 +157,12 @@ MonoBehaviour:
   day: 1
   wasDay: 0
   showSun: 1
-  dayBg: {r: 0, g: 0, b: 0, a: 0}
+  dayBg: {r: 0, g: 0.9064064, b: 1, a: 0}
   nightBg: {r: 0, g: 0, b: 0, a: 0}
+  oldDayBg: {r: 0, g: 0, b: 0, a: 0}
+  oldNightBg: {r: 0, g: 0, b: 0, a: 0}
+  tempDay: {r: 0, g: 0, b: 0, a: 0}
+  tempNight: {r: 0, g: 0, b: 0, a: 0}
   cam: {fileID: 1410809685}
 --- !u!4 &65226973
 Transform:

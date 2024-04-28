@@ -57259,7 +57259,7 @@ MonoBehaviour:
   m_BlendStyleIndex: 0
   m_FalloffIntensity: 0.5
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 0.5
+  m_Intensity: 0
   m_LightVolumeIntensity: 1
   m_LightVolumeIntensityEnabled: 0
   m_ApplyToSortingLayers: 00000000056a0b6a8b02bd8e7dd3faf2
@@ -621425,7 +621425,7 @@ MonoBehaviour:
   m_BlendStyleIndex: 0
   m_FalloffIntensity: 0.694
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 1.4
+  m_Intensity: 1
   m_LightVolumeIntensity: 0
   m_LightVolumeIntensityEnabled: 0
   m_ApplyToSortingLayers: 00000000056a0b6a8b02bd8e7dd3faf2
@@ -621442,8 +621442,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: -104.46896, y: 39.50135, z: 0}
-    m_Extent: {x: 1070.8964, y: 51.896248, z: 0}
+    m_Center: {x: -104.470795, y: 39.5024, z: 0}
+    m_Extent: {x: 1070.894, y: 51.893497, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0
@@ -621827,7 +621827,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxLight: 1
-  minLight: 0.1
+  minLight: 0.005
 --- !u!1 &1834832078
 GameObject:
   m_ObjectHideFlags: 0
