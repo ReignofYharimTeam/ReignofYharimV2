@@ -111,6 +111,17 @@ class ItemStack : MonoBehaviour
             foreach (var slot in PlayerUIManager.Slots)
             {
                 ItemSlot itemSlot = slot.GetComponent<ItemSlot>();
+                if (itemSlot.itemStack.GetComponent<ItemStack>().ItemObject.ID == ItemObject.ID)
+                {
+                    itemSlot.itemStack.GetComponent<ItemStack>().itemStackValue++;
+                    Destroy(this.gameObject);
+                    return true;
+                }
+            }
+
+            foreach (var slot in PlayerUIManager.Slots)
+            {
+                ItemSlot itemSlot = slot.GetComponent<ItemSlot>();
                 if (itemSlot.itemStack == ItemManager.emptyItemStack)
                 {
                     state = ItemStackState.Inventory;
