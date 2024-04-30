@@ -8,12 +8,10 @@ public enum State { InInventory, OnGround, InHand }
 
 abstract class ItemObject : MonoBehaviour
 {
-    [SerializeField]
-    public SpriteRenderer ItemRenderer;
-    [SerializeField]
-    public BoxCollider2D WorldItemCollider;
-    [SerializeField]
-    public Rigidbody2D WorldItemRigidBody;
+    [SerializeField] public SpriteRenderer ItemRenderer;
+    [SerializeField] public BoxCollider2D WorldItemCollider;
+    [SerializeField] public Rigidbody2D WorldItemRigidBody;
+    
     public int maxStack = 1;
     public bool itemAffectedByWorldGravity = true;
     public bool WorldItemCanGoThroughBlocks = false;

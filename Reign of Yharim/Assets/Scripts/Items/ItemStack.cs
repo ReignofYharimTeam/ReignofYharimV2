@@ -50,18 +50,18 @@ class ItemStack : MonoBehaviour
         switch (state)
         {
             case ItemStackState.Inventory:
-                ItemObject.UpdateInInventory();
+                UpdateInInventory();
                 break;
             case ItemStackState.Hand:
-                ItemObject.UpdateInHand();
+                UpdateInHand();
                 break;
             case ItemStackState.Ground:
-                updateInGround();
+                updateOnGround();
                 break;
         }
     }
 
-    private void updateInGround()
+    private void updateOnGround()
     {
         if (ItemObject.itemAffectedByWorldGravity)
             RB.velocity = EntityHelper.gravityCalculator(RB.velocity, 5f, Time.deltaTime, 25f);
@@ -69,7 +69,25 @@ class ItemStack : MonoBehaviour
             RB.velocity = new Vector2(RB.velocity.x, Mathf.MoveTowards(RB.velocity.y, 0, 0.25f));
         RB.velocity = new Vector2(Mathf.MoveTowards(RB.velocity.x, 0, 0.25f), RB.velocity.y);
 
+        if (Collider.IsTouching(PlayerScript.instance.gameObject.GetComponent<BoxCollider2D>()))
+        {
+            if (changeStateToInventory())
+            {
+                Renderer.enabled = false;
+            }
+        }
+
         ItemObject.UpdateOnGround();
+    }
+
+    private void UpdateInHand()
+    {
+        ItemObject.UpdateInHand();
+    }
+
+    private void UpdateInInventory()
+    {
+        ItemObject.UpdateInInventory();
     }
 
     public void changeStateToGround(Vector2 position, Vector2 vel)
