@@ -6,6 +6,8 @@ public class ItemSystem : MonoBehaviour
 {
     [SerializeField]
     public GameObject emptyItem;
+    [SerializeField]
+    public static GameObject hand { get; private set; }
 
     void Start()
     {
