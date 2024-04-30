@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class ItemSystem : MonoBehaviour
 {
+    public static ItemSystem Instance;
     [SerializeField]
     public GameObject emptyItemStack;
 
@@ -14,5 +15,6 @@ public class ItemSystem : MonoBehaviour
     {
         ItemManager.emptyItemStack = emptyItemStack;
         ItemManager.RegisterItems();
+        Instance = this;
     }
 }

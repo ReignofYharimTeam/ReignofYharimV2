@@ -23,6 +23,8 @@ public class PlayerUIManager : MonoBehaviour
         KeyCode.Alpha5,
     };
 
+    private static GameObject currentHand;
+
     private void Start()
     {
         Slots.Clear();
@@ -44,8 +46,11 @@ public class PlayerUIManager : MonoBehaviour
 
     public static bool setHand(GameObject itemObject)
     {
-        if (itemObject.GetComponent<ItemStack>() != null)
+        ItemStack stack = itemObject.GetComponent<ItemStack>();
+        if (stack != null)
         {
+            itemObject.transform.parent = ItemSystem.Instance.hand.transform;
+            currentHand = itemObject;
             return true;
         }
         Debug.LogErrorFormat("Attempted to set {} as hand. GameObject does not contain ItemStack.", itemObject);
@@ -68,6 +73,11 @@ public class PlayerUIManager : MonoBehaviour
                 Slots[selectedHand].GetComponent<Image>().sprite = RegularHotbar;
                 selectedHand = i;
                 Slots[selectedHand].GetComponent<Image>().sprite = SelectedHotbar;
+
+                if (Slots[selectedHand].GetComponent<ItemSlot>().itemStack.Equals(ItemManager.emptyItemStack))
+                {
+                    currentHand = null;
+                }
                 break;
             }
         }
