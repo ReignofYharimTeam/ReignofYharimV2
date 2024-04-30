@@ -30,13 +30,20 @@ public class PlayerUIManager : MonoBehaviour
         foreach (Transform child in Hotbar.transform)
         {
             Slots.Add(child.gameObject);
+            child.gameObject.AddComponent<Button>().onClick.AddListener(inventorySlotClicked);
         }
         foreach (Transform child in inventoryObject.transform)
         {
             Slots.Add(child.gameObject);
+            child.gameObject.AddComponent<Button>().onClick.AddListener(inventorySlotClicked);
         }
 
-        Debug.Log(Slots[0]);
+        Slots[selectedHand].GetComponent<Image>().sprite = SelectedHotbar;
+    }
+
+    private void inventorySlotClicked()
+    {
+        Debug.Log("yup");
     }
 
     public static bool setHand(GameObject itemObject) 
