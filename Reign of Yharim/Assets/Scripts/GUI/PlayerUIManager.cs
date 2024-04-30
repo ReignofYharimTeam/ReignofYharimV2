@@ -25,6 +25,7 @@ public class PlayerUIManager : MonoBehaviour
 
     private void Start()
     {
+        Slots.Clear();
         inventoryObject.SetActive(false);
 
         foreach (Transform child in Hotbar.transform)
