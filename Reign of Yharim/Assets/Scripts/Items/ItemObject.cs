@@ -22,6 +22,8 @@ abstract class ItemObject : MonoBehaviour
     public bool canDespawn = true;
     public bool canBeHeld = false;
 
+    public abstract string ID { get; }
+
     public abstract void onDropped();
     public abstract void onDespawn();
     public abstract void OnUpdate();
