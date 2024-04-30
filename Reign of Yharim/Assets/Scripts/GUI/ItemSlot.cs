@@ -7,12 +7,24 @@ public class ItemSlot : MonoBehaviour
 {
     public GameObject itemStack = ItemManager.emptyItemStack;
     public Image itemRenderer;
+    public Button button;
+    public int InventorySlotNum;
 
-    void Start() { /* save/load goes here later on lol */ }
+    private void clicked()
+    {
+
+    }
+
+    void Start()
+    { 
+        button = GetComponent<Button>();
+        button.onClick.AddListener(clicked);
+    }
 
     void Update()
     {
-        if (itemStack.Equals(ItemManager.emptyItemStack)) 
+        button.enabled = PlayerUIManager.inventoryOpened;
+        if (itemStack.Equals(ItemManager.emptyItemStack))
         {
             itemRenderer.color = Color.clear;
         } else
