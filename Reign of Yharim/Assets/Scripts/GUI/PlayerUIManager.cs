@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
+using static UnityEditor.Progress;
 
 public class PlayerUIManager : MonoBehaviour
 {
@@ -41,7 +42,7 @@ public class PlayerUIManager : MonoBehaviour
         Slots[selectedHand].GetComponent<Image>().sprite = SelectedHotbar;
     }
 
-    public static bool setHand(GameObject itemObject) 
+    public static bool setHand(GameObject itemObject)
     {
         if (itemObject.GetComponent<ItemStack>() != null)
         {

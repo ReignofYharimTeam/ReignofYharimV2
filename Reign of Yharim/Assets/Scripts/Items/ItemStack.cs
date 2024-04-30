@@ -95,10 +95,10 @@ class ItemStack : MonoBehaviour
                 ItemSlot itemSlot = slot.GetComponent<ItemSlot>();
                 if (itemSlot.itemStack == ItemManager.emptyItemStack)
                 {
+                    state = ItemStackState.Inventory;
                     slot.GetComponent<ItemSlot>().itemStack = this.gameObject;
                     return true;
                 }
-                else continue;
             }
             return false;
         } else if (inventoryPos > PlayerUIManager.Slots.Count-1) return false;
@@ -106,6 +106,7 @@ class ItemStack : MonoBehaviour
         {
             if (PlayerUIManager.Slots[inventoryPos].GetComponent<ItemSlot>() == ItemManager.emptyItemStack)
             {
+                state = ItemStackState.Inventory;
                 PlayerUIManager.Slots[inventoryPos].GetComponent<ItemSlot>().itemStack = this.gameObject;
                 return true;
             } else return false;

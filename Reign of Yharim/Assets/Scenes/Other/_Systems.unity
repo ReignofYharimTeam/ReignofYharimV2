@@ -330,6 +330,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemStack: {fileID: 0}
   itemRenderer: {fileID: 665130576}
+  button: {fileID: 0}
+  InventorySlotNum: 0
 --- !u!114 &139537862
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -466,6 +468,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemStack: {fileID: 0}
   itemRenderer: {fileID: 1820616676}
+  button: {fileID: 0}
+  InventorySlotNum: 0
 --- !u!114 &151009514
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -752,6 +756,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemStack: {fileID: 0}
   itemRenderer: {fileID: 2128312809}
+  button: {fileID: 0}
+  InventorySlotNum: 0
 --- !u!114 &628733664
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -963,6 +969,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemStack: {fileID: 0}
   itemRenderer: {fileID: 1827785817}
+  button: {fileID: 0}
+  InventorySlotNum: 0
 --- !u!114 &823329991
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1099,6 +1107,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemStack: {fileID: 0}
   itemRenderer: {fileID: 366728764}
+  button: {fileID: 0}
+  InventorySlotNum: 0
 --- !u!114 &863392981
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1441,6 +1451,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemStack: {fileID: 0}
   itemRenderer: {fileID: 1139134420}
+  button: {fileID: 0}
+  InventorySlotNum: 0
 --- !u!114 &1081526794
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2254,6 +2266,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemStack: {fileID: 0}
   itemRenderer: {fileID: 1999253502}
+  button: {fileID: 0}
+  InventorySlotNum: 0
 --- !u!114 &1333089582
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2465,6 +2479,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemStack: {fileID: 0}
   itemRenderer: {fileID: 1500635954}
+  button: {fileID: 0}
+  InventorySlotNum: 0
 --- !u!114 &1394787805
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2768,6 +2784,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemStack: {fileID: 0}
   itemRenderer: {fileID: 2075007488}
+  button: {fileID: 0}
+  InventorySlotNum: 0
 --- !u!114 &1414067451
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2904,6 +2922,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemStack: {fileID: 0}
   itemRenderer: {fileID: 1175353216}
+  button: {fileID: 0}
+  InventorySlotNum: 0
 --- !u!114 &1442247857
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3259,6 +3279,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemStack: {fileID: 0}
   itemRenderer: {fileID: 1868726764}
+  button: {fileID: 0}
+  InventorySlotNum: 0
 --- !u!114 &1572415731
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3516,6 +3538,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemStack: {fileID: 0}
   itemRenderer: {fileID: 1249375393}
+  button: {fileID: 0}
+  InventorySlotNum: 0
 --- !u!114 &1815737435
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4029,6 +4053,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemStack: {fileID: 0}
   itemRenderer: {fileID: 1385918475}
+  button: {fileID: 0}
+  InventorySlotNum: 0
 --- !u!114 &1959466253
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4392,6 +4418,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemStack: {fileID: 0}
   itemRenderer: {fileID: 1255392825}
+  button: {fileID: 0}
+  InventorySlotNum: 0
 --- !u!114 &2122442801
 MonoBehaviour:
   m_ObjectHideFlags: 0
