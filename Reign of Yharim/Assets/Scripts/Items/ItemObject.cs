@@ -23,7 +23,6 @@ abstract class ItemObject : MonoBehaviour
     public string itemDesc = string.Empty;
     public bool canDespawn = true;
     public bool canBeHeld = false;
-    public Vector2 offsetFromHand = Vector2.zero;
 
     public abstract void onDropped();
     public abstract void onDespawn();
