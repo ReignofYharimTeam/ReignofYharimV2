@@ -5,13 +5,14 @@ using UnityEngine;
 public class ItemSystem : MonoBehaviour
 {
     [SerializeField]
-    public GameObject emptyItem;
+    public GameObject emptyItemStack;
+
     [SerializeField]
-    public static GameObject hand { get; private set; }
+    public GameObject hand;
 
     void Start()
     {
-        ItemManager.emptyItemStack = emptyItem;
+        ItemManager.emptyItemStack = emptyItemStack;
         ItemManager.RegisterItems();
     }
 }
