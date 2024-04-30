@@ -11,7 +11,7 @@ public class PlayerUIManager : MonoBehaviour
     [SerializeField] private GameObject Hotbar;
     [SerializeField] private Sprite SelectedHotbar;
     [SerializeField] private Sprite RegularHotbar;
-    private bool inventoryOpened;
+    public static bool inventoryOpened;
     private int selectedHand = 0;
     public static List<GameObject> Slots = new List<GameObject>();
     private KeyCode[] numberKeyCodes = {
@@ -22,8 +22,6 @@ public class PlayerUIManager : MonoBehaviour
         KeyCode.Alpha5,
     };
 
-    public static GameObject Hand { get; private set; } = ItemManager.emptyItemStack;
-
     private void Start()
     {
         Slots.Clear();
@@ -31,10 +29,12 @@ public class PlayerUIManager : MonoBehaviour
 
         foreach (Transform child in Hotbar.transform)
         {
+            child.GetComponent<ItemSlot>().InventorySlotNum = Slots.Count;
             Slots.Add(child.gameObject);
         }
         foreach (Transform child in inventoryObject.transform)
         {
+            child.GetComponent<ItemSlot>().InventorySlotNum = Slots.Count;
             Slots.Add(child.gameObject);
         }
 
@@ -45,7 +45,6 @@ public class PlayerUIManager : MonoBehaviour
     {
         if (itemObject.GetComponent<ItemStack>() != null)
         {
-            Hand = itemObject;
             return true;
         }
         Debug.LogErrorFormat("Attempted to set {} as hand. GameObject does not contain ItemStack.", itemObject);
