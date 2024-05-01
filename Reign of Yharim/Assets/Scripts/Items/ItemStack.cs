@@ -113,11 +113,12 @@ class ItemStack : MonoBehaviour
             foreach (var slot in PlayerUIManager.Slots)
             {
                 ItemSlot itemSlot = slot.GetComponent<ItemSlot>();
-                if (itemSlot.itemStack.GetComponent<ItemStack>().ItemObject.ID == ItemObject.ID)
+                ItemStack stack = itemSlot.GetComponent<ItemStack>();
+                if (stack.ItemObject.ID == ItemObject.ID && stack.itemStackValue < ItemObject.maxStack)
                 {
-                    itemSlot.itemStack.GetComponent<ItemStack>().itemStackValue++;
+                    stack.itemStackValue++;
+                    stack.ItemObject.onStateChanged(State.InInventory);
                     Destroy(this.gameObject);
-                    ItemObject.onStateChanged(State.InInventory);
                     return true;
                 }
             }
@@ -129,6 +130,7 @@ class ItemStack : MonoBehaviour
                 {
                     state = ItemStackState.Inventory;
                     slot.GetComponent<ItemSlot>().itemStack = this.gameObject;
+                    this.gameObject.transform.SetParent(ItemSystem.Instance.InventoryObject.transform, false);
                     ItemObject.onStateChanged(State.InInventory);
                     return true;
                 }
@@ -137,13 +139,24 @@ class ItemStack : MonoBehaviour
         } else if (inventoryPos > PlayerUIManager.Slots.Count-1) return false;
         else
         {
-            if (PlayerUIManager.Slots[inventoryPos].GetComponent<ItemSlot>() == ItemManager.emptyItemStack)
+            ItemSlot slot = PlayerUIManager.Slots[inventoryPos].GetComponent<ItemSlot>();
+            ItemStack stack = slot.GetComponent<ItemStack>();
+            if (slot.itemStack == ItemManager.emptyItemStack)
             {
                 state = ItemStackState.Inventory;
-                PlayerUIManager.Slots[inventoryPos].GetComponent<ItemSlot>().itemStack = this.gameObject;
+                slot.itemStack = this.gameObject;
+                this.gameObject.transform.SetParent(ItemSystem.Instance.InventoryObject.transform, false);
                 ItemObject.onStateChanged(State.InInventory);
                 return true;
-            } else return false;
+            } else if (stack.ItemObject.ID == this.ItemObject.ID && stack.itemStackValue < ItemObject.maxStack)
+            {
+                stack.itemStackValue++;
+                stack.ItemObject.onStateChanged(State.InInventory);
+                Destroy(this.gameObject);
+                return true;
+            }
+
+            return false;
         }
     }
 }
