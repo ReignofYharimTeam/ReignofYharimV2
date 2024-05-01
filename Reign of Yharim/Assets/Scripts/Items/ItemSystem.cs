@@ -5,11 +5,10 @@ using UnityEngine;
 public class ItemSystem : MonoBehaviour
 {
     public static ItemSystem Instance;
-    [SerializeField]
-    public GameObject emptyItemStack;
 
-    [SerializeField]
-    public GameObject hand;
+    [SerializeField] public GameObject emptyItemStack;
+    [SerializeField] public GameObject hand;
+    [SerializeField] public GameObject InventoryObject;
 
     void Start()
     {

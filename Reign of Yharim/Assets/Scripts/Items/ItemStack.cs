@@ -28,10 +28,10 @@ class ItemStack : MonoBehaviour
         if (itemStack == null)
         {
         }
-        itemStack.ItemObjectPrefab = itemPrefab;
+        itemStack.ItemObjectPrefab = Instantiate(itemPrefab, newStack.transform);
         itemStack.state = state;
         itemStack.itemStackValue = signedValue;
-        itemStack.ItemObject = itemPrefab.GetComponent<ItemObject>();
+        itemStack.ItemObject = itemStack.ItemObjectPrefab.GetComponent<ItemObject>();
         ComponentHelper.CopyFieldsOverToComponent(itemPrefab.GetComponent<SpriteRenderer>(), newStack);
         ComponentHelper.CopyFieldsOverToComponent(itemPrefab.GetComponent<BoxCollider2D>(), newStack);
         ComponentHelper.CopyFieldsOverToComponent(itemPrefab.GetComponent<Rigidbody2D>(), newStack);
@@ -95,12 +95,14 @@ class ItemStack : MonoBehaviour
         state = ItemStackState.Ground;
         RB.velocity = vel;
         RB.position = position;
+        ItemObject.onStateChanged(State.OnGround);
     }
 
     public ItemObject changeStateToHand()
     {
         PlayerUIManager.setHand(this.gameObject);
         state = ItemStackState.Hand;
+        ItemObject.onStateChanged(State.InHand);
         return ItemObject;
     }
 
@@ -115,6 +117,7 @@ class ItemStack : MonoBehaviour
                 {
                     itemSlot.itemStack.GetComponent<ItemStack>().itemStackValue++;
                     Destroy(this.gameObject);
+                    ItemObject.onStateChanged(State.InInventory);
                     return true;
                 }
             }
@@ -126,6 +129,7 @@ class ItemStack : MonoBehaviour
                 {
                     state = ItemStackState.Inventory;
                     slot.GetComponent<ItemSlot>().itemStack = this.gameObject;
+                    ItemObject.onStateChanged(State.InInventory);
                     return true;
                 }
             }
@@ -137,6 +141,7 @@ class ItemStack : MonoBehaviour
             {
                 state = ItemStackState.Inventory;
                 PlayerUIManager.Slots[inventoryPos].GetComponent<ItemSlot>().itemStack = this.gameObject;
+                ItemObject.onStateChanged(State.InInventory);
                 return true;
             } else return false;
         }

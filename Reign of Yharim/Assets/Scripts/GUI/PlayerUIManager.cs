@@ -1,10 +1,6 @@
-using System;
-using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
-using static UnityEditor.Progress;
 
 public class PlayerUIManager : MonoBehaviour
 {
@@ -46,10 +42,15 @@ public class PlayerUIManager : MonoBehaviour
 
     public static bool setHand(GameObject itemObject)
     {
+        if (itemObjectInHand != null) 
+        {
+            itemObjectInHand.transform.SetParent(ItemSystem.Instance.InventoryObject.transform, false);
+        }
         ItemStack stack = itemObject.GetComponent<ItemStack>();
         if (!stack.Equals(ItemManager.emptyItemStack))
         {
-            itemObjectInHand = Instantiate(stack.ItemObjectPrefab, ItemSystem.Instance.hand.transform);
+            itemObjectInHand = itemObject;
+            itemObjectInHand.transform.SetParent(ItemSystem.Instance.hand.transform, false);
             return true;
         }
         Debug.LogErrorFormat("Attempted to set {} as hand. GameObject does not contain ItemStack.", itemObject);
@@ -62,7 +63,16 @@ public class PlayerUIManager : MonoBehaviour
         {
             inventoryOpened = !inventoryOpened;
             inventoryObject.SetActive(inventoryOpened);
-            Debug.Log(inventoryOpened);
+        }
+
+        if (Input.GetMouseButtonDown(0) && itemObjectInHand != null)
+        {
+            itemObjectInHand.GetComponent<ItemStack>().ItemObject.onUse(MouseButton.Left);
+        }
+
+        if (Input.GetMouseButtonDown(1) && itemObjectInHand != null)
+        {
+            itemObjectInHand.GetComponent<ItemStack>().ItemObject.onUse(MouseButton.Right);
         }
 
         for (int i = 0; i < numberKeyCodes.Length; i++)
@@ -75,11 +85,18 @@ public class PlayerUIManager : MonoBehaviour
 
                 if (Slots[selectedHand].GetComponent<ItemSlot>().itemStack.Equals(ItemManager.emptyItemStack))
                 {
-                    Destroy(itemObjectInHand);
                     itemObjectInHand = null;
                 }
                 break;
             }
+        }
+    }
+
+    private void FixedUpdate()
+    {
+        if (itemObjectInHand != null) 
+        {
+            itemObjectInHand.GetComponent<ItemStack>().ItemObject.OnUpdate();
         }
     }
 }

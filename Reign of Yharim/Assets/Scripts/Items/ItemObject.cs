@@ -27,8 +27,9 @@ abstract class ItemObject : MonoBehaviour
     public abstract void onDropped();
     public abstract void onDespawn();
     public abstract void OnUpdate();
-    public abstract void onUse(MouseButton button, bool isHeld = false);
+    public abstract void onUse(MouseButton button);
     public abstract void UpdateInInventory();
     public abstract void UpdateInHand();
     public abstract void UpdateOnGround();
+    public abstract void onStateChanged(State newState);
 }
