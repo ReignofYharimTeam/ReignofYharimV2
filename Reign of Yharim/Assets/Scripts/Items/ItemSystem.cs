@@ -9,6 +9,7 @@ public class ItemSystem : MonoBehaviour
     [SerializeField] public GameObject emptyItemStack;
     [SerializeField] public GameObject hand;
     [SerializeField] public GameObject InventoryObject;
+    [SerializeField] public GameObject WorldItems;
 
     void Start()
     {
