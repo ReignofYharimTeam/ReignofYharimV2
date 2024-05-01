@@ -95,12 +95,13 @@ class ItemStack : MonoBehaviour
         state = ItemStackState.Ground;
         RB.velocity = vel;
         RB.position = position;
+        this.gameObject.transform.SetParent(ItemSystem.Instance.WorldItems.transform, true);
         ItemObject.onStateChanged(State.OnGround);
     }
 
     public ItemObject changeStateToHand()
     {
-        PlayerUIManager.setHand(this.gameObject);
+        PlayerUIManager.setHand(Instantiate(ItemObjectPrefab));
         state = ItemStackState.Hand;
         ItemObject.onStateChanged(State.InHand);
         return ItemObject;
@@ -130,7 +131,7 @@ class ItemStack : MonoBehaviour
                 {
                     state = ItemStackState.Inventory;
                     slot.GetComponent<ItemSlot>().itemStack = this.gameObject;
-                    this.gameObject.transform.SetParent(ItemSystem.Instance.InventoryObject.transform, false);
+                    this.gameObject.transform.SetParent(ItemSystem.Instance.InventoryObject.transform);
                     ItemObject.onStateChanged(State.InInventory);
                     return true;
                 }
@@ -145,7 +146,7 @@ class ItemStack : MonoBehaviour
             {
                 state = ItemStackState.Inventory;
                 slot.itemStack = this.gameObject;
-                this.gameObject.transform.SetParent(ItemSystem.Instance.InventoryObject.transform, false);
+                this.gameObject.transform.SetParent(ItemSystem.Instance.InventoryObject.transform);
                 ItemObject.onStateChanged(State.InInventory);
                 return true;
             } else if (stack.ItemObject.ID == this.ItemObject.ID && stack.itemStackValue < ItemObject.maxStack)

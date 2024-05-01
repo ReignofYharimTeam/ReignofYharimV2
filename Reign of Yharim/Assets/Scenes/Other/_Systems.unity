@@ -1842,6 +1842,7 @@ MonoBehaviour:
   emptyItemStack: {fileID: 4190697858610774581, guid: f2b1b8fd72819de45a1d6e21a7d4a6a8, type: 3}
   hand: {fileID: 1124172439}
   InventoryObject: {fileID: 88568814}
+  WorldItems: {fileID: 190186463}
 --- !u!4 &1223379563
 Transform:
   m_ObjectHideFlags: 0

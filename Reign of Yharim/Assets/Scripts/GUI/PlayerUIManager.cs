@@ -44,17 +44,13 @@ public class PlayerUIManager : MonoBehaviour
     {
         if (itemObjectInHand != null) 
         {
-            itemObjectInHand.transform.SetParent(ItemSystem.Instance.InventoryObject.transform, false);
+            Destroy(itemObjectInHand);
+            itemObjectInHand = null;
         }
-        ItemStack stack = itemObject.GetComponent<ItemStack>();
-        if (!stack.Equals(ItemManager.emptyItemStack))
-        {
-            itemObjectInHand = itemObject;
-            itemObjectInHand.transform.SetParent(ItemSystem.Instance.hand.transform, false);
-            return true;
-        }
-        Debug.LogErrorFormat("Attempted to set {} as hand. GameObject does not contain ItemStack.", itemObject);
-        return false;
+        
+        itemObjectInHand = itemObject;
+        itemObjectInHand.transform.SetParent(ItemSystem.Instance.hand.transform, false);
+        return true;
     }
 
     private void Update()
@@ -67,12 +63,12 @@ public class PlayerUIManager : MonoBehaviour
 
         if (Input.GetMouseButtonDown(0) && itemObjectInHand != null)
         {
-            itemObjectInHand.GetComponent<ItemStack>().ItemObject.onUse(MouseButton.Left);
+            itemObjectInHand.GetComponent<ItemObject>().onUse(MouseButton.Left);
         }
 
         if (Input.GetMouseButtonDown(1) && itemObjectInHand != null)
         {
-            itemObjectInHand.GetComponent<ItemStack>().ItemObject.onUse(MouseButton.Right);
+            itemObjectInHand.GetComponent<ItemObject>().onUse(MouseButton.Right);
         }
 
         for (int i = 0; i < numberKeyCodes.Length; i++)
@@ -85,7 +81,11 @@ public class PlayerUIManager : MonoBehaviour
 
                 if (Slots[selectedHand].GetComponent<ItemSlot>().itemStack.Equals(ItemManager.emptyItemStack))
                 {
+                    Destroy(itemObjectInHand);
                     itemObjectInHand = null;
+                } else
+                {
+                    Slots[selectedHand].GetComponent<ItemSlot>().itemStack.GetComponent<ItemStack>().changeStateToHand();
                 }
                 break;
             }
