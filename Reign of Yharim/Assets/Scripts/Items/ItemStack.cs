@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 
-class ItemStack : MonoBehaviour
+public class ItemStack : MonoBehaviour
 {
     public GameObject ItemObjectPrefab;
     public SpriteRenderer Renderer;
@@ -21,7 +21,7 @@ class ItemStack : MonoBehaviour
         Hand
     }
 
-    public static GameObject createItemStack(GameObject itemPrefab, uint signedValue, ItemStackState state = ItemStackState.Ground)
+    public static GameObject createItemStack(GameObject itemPrefab, uint signedValue, Vector2 pos, Vector2 vel)
     {
         GameObject newStack = Instantiate(ItemManager.emptyItemStack);
         ItemStack itemStack = newStack.GetComponent<ItemStack>();
@@ -29,12 +29,14 @@ class ItemStack : MonoBehaviour
         {
         }
         itemStack.ItemObjectPrefab = Instantiate(itemPrefab, newStack.transform);
-        itemStack.state = state;
         itemStack.itemStackValue = signedValue;
         itemStack.ItemObject = itemStack.ItemObjectPrefab.GetComponent<ItemObject>();
-        ComponentHelper.CopyFieldsOverToComponent(itemPrefab.GetComponent<SpriteRenderer>(), newStack);
-        ComponentHelper.CopyFieldsOverToComponent(itemPrefab.GetComponent<BoxCollider2D>(), newStack);
-        ComponentHelper.CopyFieldsOverToComponent(itemPrefab.GetComponent<Rigidbody2D>(), newStack);
+        itemStack.ItemObject.Create();
+        ComponentHelper.CopyFieldsOverToComponent(itemStack.ItemObject.ItemRenderer, itemStack.Renderer.gameObject);
+        ComponentHelper.CopyFieldsOverToComponent(itemStack.ItemObject.WorldItemCollider, newStack);
+        ComponentHelper.CopyFieldsOverToComponent(itemStack.ItemObject.WorldItemRigidBody, newStack);
+
+        itemStack.changeStateToGround(pos, vel);
 
         if (itemStack.ItemObject == null)
         {
@@ -71,10 +73,7 @@ class ItemStack : MonoBehaviour
 
         if (Collider.IsTouching(PlayerScript.instance.gameObject.GetComponent<BoxCollider2D>()))
         {
-            if (changeStateToInventory())
-            {
-                Renderer.enabled = false;
-            }
+            changeStateToInventory();
         }
 
         ItemObject.UpdateOnGround();

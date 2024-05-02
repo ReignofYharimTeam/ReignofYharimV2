@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using static UnityEditor.Progress;
 
-abstract class ItemManager
+public abstract class ItemManager
 {
     private static Dictionary<string, ItemObject> items = new Dictionary<string, ItemObject>();
     public static GameObject emptyItemStack;

@@ -6,21 +6,21 @@ using UnityEngine.UIElements;
 public enum MouseButton { Left, Right }
 public enum State { InInventory, OnGround, InHand }
 
-abstract class ItemObject : MonoBehaviour
+public abstract class ItemObject : MonoBehaviour
 {
-    [SerializeField] public SpriteRenderer ItemRenderer;
-    [SerializeField] public BoxCollider2D WorldItemCollider;
-    [SerializeField] public Rigidbody2D WorldItemRigidBody;
-    
-    public int maxStack = 1;
-    public bool itemAffectedByWorldGravity = true;
-    public bool WorldItemCanGoThroughBlocks = false;
-    public float pngScaleInInventory = 1.0f;
-    public float pngScaleOnGround = 1.0f;
-    public string itemName = string.Empty;
-    public string itemDesc = string.Empty;
-    public bool canDespawn = true;
-    public bool canBeHeld = false;
+    public SpriteRenderer ItemRenderer { get; set; }
+    public BoxCollider2D WorldItemCollider { get; private set; }
+    public Rigidbody2D WorldItemRigidBody { get; private set; }
+
+    public abstract int maxStack { get; }
+    public abstract bool itemAffectedByWorldGravity { get; }
+    public abstract bool WorldItemCanGoThroughBlocks { get; }
+    public abstract float pngScaleInInventory { get; }
+    public abstract float pngScaleOnGround { get; }
+    public abstract string itemName { get; }
+    public abstract string itemDesc { get; }
+    public abstract bool canDespawn { get; }
+    public abstract bool canBeHeld { get; }
 
     public abstract string ID { get; }
 
@@ -32,4 +32,13 @@ abstract class ItemObject : MonoBehaviour
     public abstract void UpdateInHand();
     public abstract void UpdateOnGround();
     public abstract void onStateChanged(State newState);
+    public abstract void onCreation();
+
+    public void Create()
+    {
+        WorldItemCollider = GetComponent<BoxCollider2D>();
+        WorldItemRigidBody = GetComponent<Rigidbody2D>();
+
+        onCreation();
+    }
 }
