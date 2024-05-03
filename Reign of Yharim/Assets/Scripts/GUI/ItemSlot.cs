@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 public class ItemSlot : MonoBehaviour
 {
-    public GameObject itemStack = ItemSystem.emptyItemStack;
+    public GameObject itemStack;
     public Image itemRenderer;
     public Button button;
     public int InventorySlotNum;
@@ -16,7 +16,7 @@ public class ItemSlot : MonoBehaviour
     }
 
     void Start()
-    { 
+    {
         button = GetComponent<Button>();
         button.onClick.AddListener(clicked);
     }

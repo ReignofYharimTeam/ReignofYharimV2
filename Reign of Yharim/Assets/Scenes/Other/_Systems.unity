@@ -359,9 +359,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f82c1f86184753a4da04b538dd12463d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStack: {fileID: 0}
+  itemStack: {fileID: 1431383693}
   itemRenderer: {fileID: 665130576}
-  button: {fileID: 0}
+  button: {fileID: 139537862}
   InventorySlotNum: 0
 --- !u!114 &139537862
 MonoBehaviour:
@@ -497,9 +497,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f82c1f86184753a4da04b538dd12463d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStack: {fileID: 0}
+  itemStack: {fileID: 1431383693}
   itemRenderer: {fileID: 1820616676}
-  button: {fileID: 0}
+  button: {fileID: 151009514}
   InventorySlotNum: 0
 --- !u!114 &151009514
 MonoBehaviour:
@@ -816,9 +816,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f82c1f86184753a4da04b538dd12463d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStack: {fileID: 0}
+  itemStack: {fileID: 1431383693}
   itemRenderer: {fileID: 2128312809}
-  button: {fileID: 0}
+  button: {fileID: 628733664}
   InventorySlotNum: 0
 --- !u!114 &628733664
 MonoBehaviour:
@@ -1029,9 +1029,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f82c1f86184753a4da04b538dd12463d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStack: {fileID: 0}
+  itemStack: {fileID: 1431383693}
   itemRenderer: {fileID: 1827785817}
-  button: {fileID: 0}
+  button: {fileID: 823329991}
   InventorySlotNum: 0
 --- !u!114 &823329991
 MonoBehaviour:
@@ -1167,9 +1167,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f82c1f86184753a4da04b538dd12463d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStack: {fileID: 0}
+  itemStack: {fileID: 1431383693}
   itemRenderer: {fileID: 366728764}
-  button: {fileID: 0}
+  button: {fileID: 863392981}
   InventorySlotNum: 0
 --- !u!114 &863392981
 MonoBehaviour:
@@ -1511,9 +1511,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f82c1f86184753a4da04b538dd12463d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStack: {fileID: 0}
+  itemStack: {fileID: 1431383693}
   itemRenderer: {fileID: 1139134420}
-  button: {fileID: 0}
+  button: {fileID: 1081526794}
   InventorySlotNum: 0
 --- !u!114 &1081526794
 MonoBehaviour:
@@ -1860,6 +1860,7 @@ Transform:
   - {fileID: 88568815}
   - {fileID: 190186464}
   - {fileID: 1431383694}
+  - {fileID: 1834814754}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1249375391
@@ -2333,9 +2334,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f82c1f86184753a4da04b538dd12463d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStack: {fileID: 0}
+  itemStack: {fileID: 1431383693}
   itemRenderer: {fileID: 1999253502}
-  button: {fileID: 0}
+  button: {fileID: 1333089582}
   InventorySlotNum: 0
 --- !u!114 &1333089582
 MonoBehaviour:
@@ -2546,9 +2547,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f82c1f86184753a4da04b538dd12463d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStack: {fileID: 0}
+  itemStack: {fileID: 1431383693}
   itemRenderer: {fileID: 1500635954}
-  button: {fileID: 0}
+  button: {fileID: 1394787805}
   InventorySlotNum: 0
 --- !u!114 &1394787805
 MonoBehaviour:
@@ -2851,9 +2852,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f82c1f86184753a4da04b538dd12463d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStack: {fileID: 0}
+  itemStack: {fileID: 1431383693}
   itemRenderer: {fileID: 2075007488}
-  button: {fileID: 0}
+  button: {fileID: 1414067451}
   InventorySlotNum: 0
 --- !u!114 &1414067451
 MonoBehaviour:
@@ -2907,6 +2908,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1223379563}
     m_Modifications:
+    - target: {fileID: 2792916434993420893, guid: f2b1b8fd72819de45a1d6e21a7d4a6a8, type: 3}
+      propertyPath: EmptyItemStack
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2792916434993420893, guid: f2b1b8fd72819de45a1d6e21a7d4a6a8, type: 3}
+      propertyPath: ItemObjectPrefab
+      value: 
+      objectReference: {fileID: 1834814753}
     - target: {fileID: 4190697858610774581, guid: f2b1b8fd72819de45a1d6e21a7d4a6a8, type: 3}
       propertyPath: m_Name
       value: EmptyItemStackPrefab
@@ -3056,9 +3065,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f82c1f86184753a4da04b538dd12463d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStack: {fileID: 0}
+  itemStack: {fileID: 1431383693}
   itemRenderer: {fileID: 1175353216}
-  button: {fileID: 0}
+  button: {fileID: 1442247857}
   InventorySlotNum: 0
 --- !u!114 &1442247857
 MonoBehaviour:
@@ -3272,7 +3281,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3804480359359161432, guid: ff9f69b27b8fec74eb75a798cb75b996, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6897037386757780438, guid: ff9f69b27b8fec74eb75a798cb75b996, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3413,9 +3422,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f82c1f86184753a4da04b538dd12463d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStack: {fileID: 0}
+  itemStack: {fileID: 1431383693}
   itemRenderer: {fileID: 1868726764}
-  button: {fileID: 0}
+  button: {fileID: 1572415731}
   InventorySlotNum: 0
 --- !u!114 &1572415731
 MonoBehaviour:
@@ -3672,9 +3681,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f82c1f86184753a4da04b538dd12463d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStack: {fileID: 0}
+  itemStack: {fileID: 1431383693}
   itemRenderer: {fileID: 1249375393}
-  button: {fileID: 0}
+  button: {fileID: 1815737435}
   InventorySlotNum: 0
 --- !u!114 &1815737435
 MonoBehaviour:
@@ -3870,6 +3879,73 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1827785815}
   m_CullTransparentMesh: 1
+--- !u!1001 &1834814752
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1223379563}
+    m_Modifications:
+    - target: {fileID: 2356509263618411838, guid: bb89799d332c9d245b7b44ba3f83b469, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2356509263618411838, guid: bb89799d332c9d245b7b44ba3f83b469, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2356509263618411838, guid: bb89799d332c9d245b7b44ba3f83b469, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2356509263618411838, guid: bb89799d332c9d245b7b44ba3f83b469, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2356509263618411838, guid: bb89799d332c9d245b7b44ba3f83b469, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2356509263618411838, guid: bb89799d332c9d245b7b44ba3f83b469, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2356509263618411838, guid: bb89799d332c9d245b7b44ba3f83b469, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2356509263618411838, guid: bb89799d332c9d245b7b44ba3f83b469, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2356509263618411838, guid: bb89799d332c9d245b7b44ba3f83b469, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2356509263618411838, guid: bb89799d332c9d245b7b44ba3f83b469, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4335260374994404588, guid: bb89799d332c9d245b7b44ba3f83b469, type: 3}
+      propertyPath: m_Name
+      value: EmptyItem
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: bb89799d332c9d245b7b44ba3f83b469, type: 3}
+--- !u!1 &1834814753 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4335260374994404588, guid: bb89799d332c9d245b7b44ba3f83b469, type: 3}
+  m_PrefabInstance: {fileID: 1834814752}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1834814754 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2356509263618411838, guid: bb89799d332c9d245b7b44ba3f83b469, type: 3}
+  m_PrefabInstance: {fileID: 1834814752}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1868726762
 GameObject:
   m_ObjectHideFlags: 0
@@ -4187,9 +4263,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f82c1f86184753a4da04b538dd12463d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStack: {fileID: 0}
+  itemStack: {fileID: 1431383693}
   itemRenderer: {fileID: 1385918475}
-  button: {fileID: 0}
+  button: {fileID: 1959466253}
   InventorySlotNum: 0
 --- !u!114 &1959466253
 MonoBehaviour:
@@ -4552,9 +4628,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f82c1f86184753a4da04b538dd12463d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemStack: {fileID: 0}
+  itemStack: {fileID: 1431383693}
   itemRenderer: {fileID: 1255392825}
-  button: {fileID: 0}
+  button: {fileID: 2122442801}
   InventorySlotNum: 0
 --- !u!114 &2122442801
 MonoBehaviour:
@@ -5018,7 +5094,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7965655479613278356, guid: 7245c81a38378604da76887872165131, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8240072713872261320, guid: 7245c81a38378604da76887872165131, type: 3}
       propertyPath: m_Constraints

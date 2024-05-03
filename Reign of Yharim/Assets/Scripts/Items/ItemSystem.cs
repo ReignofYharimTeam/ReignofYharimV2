@@ -6,7 +6,7 @@ public class ItemSystem : MonoBehaviour
 {
     public static ItemSystem Instance;
 
-    [SerializeField] public static GameObject emptyItemStack;
+    [SerializeField] public GameObject emptyItemStack;
     [SerializeField] public GameObject hand;
     [SerializeField] public GameObject InventoryObject;
     [SerializeField] public GameObject WorldItems;

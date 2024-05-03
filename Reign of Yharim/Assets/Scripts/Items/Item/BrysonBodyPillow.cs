@@ -6,7 +6,7 @@ public class TestItem : ItemObject
 {
     public override string ID => "testItem";
     public override int maxStack => 5;
-    public override bool itemAffectedByWorldGravity => false;
+    public override bool itemAffectedByWorldGravity => true;
     public override bool WorldItemCanGoThroughBlocks => false;
     public override float pngScaleInInventory => 1f;
     public override float pngScaleOnGround => 1f;

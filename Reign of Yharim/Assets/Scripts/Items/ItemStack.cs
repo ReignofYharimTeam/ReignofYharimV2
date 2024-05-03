@@ -5,6 +5,7 @@ using UnityEngine;
 
 public class ItemStack : MonoBehaviour
 {
+    [SerializeField] public bool EmptyItemStack;
     public GameObject ItemObjectPrefab;
     public SpriteRenderer Renderer;
     public BoxCollider2D Collider;
@@ -25,16 +26,15 @@ public class ItemStack : MonoBehaviour
     {
         GameObject newStack = Instantiate(ItemManager.emptyItemStack);
         ItemStack itemStack = newStack.GetComponent<ItemStack>();
-        if (itemStack == null)
-        {
-        }
+
+        itemStack.EmptyItemStack = false;
+
         itemStack.ItemObjectPrefab = Instantiate(itemPrefab, newStack.transform);
         itemStack.itemStackValue = signedValue;
         itemStack.ItemObject = itemStack.ItemObjectPrefab.GetComponent<ItemObject>();
         itemStack.ItemObject.Create();
-        ComponentHelper.CopyFieldsOverToComponent(itemStack.ItemObject.ItemRenderer, itemStack.Renderer.gameObject);
-        ComponentHelper.CopyFieldsOverToComponent(itemStack.ItemObject.WorldItemCollider, newStack);
-        ComponentHelper.CopyFieldsOverToComponent(itemStack.ItemObject.WorldItemRigidBody, newStack);
+
+        newStack.name = itemStack.ItemObject.itemName;
 
         itemStack.changeStateToGround(pos, vel);
 
@@ -48,31 +48,37 @@ public class ItemStack : MonoBehaviour
 
     private void FixedUpdate()
     {
-        ItemObject.OnUpdate();
-        switch (state)
+        if (!EmptyItemStack)
         {
-            case ItemStackState.Inventory:
-                UpdateInInventory();
-                break;
-            case ItemStackState.Hand:
-                UpdateInHand();
-                break;
-            case ItemStackState.Ground:
-                updateOnGround();
-                break;
+            ItemObject.OnUpdate();
+            switch (state)
+            {
+                case ItemStackState.Inventory:
+                    UpdateInInventory();
+                    break;
+                case ItemStackState.Hand:
+                    UpdateInHand();
+                    break;
+                case ItemStackState.Ground:
+                    updateOnGround();
+                    break;
+            }
         }
     }
 
     private void updateOnGround()
     {
+        Debug.Log("ground update");
+
         if (ItemObject.itemAffectedByWorldGravity)
             RB.velocity = EntityHelper.gravityCalculator(RB.velocity, 5f, Time.deltaTime, 25f);
         else
             RB.velocity = new Vector2(RB.velocity.x, Mathf.MoveTowards(RB.velocity.y, 0, 0.25f));
         RB.velocity = new Vector2(Mathf.MoveTowards(RB.velocity.x, 0, 0.25f), RB.velocity.y);
 
-        if (Collider.IsTouching(PlayerScript.instance.gameObject.GetComponent<BoxCollider2D>()))
+        if (Collider.IsTouchingLayers(LayerMask.GetMask("Player")))
         {
+            Debug.Log("ayy lmao");
             changeStateToInventory();
         }
 
@@ -93,7 +99,7 @@ public class ItemStack : MonoBehaviour
     {
         state = ItemStackState.Ground;
         RB.velocity = vel;
-        RB.position = position;
+        transform.position = position;
         this.gameObject.transform.SetParent(ItemSystem.Instance.WorldItems.transform, true);
         ItemObject.onStateChanged(State.OnGround);
     }

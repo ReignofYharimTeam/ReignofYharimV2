@@ -8,7 +8,7 @@ public class PlayerUIManager : MonoBehaviour
     [SerializeField] private GameObject Hotbar;
     [SerializeField] private Sprite SelectedHotbar;
     [SerializeField] private Sprite RegularHotbar;
-    public static bool inventoryOpened;
+    public static bool inventoryOpened = false;
     private int selectedHand = 0;
     public static List<GameObject> Slots = new List<GameObject>();
     private KeyCode[] numberKeyCodes = {

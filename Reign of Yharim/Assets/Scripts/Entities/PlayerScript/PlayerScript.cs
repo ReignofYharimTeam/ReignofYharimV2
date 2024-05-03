@@ -64,7 +64,7 @@ public class PlayerScript : MonoBehaviour, IEntity
 	[SerializeField] private Rigidbody2D RB;
 	[SerializeField] private Transform GroundCheck;
 	[SerializeField] private LayerMask GroundLayer;
-	[SerializeField] private BoxCollider2D BoxCollider;
+	[SerializeField] public BoxCollider2D BoxCollider;
 	[SerializeField] private Transform LeftCheck;
 	[SerializeField] private Transform RightCheck;
 
