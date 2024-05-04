@@ -2,16 +2,23 @@ using UnityEngine;
 
 public class ComponentHelper
 {
-    public static Component CopyFieldsOverToComponent(Component original, GameObject destination)
+    public static T CopyComponent<T>(T original, GameObject destination) where T : Component
     {
         System.Type type = original.GetType();
-        Component copy = destination.GetComponent(type);
-
-        System.Reflection.FieldInfo[] fields = type.GetFields();
-        foreach (System.Reflection.FieldInfo field in fields)
+        var dst = destination.GetComponent(type) as T;
+        if (!dst) dst = destination.AddComponent(type) as T;
+        var fields = type.GetFields();
+        foreach (var field in fields)
         {
-            field.SetValue(copy, field.GetValue(original));
+            if (field.IsStatic) continue;
+            field.SetValue(dst, field.GetValue(original));
         }
-        return copy;
+        var props = type.GetProperties();
+        foreach (var prop in props)
+        {
+            if (!prop.CanWrite || !prop.CanWrite || prop.Name == "name") continue;
+            prop.SetValue(dst, prop.GetValue(original, null), null);
+        }
+        return dst as T;
     }
 }

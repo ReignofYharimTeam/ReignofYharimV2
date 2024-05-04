@@ -6,6 +6,7 @@ using UnityEngine;
 public class ItemStack : MonoBehaviour
 {
     [SerializeField] public bool EmptyItemStack;
+    
     public GameObject ItemObjectPrefab;
     public SpriteRenderer Renderer;
     public BoxCollider2D Collider;
@@ -29,10 +30,19 @@ public class ItemStack : MonoBehaviour
 
         itemStack.EmptyItemStack = false;
 
-        itemStack.ItemObjectPrefab = Instantiate(itemPrefab, newStack.transform);
+        itemStack.ItemObjectPrefab = itemPrefab;
         itemStack.itemStackValue = signedValue;
         itemStack.ItemObject = itemStack.ItemObjectPrefab.GetComponent<ItemObject>();
-        itemStack.ItemObject.Create();
+        itemStack.ItemObject.onCreation();
+
+        itemStack.Renderer.transform.localScale = itemStack.ItemObject.ItemRenderer.transform.lossyScale;
+        itemStack.Renderer.transform.position = itemStack.ItemObject.ItemRenderer.transform.position;
+        itemStack.Renderer.transform.rotation = itemStack.ItemObject.ItemRenderer.transform.rotation;
+
+        itemStack.Renderer.sprite = itemStack.ItemObject.ItemRenderer.sprite;
+        itemStack.Renderer.color = itemStack.ItemObject.ItemRenderer.color;
+        itemStack.Renderer.flipX = itemStack.ItemObject.ItemRenderer.flipX;
+        itemStack.Renderer.flipY = itemStack.ItemObject.ItemRenderer.flipY;
 
         newStack.name = itemStack.ItemObject.itemName;
 
@@ -75,8 +85,8 @@ public class ItemStack : MonoBehaviour
         else
             RB.velocity = new Vector2(RB.velocity.x, Mathf.MoveTowards(RB.velocity.y, 0, 0.25f));
         RB.velocity = new Vector2(Mathf.MoveTowards(RB.velocity.x, 0, 0.25f), RB.velocity.y);
-
-        if (Collider.IsTouchingLayers(LayerMask.GetMask("Player")))
+        
+        if (Physics2D.OverlapBox(Collider.transform.position, Collider.size, 0, LayerMask.GetMask("Player")))
         {
             Debug.Log("ayy lmao");
             changeStateToInventory();
@@ -119,7 +129,9 @@ public class ItemStack : MonoBehaviour
             foreach (var slot in PlayerUIManager.Slots)
             {
                 ItemSlot itemSlot = slot.GetComponent<ItemSlot>();
-                ItemStack stack = itemSlot.GetComponent<ItemStack>();
+                ItemStack stack = itemSlot.itemStack.GetComponent<ItemStack>();
+                Debug.Log(stack);
+                Debug.Log(itemSlot);
                 if (stack.ItemObject.ID == ItemObject.ID && stack.itemStackValue < ItemObject.maxStack)
                 {
                     stack.itemStackValue++;

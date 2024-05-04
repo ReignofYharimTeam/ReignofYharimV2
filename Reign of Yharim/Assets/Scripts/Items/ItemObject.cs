@@ -9,7 +9,6 @@ public enum State { InInventory, OnGround, InHand }
 public abstract class ItemObject : MonoBehaviour
 {
     [SerializeField] public SpriteRenderer ItemRenderer;
-    [SerializeField] public BoxCollider2D WorldItemCollider;
 
     public abstract int maxStack { get; }
     public abstract bool itemAffectedByWorldGravity { get; }
@@ -32,10 +31,4 @@ public abstract class ItemObject : MonoBehaviour
     public abstract void UpdateOnGround();
     public abstract void onStateChanged(State newState);
     public abstract void onCreation();
-
-    public void Create()
-    {
-        WorldItemCollider = GetComponent<BoxCollider2D>();
-        onCreation();
-    }
 }
