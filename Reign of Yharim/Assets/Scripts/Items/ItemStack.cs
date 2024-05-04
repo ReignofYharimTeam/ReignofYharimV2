@@ -78,8 +78,6 @@ public class ItemStack : MonoBehaviour
 
     private void updateOnGround()
     {
-        Debug.Log("ground update");
-
         if (ItemObject.itemAffectedByWorldGravity)
             RB.velocity = EntityHelper.gravityCalculator(RB.velocity, 5f, Time.deltaTime, 25f);
         else
@@ -88,7 +86,6 @@ public class ItemStack : MonoBehaviour
         
         if (Physics2D.OverlapBox(Collider.transform.position, Collider.size, 0, LayerMask.GetMask("Player")))
         {
-            Debug.Log("ayy lmao");
             changeStateToInventory();
         }
 
@@ -128,10 +125,12 @@ public class ItemStack : MonoBehaviour
         {
             foreach (var slot in PlayerUIManager.Slots)
             {
-                ItemSlot itemSlot = slot.GetComponent<ItemSlot>();
-                ItemStack stack = itemSlot.itemStack.GetComponent<ItemStack>();
-                Debug.Log(stack);
-                Debug.Log(itemSlot);
+                ItemStack stack = slot.itemStack.GetComponent<ItemStack>();
+
+                if (stack.EmptyItemStack) continue;
+
+                Debug.Log(PlayerUIManager.Slots);
+                Debug.Log(slot.name);
                 if (stack.ItemObject.ID == ItemObject.ID && stack.itemStackValue < ItemObject.maxStack)
                 {
                     stack.itemStackValue++;

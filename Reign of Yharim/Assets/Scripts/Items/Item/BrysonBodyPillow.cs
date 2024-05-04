@@ -32,7 +32,7 @@ public class TestItem : ItemObject
         }
     }
 
-    public override void UpdateInHand() { /* ... */}
-    public override void UpdateInInventory() { /* ... */}
-    public override void UpdateOnGround() { /* ... */}
+    public override void UpdateInHand() { Debug.Log("InHand"); }
+    public override void UpdateInInventory() { Debug.Log("InInventory"); }
+    public override void UpdateOnGround() { Debug.Log("onGround"); }
 }

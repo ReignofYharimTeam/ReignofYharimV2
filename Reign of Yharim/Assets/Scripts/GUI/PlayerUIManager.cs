@@ -10,7 +10,7 @@ public class PlayerUIManager : MonoBehaviour
     [SerializeField] private Sprite RegularHotbar;
     public static bool inventoryOpened = false;
     private int selectedHand = 0;
-    public static List<GameObject> Slots = new List<GameObject>();
+    public static List<ItemSlot> Slots = new List<ItemSlot>();
     private KeyCode[] numberKeyCodes = {
         KeyCode.Alpha1,
         KeyCode.Alpha2,
@@ -28,13 +28,15 @@ public class PlayerUIManager : MonoBehaviour
 
         foreach (Transform child in Hotbar.transform)
         {
-            child.GetComponent<ItemSlot>().InventorySlotNum = Slots.Count;
-            Slots.Add(child.gameObject);
+            ItemSlot slot = child.GetComponent<ItemSlot>();
+            slot.InventorySlotNum = Slots.Count;
+            Slots.Add(slot);
         }
         foreach (Transform child in inventoryObject.transform)
         {
-            child.GetComponent<ItemSlot>().InventorySlotNum = Slots.Count;
-            Slots.Add(child.gameObject);
+            ItemSlot slot = child.GetComponent<ItemSlot>();
+            slot.InventorySlotNum = Slots.Count;
+            Slots.Add(slot);
         }
 
         Slots[selectedHand].GetComponent<Image>().sprite = SelectedHotbar;
@@ -89,14 +91,6 @@ public class PlayerUIManager : MonoBehaviour
                 }
                 break;
             }
-        }
-    }
-
-    private void FixedUpdate()
-    {
-        if (itemObjectInHand != null) 
-        {
-            itemObjectInHand.GetComponent<ItemStack>().ItemObject.OnUpdate();
         }
     }
 }
