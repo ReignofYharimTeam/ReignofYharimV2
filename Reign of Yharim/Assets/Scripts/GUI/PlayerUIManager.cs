@@ -77,17 +77,20 @@ public class PlayerUIManager : MonoBehaviour
         {
             if (Input.GetKeyDown(numberKeyCodes[i]))
             {
+                if (selectedHand != i && !Slots[selectedHand].itemStack.GetComponent<ItemStack>().EmptyItemStack)
+                    Slots[selectedHand].itemStack.GetComponent<ItemStack>().changeStateToInventoryFromHand();
+
                 Slots[selectedHand].GetComponent<Image>().sprite = RegularHotbar;
                 selectedHand = i;
                 Slots[selectedHand].GetComponent<Image>().sprite = SelectedHotbar;
 
-                if (Slots[selectedHand].GetComponent<ItemSlot>().itemStack.GetComponent<ItemStack>().EmptyItemStack)
+                if (Slots[selectedHand].itemStack.GetComponent<ItemStack>().EmptyItemStack)
                 {
                     Destroy(itemObjectInHand);
                     itemObjectInHand = null;
                 } else
                 {
-                    Slots[selectedHand].GetComponent<ItemSlot>().itemStack.GetComponent<ItemStack>().changeStateToHand();
+                    Slots[selectedHand].itemStack.GetComponent<ItemStack>().changeStateToHand();
                 }
                 break;
             }

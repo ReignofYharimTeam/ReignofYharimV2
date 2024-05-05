@@ -121,6 +121,12 @@ public class ItemStack : MonoBehaviour
         return ItemObject;
     }
 
+    public void changeStateToInventoryFromHand()
+    {
+        state = ItemStackState.Inventory;
+        ItemObject.onStateChanged(State.InInventory);
+    }
+
     public bool changeStateToInventory(int inventoryPos = -1)
     {
         if (inventoryPos == -1)
