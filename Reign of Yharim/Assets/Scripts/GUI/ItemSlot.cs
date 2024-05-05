@@ -24,7 +24,7 @@ public class ItemSlot : MonoBehaviour
     void Update()
     {
         button.enabled = PlayerUIManager.inventoryOpened;
-        if (itemStack.Equals(ItemManager.emptyItemStack))
+        if (itemStack.GetComponent<ItemStack>().EmptyItemStack)
         {
             itemRenderer.color = Color.clear;
         } else

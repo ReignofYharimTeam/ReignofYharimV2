@@ -104,6 +104,8 @@ public class ItemStack : MonoBehaviour
 
     public void changeStateToGround(Vector2 position, Vector2 vel)
     {
+        Collider.enabled = true;
+        Renderer.enabled = true;
         state = ItemStackState.Ground;
         RB.velocity = vel;
         transform.position = position;
@@ -143,12 +145,16 @@ public class ItemStack : MonoBehaviour
             foreach (var slot in PlayerUIManager.Slots)
             {
                 ItemSlot itemSlot = slot.GetComponent<ItemSlot>();
-                if (itemSlot.itemStack == ItemManager.emptyItemStack)
+                if (itemSlot.itemStack.GetComponent<ItemStack>().EmptyItemStack)
                 {
                     state = ItemStackState.Inventory;
                     slot.GetComponent<ItemSlot>().itemStack = this.gameObject;
+                    Collider.enabled = false;
+                    Renderer.enabled = false;
                     this.gameObject.transform.SetParent(ItemSystem.Instance.InventoryObject.transform);
                     ItemObject.onStateChanged(State.InInventory);
+
+                    if (slot.InventorySlotNum == PlayerUIManager.selectedHand) changeStateToHand();
                     return true;
                 }
             }
@@ -158,12 +164,16 @@ public class ItemStack : MonoBehaviour
         {
             ItemSlot slot = PlayerUIManager.Slots[inventoryPos].GetComponent<ItemSlot>();
             ItemStack stack = slot.GetComponent<ItemStack>();
-            if (slot.itemStack == ItemManager.emptyItemStack)
+            if (stack.EmptyItemStack)
             {
+                Collider.enabled = false;
+                Renderer.enabled = false;
                 state = ItemStackState.Inventory;
                 slot.itemStack = this.gameObject;
                 this.gameObject.transform.SetParent(ItemSystem.Instance.InventoryObject.transform);
                 ItemObject.onStateChanged(State.InInventory);
+
+                if (slot.InventorySlotNum == PlayerUIManager.selectedHand) changeStateToHand();
                 return true;
             } else if (stack.ItemObject.ID == this.ItemObject.ID && stack.itemStackValue < ItemObject.maxStack)
             {

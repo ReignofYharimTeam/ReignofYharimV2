@@ -9,7 +9,7 @@ public class PlayerUIManager : MonoBehaviour
     [SerializeField] private Sprite SelectedHotbar;
     [SerializeField] private Sprite RegularHotbar;
     public static bool inventoryOpened = false;
-    private int selectedHand = 0;
+    public static int selectedHand { get; private set; } = 0;
     public static List<ItemSlot> Slots = new List<ItemSlot>();
     private KeyCode[] numberKeyCodes = {
         KeyCode.Alpha1,
@@ -81,7 +81,7 @@ public class PlayerUIManager : MonoBehaviour
                 selectedHand = i;
                 Slots[selectedHand].GetComponent<Image>().sprite = SelectedHotbar;
 
-                if (Slots[selectedHand].GetComponent<ItemSlot>().itemStack.Equals(ItemManager.emptyItemStack))
+                if (Slots[selectedHand].GetComponent<ItemSlot>().itemStack.GetComponent<ItemStack>().EmptyItemStack)
                 {
                     Destroy(itemObjectInHand);
                     itemObjectInHand = null;
