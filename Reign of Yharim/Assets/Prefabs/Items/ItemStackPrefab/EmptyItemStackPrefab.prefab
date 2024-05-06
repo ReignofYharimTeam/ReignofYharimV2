@@ -176,7 +176,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7baeaa2aa1189d4ea5073f709ff13c1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  EmptyItemStack: 0
+  EmptyItemStack: 1
   ItemObjectPrefab: {fileID: 4335260374994404588, guid: bb89799d332c9d245b7b44ba3f83b469, type: 3}
   Renderer: {fileID: 1621187725230267961}
   Collider: {fileID: 7479076621669081001}
