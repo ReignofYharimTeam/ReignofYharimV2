@@ -6,6 +6,7 @@ public class BiomeSystem : MonoBehaviour
 {
 	public static BiomeSystem instance;
 	public string currentBiome, prevBiome;
+	public const int strife1 = 270, strife2 = 450, strife3 = 720, strife4 = 990;
 
 	void Awake()
 	{
@@ -18,20 +19,20 @@ public class BiomeSystem : MonoBehaviour
 
 	void FixedUpdate()
 	{
-		int count = WorldTime.instance.count;
+		float count = WorldTime.instance.count;
 		bool day = WorldTime.instance.day;
-		if (currentBiome == "Forest" && WorldTime.instance.day)
+		if (currentBiome == "Forest" && day)
 		{
 			var eventref = FMODEvents.instance.FullDay; // the eventref to use
-			if (count >= 4.5*60 && count < 7.5*60)
+			if (count >= strife1 && count < strife2)
 			{
 				eventref = FMODEvents.instance.Day1;
 			}
-			else if (count >= 7.5*60 && count < 12*60)
+			else if (count >= strife2 && count < strife3)
 			{
 				eventref = FMODEvents.instance.Day2;
 			}
-			else if (count >= 12*60 && count < 16.5*60)
+			else if (count >= strife3 && count < strife4)
 			{
 				eventref = FMODEvents.instance.Day3;
 			}

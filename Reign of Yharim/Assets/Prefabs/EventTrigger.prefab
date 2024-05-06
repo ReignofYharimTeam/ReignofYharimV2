@@ -45,12 +45,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 294cff9b5541ec94a9aa98c923f21e91, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  triggerType: 1
-  sceneToLoad: {fileID: 0}
-  sceneToUnload: {fileID: 0}
-  objectsToToggle: []
-  newPlayerPos: {x: 0, y: 0, z: 0}
+  triggerType: 4
+  sceneToLoad:
+    m_SceneAsset: {fileID: 0}
+    m_SceneName: 
+  sceneToUnload:
+    m_SceneAsset: {fileID: 0}
+    m_SceneName: 
+  newPlayerPos: {x: 0, y: 0}
   toggleOnExit: 1
+  fadeBlack: 1
 --- !u!60 &4665200577448978719
 PolygonCollider2D:
   m_ObjectHideFlags: 0
