@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class TestItem : ItemObject
+public class BrysonBodyPillow : ItemObject
 {
     public override string ID => "testItem";
     public override int maxStack => 5;
@@ -32,7 +32,7 @@ public class TestItem : ItemObject
         }
     }
 
-    public override void UpdateInHand() { Debug.Log("InHand"); }
-    public override void UpdateInInventory() { Debug.Log("InInventory"); }
-    public override void UpdateOnGround() { Debug.Log("onGround"); }
+    public override void UpdateInHand() { /* ... */ }
+    public override void UpdateInInventory() { /* ... */ }
+    public override void UpdateOnGround() { /* ... */ }
 }

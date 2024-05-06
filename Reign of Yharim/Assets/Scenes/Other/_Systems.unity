@@ -1670,6 +1670,7 @@ MonoBehaviour:
   InventoryObject: {fileID: 88568814}
   WorldItems: {fileID: 190186463}
   testItem: {fileID: 4335260374994404588, guid: 7869c7924e948134eb3801653fd0518d, type: 3}
+  testItem2: {fileID: 4335260374994404588, guid: f6e3183ff8fa16740b89ce67a1f0a8b3, type: 3}
 --- !u!4 &1223379563
 Transform:
   m_ObjectHideFlags: 0
@@ -3353,7 +3354,7 @@ Transform:
   m_GameObject: {fileID: 2130318001}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -72.52, y: 23.3, z: 0}
+  m_LocalPosition: {x: -72.52, y: 30, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
