@@ -75,7 +75,7 @@ public class EventTrigger : MonoBehaviour
 	public SceneField sceneToLoad, sceneToUnload;
 	[FormerlySerializedAs("newPlayerPos")] public Vector2 spawningOrPlayerPos;
 	public bool toggleOnExit = true, fadeBlack;
-	public GameObject objectToToggle, entityToSpawn;
+	public GameObject objectToToggleOrSpawn;
 	public static SpriteRenderer blackscreen;
 	public SpriteRenderer blackScreen;
 
@@ -139,7 +139,7 @@ public class EventTrigger : MonoBehaviour
 		}
 		if (triggerType == TriggerType.ObjectToggling)
 		{
-			objectToToggle.SetActive(true);
+			objectToToggleOrSpawn.SetActive(true);
 		}
 		if (triggerType == TriggerType.SceneLoading || triggerType == TriggerType.EventStarting) 
 		{
@@ -153,14 +153,14 @@ public class EventTrigger : MonoBehaviour
 		{		
 			if (spawningOrPlayerPos != new Vector2(0, 0))
 			{
-				Vector3 pos = new Vector3(spawningOrPlayerPos.x, spawningOrPlayerPos.y, entityToSpawn.transform.position.z);
-				GameObject.Instantiate(entityToSpawn, pos, entityToSpawn.transform.rotation);
+				Vector3 pos = new Vector3(spawningOrPlayerPos.x, spawningOrPlayerPos.y, objectToToggleOrSpawn.transform.position.z);
+				GameObject.Instantiate(objectToToggleOrSpawn, pos, objectToToggleOrSpawn.transform.rotation);
 			}
 			else
 			{	
-				GameObject.Instantiate(entityToSpawn);// we can set up random location later
+				GameObject.Instantiate(objectToToggleOrSpawn);// we can set up random location later
 			}
-			this.enabled = false;
+			gameObject.SetActive(false);
 		}
 		
 		if (fadeBlack)
@@ -173,7 +173,7 @@ public class EventTrigger : MonoBehaviour
 	{
 		if (triggerType == TriggerType.ObjectToggling && toggleOnExit)
 		{
-			objectToToggle.SetActive(false);
+			objectToToggleOrSpawn.SetActive(false);
 		}
 	}
 
