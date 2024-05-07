@@ -16,3 +16,12 @@ We do NOT claim ownership or credit of original Calamity Mod assets, characters,
 Calamity: Reign of Yharim DOES however, contain original assets, characters, music, and other content that builds on top of the original Calamity content, to fill in the gaps left by the removal of Terraria elements.
 
 We retain the right to our original assets, characters, concepts, designs, music, and other original conent made for Calamity: Reign of Yharim. 
+
+## Tools & Info
+- [Item System](https://github.com/ReignofYharimTeam/Reign-of-Yharim/blob/main/Developer%20Tools%20&%20Info/Item%20System.md#item-system)
+- [Animation System]
+- [Dialogue System]
+- [Event System]
+- [Dynamic Music System]
+
+
