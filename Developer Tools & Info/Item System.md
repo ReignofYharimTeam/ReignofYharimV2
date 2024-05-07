@@ -2,7 +2,9 @@
 > "Idk, don't ask. This section needs to be re-named and re-formatted, this is just a draft." - Jello
 - [Back to Table of Contents](https://github.com/ReignofYharimTeam/Reign-of-Yharim/blob/main/README.md)
 
-This guide page was provided by @epicnuss55 
+This guide page was provided by <a href="https://github.com/epicnuss55" target="_blank">@epicnuss55</a>
+
+
 
 # Item System
 The new Item system relies on mainly on the ability for items to be stacked. The way this is set up is that Items are incapable of doing a whole lot on their own. The `itemStack` class is the main `backend`, the `ItemObject` abstract class is mainly used as a blueprint for item construction. The way items are spawned into the world is by first having them be instantiated as `ItemStack`'s, an `ItemObject` game object is set as a parameter for the `ItemStack`'s creation. The item will always start out with an internal state set to `State.Ground`, which just means the item acts as a dropped item, this is intentional and probably will not be changed until the save/load system is implemented. The item can be so far just picked and used when selected.
