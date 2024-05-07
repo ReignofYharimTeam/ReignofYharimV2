@@ -18,7 +18,7 @@ Calamity: Reign of Yharim DOES however, contain original assets, characters, mus
 We retain the right to our original assets, characters, concepts, designs, music, and other original conent made for Calamity: Reign of Yharim. 
 
 ## Tools & Info
-- [Item System](https://github.com/ReignofYharimTeam/Reign-of-Yharim/blob/main/Developer%20Tools%20&%20Info/Item%20System.md#item-system)
+- [Item System](https://github.com/ReignofYharimTeam/Reign-of-Yharim/blob/main/Tools%20%26%20Info/Item%20System.md)
 - [Animation System]
 - [Dialogue System]
 - [Event System]
