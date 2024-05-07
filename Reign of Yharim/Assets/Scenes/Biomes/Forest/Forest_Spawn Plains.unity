@@ -226,10 +226,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
-      propertyPath: toggleOnExit
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: sceneToUnload
       value: 
       objectReference: {fileID: 102900000, guid: a1c26769caf1d264888e4f8af60dd6d2, type: 3}
@@ -242,10 +238,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
-      propertyPath: objectToToggle
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: sceneToLoad.m_SceneName
       value: Forest_Underground
       objectReference: {fileID: 0}
@@ -255,7 +247,7 @@ PrefabInstance:
       objectReference: {fileID: 102900000, guid: 377fbdb565e1d4b4fab4f404373239d4, type: 3}
     - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: sceneToUnload.m_SceneName
-      value: Forest_Spawn Plains
+      value: No Scene
       objectReference: {fileID: 0}
     - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: objectsToToggle.Array.size
@@ -264,7 +256,7 @@ PrefabInstance:
     - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: sceneToUnload.m_SceneAsset
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 102900000, guid: 428be188483f41a41b9c0f9db8e6617a, type: 3}
     - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: objectsToToggle.Array.data[0]
       value: 
@@ -438,6 +430,14 @@ PrefabInstance:
     - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: objectToToggle
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
+      propertyPath: spawningOrPlayerPos.x
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
+      propertyPath: spawningOrPlayerPos.y
+      value: 7.6
       objectReference: {fileID: 0}
     - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: sceneToLoad.m_SceneName
@@ -24014,10 +24014,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
-      propertyPath: toggleOnExit
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: sceneToUnload
       value: 
       objectReference: {fileID: 102900000, guid: a1c26769caf1d264888e4f8af60dd6d2, type: 3}
@@ -24030,8 +24026,12 @@ PrefabInstance:
       value: 11.4
       objectReference: {fileID: 0}
     - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
-      propertyPath: objectToToggle
-      value: 
+      propertyPath: spawningOrPlayerPos.x
+      value: -156.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
+      propertyPath: spawningOrPlayerPos.y
+      value: 11.4
       objectReference: {fileID: 0}
     - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: sceneToLoad.m_SceneName
@@ -24289,10 +24289,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
-      propertyPath: toggleOnExit
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: sceneToUnload
       value: 
       objectReference: {fileID: 102900000, guid: a1c26769caf1d264888e4f8af60dd6d2, type: 3}
@@ -24305,8 +24301,12 @@ PrefabInstance:
       value: 33.4
       objectReference: {fileID: 0}
     - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
-      propertyPath: objectToToggle
-      value: 
+      propertyPath: spawningOrPlayerPos.x
+      value: 94
+      objectReference: {fileID: 0}
+    - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
+      propertyPath: spawningOrPlayerPos.y
+      value: 33.4
       objectReference: {fileID: 0}
     - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: sceneToLoad.m_SceneName
@@ -56458,6 +56458,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
+      propertyPath: spawningOrPlayerPos.x
+      value: -133.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
+      propertyPath: spawningOrPlayerPos.y
+      value: 11.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: sceneToLoad.m_SceneName
       value: Forest_Jacob House
       objectReference: {fileID: 0}
@@ -56631,10 +56639,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
-      propertyPath: toggleOnExit
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: sceneToUnload
       value: 
       objectReference: {fileID: 102900000, guid: a1c26769caf1d264888e4f8af60dd6d2, type: 3}
@@ -56647,8 +56651,12 @@ PrefabInstance:
       value: 30.5
       objectReference: {fileID: 0}
     - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
-      propertyPath: objectToToggle
-      value: 
+      propertyPath: spawningOrPlayerPos.x
+      value: -219.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
+      propertyPath: spawningOrPlayerPos.y
+      value: 30.5
       objectReference: {fileID: 0}
     - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: sceneToLoad.m_SceneName
@@ -57048,10 +57056,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
-      propertyPath: toggleOnExit
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: sceneToUnload
       value: 
       objectReference: {fileID: 102900000, guid: a1c26769caf1d264888e4f8af60dd6d2, type: 3}
@@ -57064,8 +57068,12 @@ PrefabInstance:
       value: 33.4
       objectReference: {fileID: 0}
     - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
-      propertyPath: objectToToggle
-      value: 
+      propertyPath: spawningOrPlayerPos.x
+      value: 104.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
+      propertyPath: spawningOrPlayerPos.y
+      value: 33.4
       objectReference: {fileID: 0}
     - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: sceneToLoad.m_SceneName
@@ -621425,7 +621433,7 @@ MonoBehaviour:
   m_BlendStyleIndex: 0
   m_FalloffIntensity: 0.694
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 1
+  m_Intensity: 0.005
   m_LightVolumeIntensity: 0
   m_LightVolumeIntensityEnabled: 0
   m_ApplyToSortingLayers: 00000000056a0b6a8b02bd8e7dd3faf2
@@ -621442,8 +621450,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: -104.470795, y: 39.5024, z: 0}
-    m_Extent: {x: 1070.894, y: 51.893497, z: 0}
+    m_Center: {x: -104.46918, y: 39.49115, z: 0}
+    m_Extent: {x: 1070.8894, y: 51.89035, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0
@@ -622143,10 +622151,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
-      propertyPath: toggleOnExit
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: sceneToUnload
       value: 
       objectReference: {fileID: 102900000, guid: a1c26769caf1d264888e4f8af60dd6d2, type: 3}
@@ -622159,8 +622163,12 @@ PrefabInstance:
       value: 30.5
       objectReference: {fileID: 0}
     - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
-      propertyPath: objectToToggle
-      value: 
+      propertyPath: spawningOrPlayerPos.x
+      value: -231.79
+      objectReference: {fileID: 0}
+    - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
+      propertyPath: spawningOrPlayerPos.y
+      value: 30.5
       objectReference: {fileID: 0}
     - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: sceneToLoad.m_SceneName

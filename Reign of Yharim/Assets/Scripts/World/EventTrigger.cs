@@ -8,6 +8,7 @@ using UnityEngine.UI;
 using TMPro;
 using FMODUnity;
 using FMOD.Studio;
+using UnityEngine.Serialization;
 
 #if UNITY_EDITOR
 using UnityEditor;
@@ -62,8 +63,9 @@ public class SceneFieldPropertyDrawer : PropertyDrawer
 	SceneLoading,
 	CutsceneStarting,
 	BiomeDetection,
-	EventStarter,
-	BossFight
+	EventStarting,
+	EntitySpawning,
+	ObjectToggling
 }
 
 public class EventTrigger : MonoBehaviour
@@ -71,15 +73,15 @@ public class EventTrigger : MonoBehaviour
 	public static bool APRILFOOLS = (DateTime.Now.Day == 1 && DateTime.Now.Month == 4);
 	public TriggerType triggerType;
 	public SceneField sceneToLoad, sceneToUnload;
-	public Vector2 newPlayerPos;
-	public bool toggleOnExit = true; // unused
-	public bool fadeBlack;
+	[FormerlySerializedAs("newPlayerPos")] public Vector2 spawningOrPlayerPos;
+	public bool toggleOnExit = true, fadeBlack;
+	public GameObject objectToToggle, entityToSpawn;
 	public static SpriteRenderer blackscreen;
 	public SpriteRenderer blackScreen;
 
 	public void Start()
 	{
-		if (blackScreen!=null)
+		if (blackScreen != null)
 			blackscreen = blackScreen;
 	}
 	
@@ -105,9 +107,9 @@ public class EventTrigger : MonoBehaviour
 		{
 			SceneManager.LoadSceneAsync(scenetoload, LoadSceneMode.Additive);
 		}
-		if (newPlayerPos != new Vector2(0, 0))
+		if (spawningOrPlayerPos != new Vector2(0, 0))
 		{
-			PlayerScript.instance.gameObject.transform.position = newPlayerPos;
+			PlayerScript.instance.gameObject.transform.position = spawningOrPlayerPos;
 		}
 	}
 	
@@ -135,20 +137,45 @@ public class EventTrigger : MonoBehaviour
 		{
 			FadeToBlack(true);
 		}
-		if (triggerType == TriggerType.SceneLoading || triggerType == TriggerType.EventStarter) 
+		if (triggerType == TriggerType.ObjectToggling)
+		{
+			objectToToggle.SetActive(true);
+		}
+		if (triggerType == TriggerType.SceneLoading || triggerType == TriggerType.EventStarting) 
 		{
 			if (sceneToUnload.SceneName != "No Scene")
 				Unload();
 			if (sceneToLoad.SceneName != "No Scene")
 				Load();
 		}
+
+		if (triggerType == TriggerType.EntitySpawning)
+		{		
+			if (spawningOrPlayerPos != new Vector2(0, 0))
+			{
+				Vector3 pos = new Vector3(spawningOrPlayerPos.x, spawningOrPlayerPos.y, entityToSpawn.transform.position.z);
+				GameObject.Instantiate(entityToSpawn, pos, entityToSpawn.transform.rotation);
+			}
+			else
+			{	
+				GameObject.Instantiate(entityToSpawn);// we can set up random location later
+			}
+			this.enabled = false;
+		}
+		
 		if (fadeBlack)
 		{
 			FadeToBlack(false);
 		}
 	}
 
-	public void TriggerExit(Collider2D collision) {}
+	public void TriggerExit(Collider2D collision) 
+	{
+		if (triggerType == TriggerType.ObjectToggling && toggleOnExit)
+		{
+			objectToToggle.SetActive(false);
+		}
+	}
 
 	public void TriggerStay(Collider2D collision) 
 	{

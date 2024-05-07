@@ -52,9 +52,12 @@ MonoBehaviour:
   sceneToUnload:
     m_SceneAsset: {fileID: 0}
     m_SceneName: 
-  newPlayerPos: {x: 0, y: 0}
+  spawningOrPlayerPos: {x: 0, y: 0}
   toggleOnExit: 1
   fadeBlack: 1
+  objectToToggle: {fileID: 0}
+  entityToSpawn: {fileID: 0}
+  blackScreen: {fileID: 0}
 --- !u!60 &4665200577448978719
 PolygonCollider2D:
   m_ObjectHideFlags: 0
