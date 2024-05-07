@@ -11,7 +11,8 @@ public class WorldTime : MonoBehaviour
 	public Color dayBg, nightBg;
 	// public Color oldDayBg, oldNightBg, intDay, intNight;
 	public Camera cam;
-	public const int nightStart = 1170, noonEnd = 1000, noonStart = 472, dayStart = 270, midNight = 1440;
+	public Transform orbitPoint;
+	public const int nightStart = 1170, noonEnd = 1000, noonStart = 472, dayStart = 270, midNight = 1440, midDay = 720;
 
 	IEnumerator Start()
 	{
@@ -35,42 +36,29 @@ public class WorldTime : MonoBehaviour
 
 	public void FixedUpdate()
 	{
-		/*
-		if (dayBg != oldDayBg)
-		{
-			Color start = oldDayBg;
-			Color end = dayBg;
-			if ((count-(int)count) < .8f)
-			{	
-				intDay = Color.Lerp(start, end, count-(int)count);
-			}
-			else
-			{
-				intDay = dayBg;
-			}
-		}
-		if (nightBg != oldNightBg)
-		{
-			Color start = oldNightBg;
-			Color end = nightBg;
-			if ((count-(int)count) < .8f)
-			{	
-				intNight = Color.Lerp(start, end, count-(int)count);
-			}
-			else
-			{
-				intNight = nightBg;
-			}
-		}
-		if (intNight == nightBg && intDay == dayBg)
-		{
-			oldDayBg = dayBg;
-			oldNightBg = nightBg;
-		}
-		*/
 		// (count-start)/(end-start)
 		Color intDay = dayBg;
 		Color intNight = nightBg;
+		orbitPoint.gameObject.SetActive(showSun);
+		if (showSun)
+		{
+			if (count <= dayStart)
+			{
+				orbitPoint.rotation = Quaternion.Lerp(Quaternion.Euler(0, 0, 90), Quaternion.Euler(0, 0, 0), (count-0)/(dayStart-0));
+			}
+			else if (count <= midDay)
+			{
+				orbitPoint.rotation = Quaternion.Lerp(Quaternion.Euler(0, 0, 0), Quaternion.Euler(0, 0, -90f), (count-dayStart)/(midDay-dayStart));
+			}
+			else if (count <= nightStart)
+			{
+				orbitPoint.rotation = Quaternion.Lerp(Quaternion.Euler(0, 0, -90f), Quaternion.Euler(0, 0, -180f), (count-midDay)/(nightStart-midDay));
+			}
+			else
+			{
+				orbitPoint.rotation = Quaternion.Lerp(Quaternion.Euler(0, 0, -180f), Quaternion.Euler(0, 0, -270f), (count-nightStart)/(midNight-nightStart));
+			}
+		}
 		if (day)
 		{
 			if (count < noonStart)
@@ -92,3 +80,8 @@ public class WorldTime : MonoBehaviour
 		}
 	}
 }
+
+
+// moon orbit is 90 at nightStart, moon orbit is -90 at dayStart
+
+// sun should be the same, 90 at dayStart, -90 at nightStart
