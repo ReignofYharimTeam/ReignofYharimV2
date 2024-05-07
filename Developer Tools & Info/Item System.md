@@ -1,6 +1,6 @@
 ## Something Info 
 > "Idk, don't ask. This section needs to be re-named and re-formatted, this is just a draft." - Jello
-- [Back to Table of Contents](https://github.com/ReignofYharimTeam/Reign-of-Yharim/blob/main/README.md)
+- [Back to Table of Contents](https://github.com/ReignofYharimTeam/Reign-of-Yharim/tree/JelloBeanz#table-of-contents-for-developer-tools--info)
 
 This guide page was provided by <a href="https://github.com/epicnuss55" target="_blank">@epicnuss55</a>
 
