@@ -18,8 +18,10 @@ Calamity: Reign of Yharim DOES however, contain original assets, characters, mus
 We retain the right to our original assets, characters, concepts, designs, music, and other original conent made for Calamity: Reign of Yharim. 
 
 # Table of Contents (For developer tools & info)
-- [Item System](Url)
+- [Item System](https://github.com/ReignofYharimTeam/Reign-of-Yharim/blob/JelloBeanz/Developer%20Tools%20&%20Info/Item%20System.md#item-system)
 - [Animation System](Url)
 - [Dialogue System](Url)
 - [Event System](Url)
 - [Dynamic Music System](Url)
+
+> NOTICE: Before Pushing to main, don't forget to modify all links within this file to refer to the links as the main branch!
