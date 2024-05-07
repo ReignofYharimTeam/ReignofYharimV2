@@ -1,6 +1,7 @@
 ## Something Info 
 > "Idk, don't ask. This section needs to be re-named and re-formatted, this is just a draft." - Jello
 - [Back to Table of Contents](https://github.com/ReignofYharimTeam/Reign-of-Yharim/blob/main/README.md)
+
 This guide page was provided by @epicnuss55 
 
 # Item System
