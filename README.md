@@ -5,7 +5,7 @@ Calamity: Reign of Yharim is an unoffical game based on the Calamity Mod, focuse
 	
 	-Immersive combat with less focus on sandbox
 	
-	-Calamity lore, slightly modified to fit our changes
+	-Calamity lore, modified accordingly to suit the removal of Terraria elements
 	
 
 # Disclaimer
