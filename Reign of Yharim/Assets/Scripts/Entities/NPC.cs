@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Unity.Mathematics;
 using UnityEngine;
 
 public enum easingFunction
@@ -34,22 +35,26 @@ public abstract class NPC : MonoBehaviour, IEntity
         get => RB.velocity;
         set => RB.velocity = value;
     }
+    public float rotation
+    {
+        get => transform.rotation.eulerAngles.z;
+        set => transform.rotation = Quaternion.Euler(0, 0, value);
+    }
 
     private Vector2 movingToo;
     private float movingTooSpeed;
     private easingFunction moveStyle = easingFunction.Linear;
     private bool gravityOn = true;
     private bool invulnerable = false;
-    private bool flying = true;
     private Vector2 smoothDampVel = Vector2.zero;
     private GameObject Player;
     private Rigidbody2D PlayerRB;
-    private static int tick = 0;
+    private int tick = 0;
     private bool iFrameImmune = false;
     private float iFrames = 1f;
     private bool playerImmunityToThisNpc = false;
 
-    public SpriteRenderer SpriteRenderer => Renderer;
+    SpriteRenderer IEntity.SpriteRenderer => Renderer;
 
     public void moveToPosition(Vector2 position, float speed, easingFunction style = easingFunction.Linear)
     {
@@ -66,11 +71,6 @@ public abstract class NPC : MonoBehaviour, IEntity
     public void invincible(bool on)
     {
         invulnerable = on;
-    }
-
-    public void isAerialEnemy(bool on)
-    {
-        flying = on;
     }
 
     public void setHealth(float health)
@@ -103,7 +103,7 @@ public abstract class NPC : MonoBehaviour, IEntity
             Vector2 knockback = (PlayerScript.instance.position - position).normalized;
             Debug.Log(knockback);
             PlayerScript.instance.currentSpeed = knockback.x * PlayerScript.instance.XKnockback;
-            PlayerScript.instance.velocity = new Vector2(knockback.x * PlayerScript.instance.XKnockback, knockback.y * PlayerScript.instance.XKnockback + PlayerScript.instance.YKnockbackJumpUp);
+            PlayerScript.instance.velocity = new Vector2(knockback.x * PlayerScript.instance.XKnockback, knockback.y * PlayerScript.instance.YKnockback + PlayerScript.instance.YKnockbackJumpUp);
             playerImmunityToThisNpc = true;
             doAfterSeconds(iFrames, () =>
             {
@@ -158,11 +158,6 @@ public abstract class NPC : MonoBehaviour, IEntity
         maxHealth = health;
     }
 
-    private void Update()
-    {
-
-    }
-
     private void FixedUpdate()
     {
         AI(Time.fixedDeltaTime);
@@ -174,7 +169,7 @@ public abstract class NPC : MonoBehaviour, IEntity
             tick = 0;
         }
 
-        if (flying)
+        if (!gravityOn)
         {
             switch (moveStyle)
             {
@@ -192,10 +187,6 @@ public abstract class NPC : MonoBehaviour, IEntity
                     break;
             }
         }
-        else
-        {
-            if (gravityOn)
-                velocity = EntityHelper.gravityCalculator(velocity, gravity, Time.fixedDeltaTime, gravityTerminalVelocity);
-        }
+        else velocity = EntityHelper.gravityCalculator(velocity, gravity, Time.fixedDeltaTime, gravityTerminalVelocity);
     }
 }
