@@ -621433,7 +621433,7 @@ MonoBehaviour:
   m_BlendStyleIndex: 0
   m_FalloffIntensity: 0.694
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 0.005
+  m_Intensity: 1
   m_LightVolumeIntensity: 0
   m_LightVolumeIntensityEnabled: 0
   m_ApplyToSortingLayers: 00000000056a0b6a8b02bd8e7dd3faf2
@@ -621450,8 +621450,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: -104.46918, y: 39.49115, z: 0}
-    m_Extent: {x: 1070.8894, y: 51.89035, z: 0}
+    m_Center: {x: -104.45953, y: 39.5056, z: 0}
+    m_Extent: {x: 1070.8909, y: 51.894302, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0
