@@ -47,7 +47,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   musicVolume: 1
   SFXVolume: 1
-  musicPaused: 0
+  currentTheme: 
+  soundPaused: 0
 --- !u!1 &8067580399861413783
 GameObject:
   m_ObjectHideFlags: 0
@@ -239,6 +240,13 @@ MonoBehaviour:
       Data3: 1533122746
       Data4: -657483296
     Path: event:/Music/Biomes/InsidetheGlaciers
+  Death:
+    Guid:
+      Data1: 1674169547
+      Data2: 1143764965
+      Data3: 214159290
+      Data4: 810311021
+    Path: event:/Music/Other/Death
   Title:
     Guid:
       Data1: 2000118566
