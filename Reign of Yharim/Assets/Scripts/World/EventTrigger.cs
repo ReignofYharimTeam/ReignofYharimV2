@@ -139,7 +139,7 @@ public class EventTrigger : MonoBehaviour
 		}
 		if (triggerType == TriggerType.ObjectToggling)
 		{
-			objectToToggleOrSpawn.SetActive(true);
+			objectToToggleOrSpawn.SetActive(false);
 		}
 		if (triggerType == TriggerType.SceneLoading || triggerType == TriggerType.EventStarting) 
 		{
@@ -173,7 +173,7 @@ public class EventTrigger : MonoBehaviour
 	{
 		if (triggerType == TriggerType.ObjectToggling && toggleOnExit)
 		{
-			objectToToggleOrSpawn.SetActive(false);
+			objectToToggleOrSpawn.SetActive(true);
 		}
 	}
 
