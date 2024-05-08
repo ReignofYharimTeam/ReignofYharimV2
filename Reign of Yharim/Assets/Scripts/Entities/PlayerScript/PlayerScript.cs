@@ -14,13 +14,17 @@ public class PlayerScript : MonoBehaviour, IEntity
         get => RB.position;
         set => RB.position = value;
     }
-    public Health Health;
     public bool canMove = true;
 	public float speed = 5f;
 	public float jumpingPower = 16f;
 	public int jumpTime = 50;
+	public int health = 100;
+	public int maxHealth;
 	public int flightTime = 5;
 	public float slamSpeed = 15f;
+	public float camYOffset = 4;
+	public bool camFollowX = true;
+	public bool camFollowY = true;
 	public float gravityf = 8f;
 	public float terminalVel = 8f;
 	public bool wings = false;
@@ -44,16 +48,19 @@ public class PlayerScript : MonoBehaviour, IEntity
 	private bool onGround = false;
 	private float slamVel = 0f;
 	private float jumpVel = 0f;
+	private bool invulnerable = false;
+	private bool iFrameImmune = false;
+	private float iFramesPerSecond = 1f;
 	private bool coyoteTicker = false;
 	private float coyoteTime = 1f;
 	private bool coyoteJump = false;
 
 	[SerializeField] private Rigidbody2D RB;
-	[SerializeField] private BoxCollider2D GroundCheck;
-	[SerializeField] private BoxCollider2D PlayerCollider;
-	[SerializeField] private BoxCollider2D LeftCheck;
-	[SerializeField] private BoxCollider2D RightCheck;
+	[SerializeField] private Transform GroundCheck;
 	[SerializeField] private LayerMask GroundLayer;
+	[SerializeField] private BoxCollider2D BoxCollider;
+	[SerializeField] private Transform LeftCheck;
+	[SerializeField] private Transform RightCheck;
 
 	public SpriteRenderer SpriteRenderer => GetComponent<SpriteRenderer>();
 
@@ -66,29 +73,30 @@ public class PlayerScript : MonoBehaviour, IEntity
 		instance = this;
 		_flightTime = flightTime;
 		_jumpTime = jumpTime;
+		maxHealth = health;
 	}
 
 	public void AI(float DeltaTime) { /**/ }
 
 	private bool isGroundededCheck()
 	{
-		return GroundCheck.IsTouchingLayers(GroundLayer);
+		return Physics2D.OverlapBox(GroundCheck.position, GroundCheck.GetComponent<BoxCollider2D>().size, 0, GroundLayer);
 	}
 
 	private bool isLeftClearForSlope()
 	{
-		return !LeftCheck.IsTouchingLayers(GroundLayer);
+		return !Physics2D.OverlapBox(LeftCheck.position, new Vector2(1, 2.5f), 0, GroundLayer);
 	}
 
 	private bool isRightClearForSlope()
 	{
-		return !RightCheck.IsTouchingLayers(GroundLayer);
+		return !Physics2D.OverlapBox(RightCheck.position, new Vector2(1, 2.5f), 0, GroundLayer);
 	}
 
 	private bool HorizontalSlopeCheck()
 	{
-		RaycastHit2D Righthit = Physics2D.Raycast(GroundCheck.transform.position, transform.right, 1.1f, GroundLayer);
-		RaycastHit2D Lefthit = Physics2D.Raycast(GroundCheck.transform.position, -transform.right, 1.1f, GroundLayer);
+		RaycastHit2D Righthit = Physics2D.Raycast(GroundCheck.position, transform.right, 1.1f, GroundLayer);
+		RaycastHit2D Lefthit = Physics2D.Raycast(GroundCheck.position, -transform.right, 1.1f, GroundLayer);
 
 		if (Righthit)
 		{
@@ -107,14 +115,16 @@ public class PlayerScript : MonoBehaviour, IEntity
 
 	private void Update()
 	{
-		Debug.DrawLine(GroundCheck.transform.position, GroundCheck.transform.position + new Vector3(1.1f, 0), Color.red);
-		Debug.DrawLine(GroundCheck.transform.position, GroundCheck.transform.position - new Vector3(1.1f, 0), Color.red);
+		Debug.DrawLine(GroundCheck.position, GroundCheck.position + new Vector3(1.1f, 0), Color.red);
+		Debug.DrawLine(GroundCheck.position, GroundCheck.position - new Vector3(1.1f, 0), Color.red);
 
-        move = Input.GetAxisRaw("Horizontal");
+		move = 0;
+		if (Input.GetAxisRaw("Horizontal") != 0)
+			move = Input.GetAxisRaw("Horizontal");
 
 		if (Input.GetButtonDown("Jump"))
 		{
-			if (onGround)
+			if (onGround || onSlope)
 			{
 				jumpVel = jumpingPower;
 				jump = true;
@@ -132,7 +142,7 @@ public class PlayerScript : MonoBehaviour, IEntity
             if (coyoteTime > 0)
             {
                 coyoteTime -= Time.deltaTime;
-                if (onGround)
+                if (onGround || onSlope)
                 {
                     jumpVel = jumpingPower;
                     jump = true;
@@ -150,6 +160,10 @@ public class PlayerScript : MonoBehaviour, IEntity
 		}
 		if (Input.GetButtonUp("Vertical") && Input.GetAxis("Vertical") < 0)
 			slam = false;
+		if (camFollowX)
+			Camera.main.transform.position = new Vector3(transform.position.x, Camera.main.transform.position.y, -10);
+		if (camFollowY)
+			Camera.main.transform.position = new Vector3(Camera.main.transform.position.x, transform.position.y + camYOffset, -10);
 	}
 
 	private void FixedUpdate()
@@ -158,8 +172,18 @@ public class PlayerScript : MonoBehaviour, IEntity
 
 		if (canMove)
 		{
-            currentSpeed = Mathf.MoveTowards(currentSpeed, move * speed, acceleration);
-            flipped = move < 0;
+			if (move > 0)
+			{
+				currentSpeed = Mathf.MoveTowards(currentSpeed, speed, acceleration);
+				flipped = false;
+			}
+			else if (move < 0)
+			{
+				currentSpeed = Mathf.MoveTowards(currentSpeed, -speed, acceleration);
+				flipped = true;
+			}
+			else
+				currentSpeed = Mathf.MoveTowards(currentSpeed, 0, acceleration);
 		}
 
 		if (onSlope && onGround)
@@ -167,17 +191,15 @@ public class PlayerScript : MonoBehaviour, IEntity
 			velocity = Vector2.zero;
 			if (!HorizontalSlopeCheck())
 			{
-				position = new Vector2(position.x, GroundCheck.transform.position.y + 1.46f);
+				position = new Vector2(position.x, GroundCheck.position.y + 1.46f);
 			}
 		}
 
 		onSlope = HorizontalSlopeCheck();
 		onGround = isGroundededCheck();
 
-		onSlope &= onGround;
 
-
-		if (onGround)
+		if (onGround || onSlope)
 		{
 			coyoteTime = maxCoyoteTime;
 			_flightTime = flightTime;
@@ -185,7 +207,7 @@ public class PlayerScript : MonoBehaviour, IEntity
 		}
 
 		// left-right movement
-		if (onSlope && !jump && isRightClearForSlope() && isLeftClearForSlope())
+		if (onSlope && onGround && !jump && isRightClearForSlope() && isLeftClearForSlope())
 		{
 			Vector2 slopeNormalPerp = Vector2.Perpendicular(horizontalSlopeHit.normal).normalized;
 
@@ -216,13 +238,31 @@ public class PlayerScript : MonoBehaviour, IEntity
 		// slam code
 		if (slam && !onSlope)
 		{
-			slamVel = Mathf.MoveTowards(slamVel, -slamSpeed, slamSpeed/10);
+			if (slamVel > -slamSpeed)
+				slamVel -= slamSpeed / 10f;
 			velocity = new Vector2(velocity.x, slamVel);
 		}
 
 		// gravity
-		if (!onSlope && !jump && !slam)
+		if (velocity.y > -terminalVel && !onSlope && !jump && !slam)
 			velocity = EntityHelper.gravityCalculator(velocity, gravityf, Time.fixedDeltaTime, terminalVel);
+	}
+
+	public void setHealth(float health)
+	{
+		if (health > maxHealth)
+		{
+			this.health = maxHealth;
+		}
+		else this.health = Mathf.FloorToInt(health);
+	}
+
+	public void damage(float damage)
+	{
+		if (!invulnerable)
+		{
+			health = Mathf.FloorToInt(health - damage);
+		}
 	}
 
 	public void OnTriggerEnter2D(Collider2D collision)
