@@ -31,7 +31,6 @@ public class SlimeNPC : NPC
         SpawnPosition = position;
         SlimeAnim.speed = AnimationSpeed;
         Gravity(true);
-        isAerialEnemy(false);
     }
 
     public override void AI(float DeltaTime)
