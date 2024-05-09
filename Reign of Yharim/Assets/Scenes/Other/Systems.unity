@@ -402,6 +402,63 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   currentBiome: 
   prevBiome: 
+  biomeDatas:
+  - biomeName: Forest
+    dayBg: {r: 0.701, g: 0.9691256, b: 1, a: 0}
+    nightBg: {r: 0.11, g: 0.17, b: 0.28, a: 1}
+    dayTheme:
+      Guid:
+        Data1: -398687929
+        Data2: 1257171541
+        Data3: 2024989350
+        Data4: 1698125847
+      Path: event:/Music/Other/Extras/LegendStrife
+    nightTheme:
+      Guid:
+        Data1: 743056841
+        Data2: 1327956284
+        Data3: -2037665389
+        Data4: -1323342609
+      Path: event:/Music/Biomes/LazeoftheSky
+    showSun: 1
+  - biomeName: Tundra
+    dayBg: {r: 0.701, g: 0.9691256, b: 1, a: 0}
+    nightBg: {r: 0.11, g: 0.17, b: 0.28, a: 1}
+    dayTheme:
+      Guid:
+        Data1: -779648244
+        Data2: 1324155235
+        Data3: -1154295389
+        Data4: -599443714
+      Path: event:/Music/Biomes/FrozenOver
+    nightTheme:
+      Guid:
+        Data1: -779648244
+        Data2: 1324155235
+        Data3: -1154295389
+        Data4: -599443714
+      Path: event:/Music/Biomes/FrozenOver
+    showSun: 1
+  currentBiomeData:
+    biomeName: Forest
+    dayBg: {r: 0.701, g: 0.9691256, b: 1, a: 0}
+    nightBg: {r: 0.11, g: 0.17, b: 0.28, a: 1}
+    dayTheme:
+      Guid:
+        Data1: -398687929
+        Data2: 1257171541
+        Data3: 2024989350
+        Data4: 1698125847
+      Path: event:/Music/Other/Extras/LegendStrife
+    nightTheme:
+      Guid:
+        Data1: 743056841
+        Data2: 1327956284
+        Data3: -2037665389
+        Data4: -1323342609
+      Path: event:/Music/Biomes/LazeoftheSky
+    showSun: 1
+  inMusicTrigger: 0
 --- !u!1 &69864914
 GameObject:
   m_ObjectHideFlags: 0
@@ -2518,7 +2575,7 @@ Camera:
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
-  m_BackGroundColor: {r: 0.6688, g: 0.8583529, b: 0.91199994, a: 0}
+  m_BackGroundColor: {r: 0.08262726, g: 0.09400773, b: 0.20754719, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -3612,6 +3669,103 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 8234784596700033128, guid: 60ce1ddf0a7421346bebc964ad4db6a3, type: 3}
   m_PrefabInstance: {fileID: 2003125366}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &2060263422
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -6609522119583081674, guid: c4295b456b463064db3b9571bd5d310e, type: 3}
+      propertyPath: m_Size.x
+      value: 11.029518
+      objectReference: {fileID: 0}
+    - target: {fileID: -6609522119583081674, guid: c4295b456b463064db3b9571bd5d310e, type: 3}
+      propertyPath: m_Size.y
+      value: 17.33012
+      objectReference: {fileID: 0}
+    - target: {fileID: -6609522119583081674, guid: c4295b456b463064db3b9571bd5d310e, type: 3}
+      propertyPath: m_Offset.x
+      value: -5.014759
+      objectReference: {fileID: 0}
+    - target: {fileID: -6609522119583081674, guid: c4295b456b463064db3b9571bd5d310e, type: 3}
+      propertyPath: m_Offset.y
+      value: -8.16506
+      objectReference: {fileID: 0}
+    - target: {fileID: 1295344292276676378, guid: c4295b456b463064db3b9571bd5d310e, type: 3}
+      propertyPath: triggerType
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1295344292276676378, guid: c4295b456b463064db3b9571bd5d310e, type: 3}
+      propertyPath: eventReference.Path
+      value: event:/Music/Other/Death
+      objectReference: {fileID: 0}
+    - target: {fileID: 1295344292276676378, guid: c4295b456b463064db3b9571bd5d310e, type: 3}
+      propertyPath: eventReference.Guid.Data1
+      value: 1674169547
+      objectReference: {fileID: 0}
+    - target: {fileID: 1295344292276676378, guid: c4295b456b463064db3b9571bd5d310e, type: 3}
+      propertyPath: eventReference.Guid.Data2
+      value: 1143764965
+      objectReference: {fileID: 0}
+    - target: {fileID: 1295344292276676378, guid: c4295b456b463064db3b9571bd5d310e, type: 3}
+      propertyPath: eventReference.Guid.Data3
+      value: 214159290
+      objectReference: {fileID: 0}
+    - target: {fileID: 1295344292276676378, guid: c4295b456b463064db3b9571bd5d310e, type: 3}
+      propertyPath: eventReference.Guid.Data4
+      value: 810311021
+      objectReference: {fileID: 0}
+    - target: {fileID: 6645631490065586296, guid: c4295b456b463064db3b9571bd5d310e, type: 3}
+      propertyPath: m_Name
+      value: Trigger
+      objectReference: {fileID: 0}
+    - target: {fileID: 6978448835680599765, guid: c4295b456b463064db3b9571bd5d310e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -37.309044
+      objectReference: {fileID: 0}
+    - target: {fileID: 6978448835680599765, guid: c4295b456b463064db3b9571bd5d310e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 17.128675
+      objectReference: {fileID: 0}
+    - target: {fileID: 6978448835680599765, guid: c4295b456b463064db3b9571bd5d310e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6978448835680599765, guid: c4295b456b463064db3b9571bd5d310e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6978448835680599765, guid: c4295b456b463064db3b9571bd5d310e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6978448835680599765, guid: c4295b456b463064db3b9571bd5d310e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6978448835680599765, guid: c4295b456b463064db3b9571bd5d310e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6978448835680599765, guid: c4295b456b463064db3b9571bd5d310e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6978448835680599765, guid: c4295b456b463064db3b9571bd5d310e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6978448835680599765, guid: c4295b456b463064db3b9571bd5d310e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c4295b456b463064db3b9571bd5d310e, type: 3}
 --- !u!1001 &2067965034
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3849,3 +4003,4 @@ SceneRoots:
   - {fileID: 69864916}
   - {fileID: 2067965034}
   - {fileID: 1096406320}
+  - {fileID: 2060263422}
