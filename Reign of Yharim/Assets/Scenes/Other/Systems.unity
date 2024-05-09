@@ -3695,27 +3695,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1295344292276676378, guid: c4295b456b463064db3b9571bd5d310e, type: 3}
       propertyPath: triggerType
-      value: 6
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 1295344292276676378, guid: c4295b456b463064db3b9571bd5d310e, type: 3}
       propertyPath: eventReference.Path
-      value: event:/Music/Other/Death
+      value: event:/SFX/Menus/055Roar
       objectReference: {fileID: 0}
     - target: {fileID: 1295344292276676378, guid: c4295b456b463064db3b9571bd5d310e, type: 3}
       propertyPath: eventReference.Guid.Data1
-      value: 1674169547
+      value: 76780108
       objectReference: {fileID: 0}
     - target: {fileID: 1295344292276676378, guid: c4295b456b463064db3b9571bd5d310e, type: 3}
       propertyPath: eventReference.Guid.Data2
-      value: 1143764965
+      value: 1231301446
       objectReference: {fileID: 0}
     - target: {fileID: 1295344292276676378, guid: c4295b456b463064db3b9571bd5d310e, type: 3}
       propertyPath: eventReference.Guid.Data3
-      value: 214159290
+      value: 2049251469
       objectReference: {fileID: 0}
     - target: {fileID: 1295344292276676378, guid: c4295b456b463064db3b9571bd5d310e, type: 3}
       propertyPath: eventReference.Guid.Data4
-      value: 810311021
+      value: -1564337529
       objectReference: {fileID: 0}
     - target: {fileID: 6645631490065586296, guid: c4295b456b463064db3b9571bd5d310e, type: 3}
       propertyPath: m_Name

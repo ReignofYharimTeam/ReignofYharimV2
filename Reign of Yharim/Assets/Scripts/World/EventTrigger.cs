@@ -169,7 +169,7 @@ public class EventTrigger : MonoBehaviour
 		{
 			Vector3 vector3thing = spawningOrPlayerPos;
 			AudioManager.instance.PlayOneShot(eventReference, (vector3thing == new Vector3(0, 0, 0)) ? default : vector3thing);
-			gameObject.SetActive(disableOrToggleOnExit);
+			gameObject.SetActive(!disableOrToggleOnExit);
 		}
 		
 		if (fadeBlack)
@@ -201,7 +201,7 @@ public class EventTrigger : MonoBehaviour
 				BiomeSystem.instance.currentBiome = gameObject.scene.name.Substring(0, index);  // cuts everything past the first _ from the scene name to become the biome name, same as the old system
 			}
 		}
-		
+
 		if (triggerType == TriggerType.Music)
 		{
 			BiomeSystem.instance.inMusicTrigger = true;
