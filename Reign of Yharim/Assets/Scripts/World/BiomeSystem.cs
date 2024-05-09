@@ -48,7 +48,7 @@ public class BiomeSystem : MonoBehaviour
 	{
 		float count = WorldTime.instance.count;
 		bool day = WorldTime.instance.day;
-		if (currentBiome == "Forest" && day && !inMusicTrigger)
+		if ((currentBiome == "Forest" || currentBiome == "Underground1") && day && !inMusicTrigger)
 		{
 			var eventref = FMODEvents.instance.FullDay; // the eventref to use
 			if (count >= strife1 && count < strife2)
@@ -77,7 +77,7 @@ public class BiomeSystem : MonoBehaviour
 
 		WorldTime.instance.dayBg = currentBiomeData.dayBg;
 		WorldTime.instance.nightBg = currentBiomeData.nightBg;
-		if (day && currentBiome != "Forest" && !inMusicTrigger)
+		if (day && (currentBiome != "Forest" && currentBiome != "Underground1") && !inMusicTrigger)
 		{
 			AudioManager.instance.PlayMainTheme(currentBiomeData.dayTheme);
 		}
