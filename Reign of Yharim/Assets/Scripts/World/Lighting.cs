@@ -8,7 +8,7 @@ public class Lighting : MonoBehaviour
 {
 	private Light2D lighting;
 	public float maxLight = 1f, minLight = 0.1f;
-	public const int nightStart = 1170, noonEnd = 1000, noonStart = 472, dayStart = 270, midNight = 1440;
+	public const float nightStart = 1170f, noonEnd = 1000f, noonStart = 472f, dayStart = 270f, midNight = 1440f, dawnSunsetStart = 244.8f, dawnSunsetEnd = 360f, duskSunsetStart = 1008f, duskSunsetEnd = 1202.4f;
 
 	void Start()
 	{
@@ -19,8 +19,8 @@ public class Lighting : MonoBehaviour
 	{
 		float count = WorldTime.instance.count;
 		// formula is (count-start)/(end-start)
+		
 		bool day = WorldTime.instance.day;
-
 		if (!day)
 		{
 			lighting.intensity = minLight;

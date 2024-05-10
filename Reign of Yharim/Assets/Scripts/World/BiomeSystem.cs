@@ -1,12 +1,40 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
+using FMODUnity;
+using FMOD.Studio;
+
+[System.Serializable]
+public class BiomeData
+{
+	public string biomeName;
+	public Gradient dayBg, nightBg;
+	public EventReference dayTheme, nightTheme;
+	public bool showSun = true;
+}
 
 public class BiomeSystem : MonoBehaviour
 {
 	public static BiomeSystem instance;
 	public string currentBiome, prevBiome;
 	public const int strife1 = 270, strife2 = 450, strife3 = 720, strife4 = 990;
+	public BiomeData[] biomeDatas;
+	public BiomeData currentBiomeData;
+	public bool inMusicTrigger;
+	
+	public BiomeData GetData(string name)
+	{
+		foreach (BiomeData data in biomeDatas)
+		{
+			if (data.biomeName == name)
+			{
+				return data;
+			}
+		}
+		return currentBiomeData;
+	}
 
 	void Awake()
 	{
@@ -15,13 +43,22 @@ public class BiomeSystem : MonoBehaviour
 			Debug.LogError($"Found more than one {this.name} script loaded");
 		}
 		instance = this;
+		if (currentBiome != prevBiome)
+		{	
+			currentBiomeData = GetData(currentBiome);
+		}
 	}
 
 	void FixedUpdate()
 	{
+		if (currentBiome != prevBiome)
+		{	
+			currentBiomeData = GetData(currentBiome);
+		}
 		float count = WorldTime.instance.count;
 		bool day = WorldTime.instance.day;
-		if (currentBiome == "Forest" && day)
+
+		if (currentBiomeData.dayTheme.ToString() == FMODEvents.instance.FullDay.ToString() && day && !inMusicTrigger)
 		{
 			var eventref = FMODEvents.instance.FullDay; // the eventref to use
 			if (count >= strife1 && count < strife2)
@@ -43,16 +80,14 @@ public class BiomeSystem : MonoBehaviour
 			AudioManager.instance.PlayForestTheme(eventref);
 		}
 
-		if (currentBiome == "Forest")
+		if (day && currentBiomeData.dayTheme.ToString() != FMODEvents.instance.FullDay.ToString() && !inMusicTrigger)
 		{
-			// Spawn plains/Forest
-			WorldTime.instance.dayBg = new Color(0.701f, 0.9691256f, 1f);
-			WorldTime.instance.nightBg = new Color(0.11f, 0.17f, 0.28f);
-			if (!day)
-			{
-				AudioManager.instance.PlayMainTheme(FMODEvents.instance.Night);
-			}
-			WorldTime.instance.showSun = true;
+			AudioManager.instance.PlayMainTheme(currentBiomeData.dayTheme);
 		}
+		else if (!day && !inMusicTrigger)
+		{
+			AudioManager.instance.PlayMainTheme(currentBiomeData.nightTheme);
+		}
+		WorldTime.instance.showSun = currentBiomeData.showSun;
 	}
 }

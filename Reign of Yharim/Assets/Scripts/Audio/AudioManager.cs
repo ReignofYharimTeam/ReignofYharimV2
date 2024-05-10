@@ -20,7 +20,7 @@ public class AudioManager : MonoBehaviour
 	private Bus musicBus; // the music group set in the mixer
 	private Bus SFXBus; // the sfx group set in the mixer
 	public EventInstance mainTheme, forestTheme;
-	public string currentTheme;
+	public string currentTheme, cloudedForestTheme;
 
 	private void Awake()
 	{
@@ -61,7 +61,10 @@ public class AudioManager : MonoBehaviour
 
 	public void PlayOneShot(EventReference sound, Vector3 worldPos = new Vector3())
 	{
-		RuntimeManager.PlayOneShot(sound, worldPos);
+		if (worldPos != new Vector3())
+			RuntimeManager.PlayOneShot(sound, worldPos);
+		else
+			RuntimeManager.PlayOneShot(sound);
 	}
 
 	public EventInstance CreateEventInstance(EventReference eventReference)
@@ -84,19 +87,19 @@ public class AudioManager : MonoBehaviour
 	public void PlayMainTheme(EventReference eventReference)
 	{
 		if (currentTheme != eventReference.ToString())
-		{	
+		{
+			currentTheme = eventReference.ToString();
 			mainTheme.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT); // stop the main theme
 			float forvol = 1f;
-			while (forvol >= .01f) // if its not almost muted...
+			while (forvol > .01f) // if its not almost muted...
 			{	
 				forestTheme.setVolume(forvol - .01f); // ...decrease the volume slowly
 				forestTheme.getVolume(out forvol); // get the forest theme volume
 			}
 			forestTheme.setVolume(0f); // if it is almost muted, then just set it to 0; this avoids a previous error caused by it going below zero volume
-			mainTheme.setVolume(1f); // make sure the volume isnt 0 for some reason
 			mainTheme = CreateEventInstance(eventReference); // set the new main theme
+			mainTheme.setVolume(1f); // make sure the volume isnt 0 for some reason
 			mainTheme.start(); // play the new main theme
-			currentTheme = eventReference.ToString();
 		}
 	}
 
@@ -104,8 +107,10 @@ public class AudioManager : MonoBehaviour
 	{
 		if (currentTheme != eventReference.ToString())
 		{
-			forestTheme.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+			currentTheme = eventReference.ToString();
 			mainTheme.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT); // stop the main theme
+			if (eventReference.ToString() != cloudedForestTheme)
+				forestTheme.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
 			float forvol = 0f;
 			while (forvol < 1f) // if its not at full volume...
 			{
@@ -113,9 +118,12 @@ public class AudioManager : MonoBehaviour
 				forestTheme.getVolume(out forvol); // get the forest theme volume
 			}
 			forestTheme.setVolume(1f); // make sure its not too loud
-			forestTheme = CreateEventInstance(eventReference); // set the new forest theme
-			forestTheme.start(); // start it
-			currentTheme = eventReference.ToString();
+			if (eventReference.ToString() != cloudedForestTheme)
+			{
+				forestTheme = CreateEventInstance(eventReference); // set the new forest theme
+				forestTheme.start(); // start it
+			}
+			cloudedForestTheme = eventReference.ToString();
 		}
 	}
 

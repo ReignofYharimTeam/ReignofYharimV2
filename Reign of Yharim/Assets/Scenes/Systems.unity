@@ -366,42 +366,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   count: 270
+  cam: {fileID: 1410809685}
   day: 1
   wasDay: 0
   showSun: 1
-  dayBg: {r: 0, g: 0.9064064, b: 1, a: 0}
-  nightBg: {r: 0, g: 0, b: 0, a: 0}
-  dayBackground:
-    serializedVersion: 2
-    key0: {r: 0, g: 0.10423088, b: 1, a: 1}
-    key1: {r: 1, g: 0.5371083, b: 0, a: 1}
-    key2: {r: 0, g: 0.9704757, b: 1, a: 0}
-    key3: {r: 0, g: 0.9686275, b: 1, a: 0}
-    key4: {r: 1, g: 0.5372549, b: 0, a: 0}
-    key5: {r: 0, g: 0.03686738, b: 1, a: 0}
-    key6: {r: 0, g: 0, b: 0, a: 0}
-    key7: {r: 0, g: 0, b: 0, a: 0}
-    ctime0: 0
-    ctime1: 15112
-    ctime2: 25058
-    ctime3: 41788
-    ctime4: 52814
-    ctime5: 65535
-    ctime6: 0
-    ctime7: 0
-    atime0: 0
-    atime1: 65535
-    atime2: 0
-    atime3: 0
-    atime4: 0
-    atime5: 0
-    atime6: 0
-    atime7: 0
-    m_Mode: 0
-    m_ColorSpace: -1
-    m_NumColorKeys: 6
-    m_NumAlphaKeys: 2
-  cam: {fileID: 1410809685}
   orbitPoint: {fileID: 1598249891}
 --- !u!4 &65226973
 Transform:
@@ -432,6 +400,313 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   currentBiome: 
   prevBiome: 
+  biomeDatas:
+  - biomeName: Forest
+    dayBg:
+      serializedVersion: 2
+      key0: {r: 0.13529412, g: 0.22369623, b: 0.38002223, a: 1}
+      key1: {r: 1, g: 0.47730356, b: 0, a: 1}
+      key2: {r: 0, g: 0.64421606, b: 1, a: 0}
+      key3: {r: 0.43058532, g: 0.7974114, b: 1, a: 0}
+      key4: {r: 1, g: 0.47843137, b: 0, a: 0}
+      key5: {r: 0, g: 0.101960786, b: 0.28235295, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 1928
+      ctime1: 6245
+      ctime2: 14109
+      ctime3: 51117
+      ctime4: 58519
+      ctime5: 62066
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 6
+      m_NumAlphaKeys: 2
+    nightBg:
+      serializedVersion: 2
+      key0: {r: 0, g: 0.101960786, b: 0.28235295, a: 1}
+      key1: {r: 0.13333334, g: 0.22352941, b: 0.38039216, a: 1}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 65535
+      ctime2: 0
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 2
+      m_NumAlphaKeys: 2
+    dayTheme:
+      Guid:
+        Data1: -398687929
+        Data2: 1257171541
+        Data3: 2024989350
+        Data4: 1698125847
+      Path: event:/Music/Other/Extras/LegendStrife
+    nightTheme:
+      Guid:
+        Data1: 743056841
+        Data2: 1327956284
+        Data3: -2037665389
+        Data4: -1323342609
+      Path: event:/Music/Biomes/LazeoftheSky
+    showSun: 1
+  - biomeName: Tundra
+    dayBg:
+      serializedVersion: 2
+      key0: {r: 0.13529412, g: 0.22369623, b: 0.38002223, a: 1}
+      key1: {r: 1, g: 0.47730356, b: 0, a: 1}
+      key2: {r: 0, g: 0.64421606, b: 1, a: 0}
+      key3: {r: 0.43058532, g: 0.7974114, b: 1, a: 0}
+      key4: {r: 1, g: 0.47843137, b: 0, a: 0}
+      key5: {r: 0, g: 0.101960786, b: 0.28235295, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 1928
+      ctime1: 6245
+      ctime2: 14109
+      ctime3: 51117
+      ctime4: 58519
+      ctime5: 62066
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 6
+      m_NumAlphaKeys: 2
+    nightBg:
+      serializedVersion: 2
+      key0: {r: 0, g: 0.101960786, b: 0.28235295, a: 1}
+      key1: {r: 0.13333334, g: 0.22352941, b: 0.38039216, a: 1}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 65535
+      ctime2: 0
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 2
+      m_NumAlphaKeys: 2
+    dayTheme:
+      Guid:
+        Data1: -779648244
+        Data2: 1324155235
+        Data3: -1154295389
+        Data4: -599443714
+      Path: event:/Music/Biomes/FrozenOver
+    nightTheme:
+      Guid:
+        Data1: -779648244
+        Data2: 1324155235
+        Data3: -1154295389
+        Data4: -599443714
+      Path: event:/Music/Biomes/FrozenOver
+    showSun: 1
+  - biomeName: Underground1
+    dayBg:
+      serializedVersion: 2
+      key0: {r: 0, g: 0, b: 0, a: 1}
+      key1: {r: 0, g: 0, b: 0, a: 1}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 65535
+      ctime2: 0
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 2
+      m_NumAlphaKeys: 2
+    nightBg:
+      serializedVersion: 2
+      key0: {r: 0, g: 0, b: 0, a: 1}
+      key1: {r: 0, g: 0, b: 0, a: 1}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 65535
+      ctime2: 0
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 2
+      m_NumAlphaKeys: 2
+    dayTheme:
+      Guid:
+        Data1: -398687929
+        Data2: 1257171541
+        Data3: 2024989350
+        Data4: 1698125847
+      Path: event:/Music/Other/Extras/LegendStrife
+    nightTheme:
+      Guid:
+        Data1: 743056841
+        Data2: 1327956284
+        Data3: -2037665389
+        Data4: -1323342609
+      Path: event:/Music/Biomes/LazeoftheSky
+    showSun: 0
+  currentBiomeData:
+    biomeName: Forest
+    dayBg:
+      serializedVersion: 2
+      key0: {r: 0.13529412, g: 0.22369623, b: 0.38002223, a: 1}
+      key1: {r: 1, g: 0.47730356, b: 0, a: 1}
+      key2: {r: 0, g: 0.64421606, b: 1, a: 0}
+      key3: {r: 0.43058532, g: 0.7974114, b: 1, a: 0}
+      key4: {r: 1, g: 0.47843137, b: 0, a: 0}
+      key5: {r: 0, g: 0.101960786, b: 0.28235295, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 1928
+      ctime1: 6245
+      ctime2: 14109
+      ctime3: 51117
+      ctime4: 58519
+      ctime5: 62066
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 6
+      m_NumAlphaKeys: 2
+    nightBg:
+      serializedVersion: 2
+      key0: {r: 0, g: 0.101960786, b: 0.28235295, a: 1}
+      key1: {r: 0.13333334, g: 0.22352941, b: 0.38039216, a: 1}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 65535
+      ctime2: 0
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 2
+      m_NumAlphaKeys: 2
+    dayTheme:
+      Guid:
+        Data1: -398687929
+        Data2: 1257171541
+        Data3: 2024989350
+        Data4: 1698125847
+      Path: event:/Music/Other/Extras/LegendStrife
+    nightTheme:
+      Guid:
+        Data1: 743056841
+        Data2: 1327956284
+        Data3: -2037665389
+        Data4: -1323342609
+      Path: event:/Music/Biomes/LazeoftheSky
+    showSun: 1
+  inMusicTrigger: 0
 --- !u!1 &69864914
 GameObject:
   m_ObjectHideFlags: 0
@@ -631,63 +906,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 226620816}
   m_CullTransparentMesh: 1
---- !u!1001 &346066218
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 550205342314453814, guid: 94110cd1d3953a449ad3b6045a441873, type: 3}
-      propertyPath: m_Name
-      value: Slime
-      objectReference: {fileID: 0}
-    - target: {fileID: 3596236516420150648, guid: 94110cd1d3953a449ad3b6045a441873, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -100.230545
-      objectReference: {fileID: 0}
-    - target: {fileID: 3596236516420150648, guid: 94110cd1d3953a449ad3b6045a441873, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 15.430494
-      objectReference: {fileID: 0}
-    - target: {fileID: 3596236516420150648, guid: 94110cd1d3953a449ad3b6045a441873, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0.41898265
-      objectReference: {fileID: 0}
-    - target: {fileID: 3596236516420150648, guid: 94110cd1d3953a449ad3b6045a441873, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3596236516420150648, guid: 94110cd1d3953a449ad3b6045a441873, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3596236516420150648, guid: 94110cd1d3953a449ad3b6045a441873, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3596236516420150648, guid: 94110cd1d3953a449ad3b6045a441873, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3596236516420150648, guid: 94110cd1d3953a449ad3b6045a441873, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3596236516420150648, guid: 94110cd1d3953a449ad3b6045a441873, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3596236516420150648, guid: 94110cd1d3953a449ad3b6045a441873, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 94110cd1d3953a449ad3b6045a441873, type: 3}
 --- !u!1 &362105200
 GameObject:
   m_ObjectHideFlags: 0
@@ -715,7 +933,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 22.65, y: 0, z: 0}
-  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
+  m_LocalScale: {x: 4.83, y: 4.83, z: 4.83}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1598249891}
@@ -761,7 +979,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: -100
-  m_Sprite: {fileID: 21300000, guid: 7cf365930dd7ac544b2fc507ac4d7efb, type: 3}
+  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -2152,7 +2370,6 @@ MonoBehaviour:
   WorldItems: {fileID: 1773185009}
   testItem: {fileID: 4335260374994404588, guid: 7869c7924e948134eb3801653fd0518d, type: 3}
   testItem2: {fileID: 4335260374994404588, guid: f6e3183ff8fa16740b89ce67a1f0a8b3, type: 3}
-  wulfrumScrap: {fileID: 2084156317201357832, guid: ffc8b14e993e92f4897b0f2eca5f4594, type: 3}
 --- !u!4 &1096406320
 Transform:
   m_ObjectHideFlags: 0
@@ -2606,7 +2823,7 @@ Camera:
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
-  m_BackGroundColor: {r: 0.6688, g: 0.8583529, b: 0.91199994, a: 0}
+  m_BackGroundColor: {r: 1, g: 0.5, b: 0, a: 1}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -2847,9 +3064,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1554387486}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: 0.7071068, w: 0.7071068}
   m_LocalPosition: {x: -22.650002, y: 0, z: 0}
-  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1598249891}
@@ -2895,7 +3112,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: -100
-  m_Sprite: {fileID: 21300000, guid: 2f97a84349fddb844b37c9be61d224a8, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 9e490dfd7d82cb849a81fb635eaef7ea, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -3937,4 +4154,3 @@ SceneRoots:
   - {fileID: 69864916}
   - {fileID: 2067965034}
   - {fileID: 1096406320}
-  - {fileID: 346066218}
