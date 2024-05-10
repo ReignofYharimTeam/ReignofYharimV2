@@ -5,10 +5,10 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using UnityEngine.Serialization;
 using TMPro;
 using FMODUnity;
 using FMOD.Studio;
-using UnityEngine.Serialization;
 
 #if UNITY_EDITOR
 using UnityEditor;
@@ -73,8 +73,8 @@ public class EventTrigger : MonoBehaviour
 	public static bool APRILFOOLS = (DateTime.Now.Day == 1 && DateTime.Now.Month == 4);
 	public TriggerType triggerType; // always used
 	public SceneField sceneToLoad, sceneToUnload; // used for SceneLoading
-	[FormerlySerializedAs("newPlayerPos")] public Vector2 spawningOrPlayerPos; // used for SceneLoading, EntitySpawning, and SFX
-	[FormerlySerializedAs("toggleOnExit")] public bool disableOrToggleOnExit = true; // used for ObjectToggling, SFX, and EntitySpawning
+	public Vector2 spawningOrPlayerPos; // used for SceneLoading, EntitySpawning, and SFX
+	public bool disableOrToggleOnExit = true; // used for ObjectToggling, SFX, and EntitySpawning
 	public bool fadeBlack; // used for SceneLoading
 	public GameObject objectToToggleOrSpawn; // used for EntitySpawning and ObjectToggling
 	public static SpriteRenderer blackscreen; // ONLY ADD TO DefaultTrigger

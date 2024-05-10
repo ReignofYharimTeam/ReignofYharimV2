@@ -239,7 +239,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: sceneToLoad.m_SceneName
-      value: Forest_Underground
+      value: Underground1_Entrance
       objectReference: {fileID: 0}
     - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: sceneToLoad.m_SceneAsset
@@ -430,6 +430,10 @@ PrefabInstance:
     - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: objectToToggle
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
+      propertyPath: disableOrToggleOnExit
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: spawningOrPlayerPos.x
@@ -56456,6 +56460,10 @@ PrefabInstance:
     - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: objectToToggle
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
+      propertyPath: disableOrToggleOnExit
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: spawningOrPlayerPos.x
@@ -621466,8 +621474,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: -104.46707, y: 39.501198, z: 0}
-    m_Extent: {x: 1070.8988, y: 51.8917, z: 0}
+    m_Center: {x: -104.4635, y: 39.5057, z: 0}
+    m_Extent: {x: 1070.8916, y: 51.8899, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0

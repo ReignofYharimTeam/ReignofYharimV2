@@ -7,6 +7,7 @@ public class WorldTime : MonoBehaviour
 {
 	public static WorldTime instance;
 	public float count = 270f;
+	public Camera cam;
 	public bool day = true, wasDay = false, showSun = true;
 	public Transform orbitPoint;
 	public const int nightStart = 1170, noonEnd = 1000, noonStart = 472, dayStart = 270, midNight = 1440, midDay = 720;
@@ -54,10 +55,14 @@ public class WorldTime : MonoBehaviour
 				orbitPoint.rotation = Quaternion.Lerp(Quaternion.Euler(0, 0, -180f), Quaternion.Euler(0, 0, -270f), (count-nightStart)/(midNight-nightStart));
 			}
 		}
+		
+		if (day)
+			cam.backgroundColor = BiomeSystem.instance.currentBiomeData.dayBg.Evaluate((count-dayStart)/(nightStart-dayStart));
+		else
+		{
+			float lerpcount = (count > midDay) ? count : count + 1440;
+			//Debug.Log(lerpcount);
+			cam.backgroundColor = BiomeSystem.instance.currentBiomeData.nightBg.Evaluate((lerpcount-nightStart)/(dayStart+1440-nightStart));
+		}
 	}
 }
-
-
-// moon orbit is 90 at nightStart, moon orbit is -90 at dayStart
-
-// sun should be the same, 90 at dayStart, -90 at nightStart

@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 using FMODUnity;
 using FMOD.Studio;
 
@@ -9,14 +10,13 @@ using FMOD.Studio;
 public class BiomeData
 {
 	public string biomeName;
-	public Gradient sky = new Gradient();
+	public Gradient dayBg, nightBg;
 	public EventReference dayTheme, nightTheme;
 	public bool showSun = true;
 }
 
 public class BiomeSystem : MonoBehaviour
 {
-	public Camera cam;
 	public static BiomeSystem instance;
 	public string currentBiome, prevBiome;
 	public const int strife1 = 270, strife2 = 450, strife3 = 720, strife4 = 990;
@@ -43,6 +43,10 @@ public class BiomeSystem : MonoBehaviour
 			Debug.LogError($"Found more than one {this.name} script loaded");
 		}
 		instance = this;
+		if (currentBiome != prevBiome)
+		{	
+			currentBiomeData = GetData(currentBiome);
+		}
 	}
 
 	void FixedUpdate()
@@ -53,7 +57,7 @@ public class BiomeSystem : MonoBehaviour
 		}
 		float count = WorldTime.instance.count;
 		bool day = WorldTime.instance.day;
-		cam.backgroundColor = BiomeSystem.instance.currentBiomeData.sky.Evaluate(count/1440);
+
 		if (currentBiomeData.dayTheme.ToString() == FMODEvents.instance.FullDay.ToString() && day && !inMusicTrigger)
 		{
 			var eventref = FMODEvents.instance.FullDay; // the eventref to use
