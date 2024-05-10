@@ -19,55 +19,27 @@ public class Lighting : MonoBehaviour
 	{
 		float count = WorldTime.instance.count;
 		// formula is (count-start)/(end-start)
-		bool showSun = WorldTime.instance.showSun;
-
-		if (showSun)
+		
+		bool day = WorldTime.instance.day;
+		if (!day)
 		{
-			if (count > duskSunsetEnd || count < dawnSunsetStart)
-			{
-				lighting.intensity = minLight;
-			}
-			else 
-			{
-				if (count > duskSunsetStart && count < duskSunsetEnd)
-				{
-					lighting.intensity = Mathf.Lerp(maxLight, minLight, (count-duskSunsetStart)/(duskSunsetEnd-duskSunsetStart));
-				}
-
-				if (count > dawnSunsetStart && count < dawnSunsetEnd)
-				{
-					lighting.intensity = Mathf.Lerp(minLight, maxLight, (count-dawnSunsetStart)/(dawnSunsetEnd-dawnSunsetStart));
-				}
-
-				if (count > dawnSunsetEnd && count < duskSunsetStart)
-				{
-					lighting.intensity = maxLight;
-				}
-			}
+			lighting.intensity = minLight;
 		}
-		else
+		else 
 		{
-			bool day = WorldTime.instance.day;
-			if (!day)
+			if (count >= noonEnd)
 			{
-				lighting.intensity = minLight;
+				lighting.intensity = Mathf.Lerp(maxLight, minLight, (count-noonEnd)/(nightStart-noonEnd));
 			}
-			else 
+
+			if (count < noonStart)
 			{
-				if (count >= noonEnd)
-				{
-					lighting.intensity = Mathf.Lerp(maxLight, minLight, (count-noonEnd)/(nightStart-noonEnd));
-				}
+				lighting.intensity = Mathf.Lerp(minLight, maxLight, (count-dayStart)/(noonStart-dayStart));
+			}
 
-				if (count < noonStart)
-				{
-					lighting.intensity = Mathf.Lerp(minLight, maxLight, (count-dayStart)/(noonStart-dayStart));
-				}
-
-				if (count < noonEnd && count >= noonStart)
-				{
-					lighting.intensity = maxLight;
-				}
+			if (count < noonEnd && count >= noonStart)
+			{
+				lighting.intensity = maxLight;
 			}
 		}
 	}

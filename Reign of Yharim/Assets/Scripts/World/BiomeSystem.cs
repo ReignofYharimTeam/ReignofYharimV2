@@ -9,13 +9,14 @@ using FMOD.Studio;
 public class BiomeData
 {
 	public string biomeName;
-	public Color dayBg, nightBg;
+	public Gradient sky = new Gradient();
 	public EventReference dayTheme, nightTheme;
 	public bool showSun = true;
 }
 
 public class BiomeSystem : MonoBehaviour
 {
+	public Camera cam;
 	public static BiomeSystem instance;
 	public string currentBiome, prevBiome;
 	public const int strife1 = 270, strife2 = 450, strife3 = 720, strife4 = 990;
@@ -46,9 +47,14 @@ public class BiomeSystem : MonoBehaviour
 
 	void FixedUpdate()
 	{
+		if (currentBiome != prevBiome)
+		{	
+			currentBiomeData = GetData(currentBiome);
+		}
 		float count = WorldTime.instance.count;
 		bool day = WorldTime.instance.day;
-		if ((currentBiome == "Forest" || currentBiome == "Underground1") && day && !inMusicTrigger)
+		cam.backgroundColor = BiomeSystem.instance.currentBiomeData.sky.Evaluate(count/1440);
+		if (currentBiomeData.dayTheme.ToString() == FMODEvents.instance.FullDay.ToString() && day && !inMusicTrigger)
 		{
 			var eventref = FMODEvents.instance.FullDay; // the eventref to use
 			if (count >= strife1 && count < strife2)
@@ -69,15 +75,8 @@ public class BiomeSystem : MonoBehaviour
 			}
 			AudioManager.instance.PlayForestTheme(eventref);
 		}
-		
-		if (currentBiome != prevBiome)
-		{	
-			currentBiomeData = GetData(currentBiome);
-		}
 
-		WorldTime.instance.dayBg = currentBiomeData.dayBg;
-		WorldTime.instance.nightBg = currentBiomeData.nightBg;
-		if (day && (currentBiome != "Forest" && currentBiome != "Underground1") && !inMusicTrigger)
+		if (day && currentBiomeData.dayTheme.ToString() != FMODEvents.instance.FullDay.ToString() && !inMusicTrigger)
 		{
 			AudioManager.instance.PlayMainTheme(currentBiomeData.dayTheme);
 		}
