@@ -10,6 +10,7 @@ public class WorldTime : MonoBehaviour
 	public bool day = true, wasDay = false, showSun = true;
 	public Color dayBg, nightBg;
 	// public Color oldDayBg, oldNightBg, intDay, intNight;
+	public Gradient dayBackground;
 	public Camera cam;
 	public Transform orbitPoint;
 	public const int nightStart = 1170, noonEnd = 1000, noonStart = 472, dayStart = 270, midNight = 1440, midDay = 720;

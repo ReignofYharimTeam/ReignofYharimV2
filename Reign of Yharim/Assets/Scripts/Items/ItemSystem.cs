@@ -12,6 +12,7 @@ public class ItemSystem : MonoBehaviour
     [SerializeField] public GameObject WorldItems;
     [SerializeField] public GameObject testItem;
     [SerializeField] public GameObject testItem2;
+    [SerializeField] public GameObject wulfrumScrap;
 
     void Start()
     {
@@ -25,9 +26,9 @@ public class ItemSystem : MonoBehaviour
         ItemStack.createItemStack(testItem, 1, new Vector2(-47, 30), Vector2.zero);
         ItemStack.createItemStack(testItem, 1, new Vector2(-46, 30), Vector2.zero);
         ItemStack.createItemStack(testItem, 1, new Vector2(-45, 30), Vector2.zero);
-        ItemStack.createItemStack(testItem2, 1, new Vector2(-44, 30), Vector2.zero);
-        ItemStack.createItemStack(testItem2, 1, new Vector2(-43, 30), Vector2.zero);
-        ItemStack.createItemStack(testItem2, 1, new Vector2(-42, 30), Vector2.zero);
+        ItemStack.createItemStack(wulfrumScrap, 1, new Vector2(-44, 30), Vector2.zero);
+        ItemStack.createItemStack(wulfrumScrap, 1, new Vector2(-43, 30), Vector2.zero);
+        ItemStack.createItemStack(wulfrumScrap, 1, new Vector2(-42, 30), Vector2.zero);
         ItemStack.createItemStack(testItem2, 1, new Vector2(-41, 30), Vector2.zero);
         ItemStack.createItemStack(testItem2, 1, new Vector2(-40, 30), Vector2.zero);
         ItemStack.createItemStack(testItem2, 1, new Vector2(-39, 30), Vector2.zero);
