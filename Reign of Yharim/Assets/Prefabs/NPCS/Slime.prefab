@@ -277,7 +277,7 @@ GameObject:
   - component: {fileID: 5152529718181036841}
   - component: {fileID: 8164247676190095309}
   - component: {fileID: 2981646434723986412}
-  m_Layer: 9
+  m_Layer: 10
   m_Name: HitBox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -356,9 +356,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7652039f6c9077e49b822c637b643c94, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  colliderType: 1
   npcClass: {fileID: 7616021161875449}
-  playerClass: {fileID: 0}
 --- !u!1 &3417774479555913817
 GameObject:
   m_ObjectHideFlags: 0
@@ -621,8 +619,8 @@ GameObject:
   m_Component:
   - component: {fileID: 2691560456629498934}
   - component: {fileID: 2492673950647679047}
-  - component: {fileID: 3362791471348992737}
-  m_Layer: 9
+  - component: {fileID: 5818907496924040979}
+  m_Layer: 10
   m_Name: HurtBox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -689,7 +687,7 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 2, y: 1.4}
   m_EdgeRadius: 0
---- !u!114 &3362791471348992737
+--- !u!114 &5818907496924040979
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -698,12 +696,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 5632911134107402429}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7652039f6c9077e49b822c637b643c94, type: 3}
+  m_Script: {fileID: 11500000, guid: d495976394c77784a9de72e56ca24500, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  colliderType: 0
   npcClass: {fileID: 7616021161875449}
-  playerClass: {fileID: 0}
+  XKB: 25
+  YKB: 5
+  YKBJumpUp: 15
 --- !u!1 &6041658974523883002
 GameObject:
   m_ObjectHideFlags: 0

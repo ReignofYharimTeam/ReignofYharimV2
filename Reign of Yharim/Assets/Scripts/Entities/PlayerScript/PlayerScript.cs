@@ -39,9 +39,6 @@ public class PlayerScript : MonoBehaviour, IEntity
 	public bool flipped = false;
 	public float accelerationCoefficient = 15f;
     public float maxCoyoteTime = 1f;
-	public float XKnockback = 25f;
-    public float YKnockback = 25f;
-	public float YKnockbackJumpUp = 10f;
 
     private float move = 0f;
 	private bool jump = false;

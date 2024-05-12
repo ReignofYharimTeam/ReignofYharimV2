@@ -1094,9 +1094,6 @@ MonoBehaviour:
   flipped: 0
   accelerationCoefficient: 10
   maxCoyoteTime: 0.25
-  XKnockback: 25
-  YKnockback: 5
-  YKnockbackJumpUp: 15
   lastGroundedY: 0
   RB: {fileID: 409229433}
   GroundCheck: {fileID: 1907385888}
@@ -2643,7 +2640,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1269645229}
   - component: {fileID: 1269645230}
-  m_Layer: 9
+  - component: {fileID: 1269645231}
+  m_Layer: 10
   m_Name: PlayerHurtBox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2697,7 +2695,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: -0.06823254}
+  m_Offset: {x: -0.05865097, y: 0.052237988}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -2708,8 +2706,21 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 1.5619965, y: 2.8317318}
+  m_Size: {x: 0.360466, y: 0.6188822}
   m_EdgeRadius: 0
+--- !u!114 &1269645231
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1269645228}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a40f3fde836d0d4c97c109167700e7e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerScript: {fileID: 409229431}
 --- !u!1 &1344447842
 GameObject:
   m_ObjectHideFlags: 0
@@ -2973,7 +2984,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1434393463}
   - component: {fileID: 1434393464}
-  m_Layer: 7
+  - component: {fileID: 1434393465}
+  m_Layer: 10
   m_Name: PlayerHitBox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3027,7 +3039,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -0.0025749207, y: -0.120853424}
+  m_Offset: {x: 0.056480408, y: 0.2070036}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -3038,8 +3050,21 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 1.1163559, y: 2.8550262}
+  m_Size: {x: 0.99824524, y: 3.0616264}
   m_EdgeRadius: 0
+--- !u!114 &1434393465
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1434393462}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0580f863aab686f43af2f513d80a905a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerScript: {fileID: 409229431}
 --- !u!1 &1554387486
 GameObject:
   m_ObjectHideFlags: 0
