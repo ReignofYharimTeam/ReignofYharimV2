@@ -5,10 +5,10 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using UnityEngine.Serialization;
 using TMPro;
 using FMODUnity;
 using FMOD.Studio;
-using UnityEngine.Serialization;
 
 #if UNITY_EDITOR
 using UnityEditor;
@@ -27,7 +27,6 @@ public class SceneField
 		get { return m_SceneName; }
 	}
 
-	// makes it work with the existing Unity methods (LoadLevel/LoadScene)
 	public static implicit operator string( SceneField sceneField )
 	{
 		return sceneField.SceneName;
@@ -63,21 +62,24 @@ public class SceneFieldPropertyDrawer : PropertyDrawer
 	SceneLoading,
 	CutsceneStarting,
 	BiomeDetection,
-	EventStarting,
 	EntitySpawning,
-	ObjectToggling
+	ObjectToggling,
+	SFX,
+	Music
 }
 
 public class EventTrigger : MonoBehaviour
 {
 	public static bool APRILFOOLS = (DateTime.Now.Day == 1 && DateTime.Now.Month == 4);
-	public TriggerType triggerType;
-	public SceneField sceneToLoad, sceneToUnload;
-	[FormerlySerializedAs("newPlayerPos")] public Vector2 spawningOrPlayerPos;
-	public bool toggleOnExit = true, fadeBlack;
-	public GameObject objectToToggleOrSpawn;
-	public static SpriteRenderer blackscreen;
-	public SpriteRenderer blackScreen;
+	public TriggerType triggerType; // always used
+	public SceneField sceneToLoad, sceneToUnload; // used for SceneLoading
+	public Vector2 spawningOrPlayerPos; // used for SceneLoading, EntitySpawning, and SFX
+	public bool disableOrToggleOnExit = true; // used for ObjectToggling, SFX, and EntitySpawning
+	public bool fadeBlack; // used for SceneLoading
+	public GameObject objectToToggleOrSpawn; // used for EntitySpawning and ObjectToggling
+	public static SpriteRenderer blackscreen; // ONLY ADD TO DefaultTrigger
+	public SpriteRenderer blackScreen; // ONLY ADD TO DefaultTrigger
+	public EventReference eventReference; // used for SFX and Music
 
 	public void Start()
 	{
@@ -88,7 +90,7 @@ public class EventTrigger : MonoBehaviour
 
 	public void Load(string scenetoload = "")
 	{
-		if (scenetoload == "") //if load is called without anything, set scenetoload to the variable
+		if (scenetoload == "") //if Load is called without anything, set scenetoload to the variable
 		{
 			scenetoload = sceneToLoad.SceneName;
 		}
@@ -141,7 +143,7 @@ public class EventTrigger : MonoBehaviour
 		{
 			objectToToggleOrSpawn.SetActive(false);
 		}
-		if (triggerType == TriggerType.SceneLoading || triggerType == TriggerType.EventStarting) 
+		if (triggerType == TriggerType.SceneLoading) 
 		{
 			if (sceneToUnload.SceneName != "No Scene")
 				Unload();
@@ -160,7 +162,14 @@ public class EventTrigger : MonoBehaviour
 			{	
 				GameObject.Instantiate(objectToToggleOrSpawn);// we can set up random location later
 			}
-			gameObject.SetActive(false);
+			gameObject.SetActive(disableOrToggleOnExit);
+		}
+
+		if (triggerType == TriggerType.SFX)
+		{
+			Vector3 vector3thing = spawningOrPlayerPos;
+			AudioManager.instance.PlayOneShot(eventReference, (vector3thing == new Vector3(0, 0, 0)) ? default : vector3thing);
+			gameObject.SetActive(!disableOrToggleOnExit);
 		}
 		
 		if (fadeBlack)
@@ -171,9 +180,14 @@ public class EventTrigger : MonoBehaviour
 
 	public void TriggerExit(Collider2D collision) 
 	{
-		if (triggerType == TriggerType.ObjectToggling && toggleOnExit)
+		if (triggerType == TriggerType.ObjectToggling && disableOrToggleOnExit)
 		{
 			objectToToggleOrSpawn.SetActive(true);
+		}
+
+		if (triggerType == TriggerType.Music)
+		{
+			BiomeSystem.instance.inMusicTrigger = false;
 		}
 	}
 
@@ -186,6 +200,12 @@ public class EventTrigger : MonoBehaviour
 			{
 				BiomeSystem.instance.currentBiome = gameObject.scene.name.Substring(0, index);  // cuts everything past the first _ from the scene name to become the biome name, same as the old system
 			}
+		}
+
+		if (triggerType == TriggerType.Music)
+		{
+			BiomeSystem.instance.inMusicTrigger = true;
+			AudioManager.instance.PlayMainTheme(eventReference);
 		}
 	}
 
