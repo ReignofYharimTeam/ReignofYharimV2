@@ -823,7 +823,7 @@ GameObject:
   m_Component:
   - component: {fileID: 140703188}
   - component: {fileID: 140703187}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: Cave Light
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25388,7 +25388,7 @@ GameObject:
   m_Component:
   - component: {fileID: 662463000}
   - component: {fileID: 662462999}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: Cave Light
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25673,7 +25673,7 @@ GameObject:
   m_Component:
   - component: {fileID: 890532046}
   - component: {fileID: 890532045}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: Cave Light
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -58572,7 +58572,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1280631672}
   - component: {fileID: 1280631671}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: Cave Light
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -58857,7 +58857,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1419639741}
   - component: {fileID: 1419639740}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: Global Darkness
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -624515,7 +624515,7 @@ GameObject:
   - component: {fileID: 1728352195}
   - component: {fileID: 1728352194}
   - component: {fileID: 1728352197}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: Lighting
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -624556,8 +624556,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: -104.46875, y: 39.5057, z: 0}
-    m_Extent: {x: 1070.8895, y: 51.8945, z: 0}
+    m_Center: {x: -104.46829, y: 39.4982, z: 0}
+    m_Extent: {x: 1070.8895, y: 51.890297, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0
@@ -624941,7 +624941,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxLight: 1
-  minLight: 0.005
+  minLight: 0.05
 --- !u!1 &1834832078
 GameObject:
   m_ObjectHideFlags: 0
@@ -624952,7 +624952,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1834832080}
   - component: {fileID: 1834832079}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: Cave Light
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -625034,7 +625034,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1899808940}
   - component: {fileID: 1899808939}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: Cave Light
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -625116,7 +625116,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2009189581}
   - component: {fileID: 2009189580}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: Cave Light
   m_TagString: Untagged
   m_Icon: {fileID: 0}
