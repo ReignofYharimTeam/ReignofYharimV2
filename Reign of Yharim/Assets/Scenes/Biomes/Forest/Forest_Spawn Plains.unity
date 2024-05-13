@@ -135,7 +135,7 @@ GameObject:
   - component: {fileID: 52258549}
   - component: {fileID: 52258548}
   - component: {fileID: 52258551}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Layer 3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -746,8 +746,8 @@ SpriteShapeRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -24694,7 +24694,7 @@ GameObject:
   - component: {fileID: 417895417}
   - component: {fileID: 417895416}
   - component: {fileID: 417895419}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Layer 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25113,8 +25113,8 @@ SpriteShapeRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -25658,63 +25658,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6978448835680599765, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
   m_PrefabInstance: {fileID: 682758474}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &833267946
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 550205342314453814, guid: 94110cd1d3953a449ad3b6045a441873, type: 3}
-      propertyPath: m_Name
-      value: Slime
-      objectReference: {fileID: 0}
-    - target: {fileID: 3596236516420150648, guid: 94110cd1d3953a449ad3b6045a441873, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -100.69746
-      objectReference: {fileID: 0}
-    - target: {fileID: 3596236516420150648, guid: 94110cd1d3953a449ad3b6045a441873, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 9.05368
-      objectReference: {fileID: 0}
-    - target: {fileID: 3596236516420150648, guid: 94110cd1d3953a449ad3b6045a441873, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0.41898265
-      objectReference: {fileID: 0}
-    - target: {fileID: 3596236516420150648, guid: 94110cd1d3953a449ad3b6045a441873, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3596236516420150648, guid: 94110cd1d3953a449ad3b6045a441873, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3596236516420150648, guid: 94110cd1d3953a449ad3b6045a441873, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3596236516420150648, guid: 94110cd1d3953a449ad3b6045a441873, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3596236516420150648, guid: 94110cd1d3953a449ad3b6045a441873, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3596236516420150648, guid: 94110cd1d3953a449ad3b6045a441873, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3596236516420150648, guid: 94110cd1d3953a449ad3b6045a441873, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 94110cd1d3953a449ad3b6045a441873, type: 3}
 --- !u!4 &855235139 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6978448835680599765, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
@@ -58998,7 +58941,7 @@ GameObject:
   - component: {fileID: 1549673809}
   - component: {fileID: 1549673808}
   - component: {fileID: 1549673811}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Layer 4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -59321,8 +59264,8 @@ SpriteShapeRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -623483,7 +623426,7 @@ GameObject:
   - component: {fileID: 1707655542}
   - component: {fileID: 1707655541}
   - component: {fileID: 1707655544}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Layer 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -624494,8 +624437,8 @@ SpriteShapeRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -624613,8 +624556,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: -104.46448, y: 39.501602, z: 0}
-    m_Extent: {x: 1070.8953, y: 51.8948, z: 0}
+    m_Center: {x: -104.469086, y: 39.499447, z: 0}
+    m_Extent: {x: 1070.8956, y: 51.89555, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0
@@ -625503,7 +625446,7 @@ GameObject:
   - component: {fileID: 2139114427}
   - component: {fileID: 2139114426}
   - component: {fileID: 2139114429}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Layer 5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -625810,8 +625753,8 @@ SpriteShapeRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -625899,4 +625842,3 @@ SceneRoots:
   - {fileID: 52258550}
   - {fileID: 1549673810}
   - {fileID: 2139114428}
-  - {fileID: 833267946}
