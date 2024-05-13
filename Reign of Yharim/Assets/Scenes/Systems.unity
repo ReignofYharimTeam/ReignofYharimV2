@@ -384,7 +384,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: 26c93097e7db1e349b7751be8ceeba1e, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -3197,7 +3197,6 @@ GameObject:
   - component: {fileID: 1410809687}
   - component: {fileID: 1410809688}
   - component: {fileID: 1410809689}
-  - component: {fileID: 1410809690}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -3356,18 +3355,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   attenuationObject: {fileID: 0}
---- !u!114 &1410809690
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1410809682}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ab7170a06d128aa4791af5806f45391c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1434393462
 GameObject:
   m_ObjectHideFlags: 0
