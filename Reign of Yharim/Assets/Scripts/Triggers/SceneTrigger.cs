@@ -18,9 +18,9 @@ public class SceneTrigger : EventTrigger
 	public override void TriggerEnter()
 	{
 		if (sceneToUnload.SceneName != "No Scene")
-			Unload(sceneToLoad.SceneName);
+			Unload(sceneToUnload.SceneName);
 		if (sceneToLoad.SceneName != "No Scene")
-			Load(sceneToUnload.SceneName);
+			Load(sceneToLoad.SceneName);
 		if (newPlayerPos != new Vector2(0, 0))
 		{
 			PlayerScript.instance.gameObject.transform.position = newPlayerPos;

@@ -15,7 +15,7 @@ public class SpawningTrigger : EventTrigger
 	public bool disableOnExit;
 	public GameObject objectToSpawn;
 	public Vector3 location;
-	public override void TriggerEnter() 
+	public override void TriggerEnter()
 	{	
 		if (location != new Vector3(0, 0, 0))
 		{
