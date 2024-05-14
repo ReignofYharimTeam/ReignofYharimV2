@@ -5,6 +5,7 @@ using UnityEngine;
 
 public class WorldTime : MonoBehaviour
 {
+	public static bool APRILFOOLS = (DateTime.Now.Day == 1 && DateTime.Now.Month == 4);
 	public static WorldTime instance;
 	public float count = 270f;
 	public Camera cam;
