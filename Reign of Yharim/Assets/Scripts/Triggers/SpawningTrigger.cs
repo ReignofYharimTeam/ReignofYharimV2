@@ -12,7 +12,7 @@ using FMOD.Studio;
 
 public class SpawningTrigger : EventTrigger
 {
-	public bool disableOnExit;
+	public bool disableOnSpawn = true;
 	public GameObject objectToSpawn;
 	public Vector3 location;
 	public override void TriggerEnter()
@@ -25,6 +25,6 @@ public class SpawningTrigger : EventTrigger
 		{	
 			GameObject.Instantiate(objectToSpawn); // set up random location later
 		}
-		gameObject.SetActive(!disableOnExit);
+		gameObject.SetActive(!disableOnSpawn);
 	}
 }
