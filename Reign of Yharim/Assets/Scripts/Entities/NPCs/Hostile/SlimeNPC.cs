@@ -40,10 +40,12 @@ public class SlimeNPC : NPC
         RaycastHit2D hit2 = Physics2D.Raycast(Collider.bounds.center + new Vector3(1, 0, 0), RayDir, 0.85f, groundLayer);
         Grounded = (hit.collider != null || hit2.collider != null);
         if(Grounded) velocity = new Vector2(velocity.x * 0.9f, velocity.y); //Stopping from sliding too much
+        hurtSpawner.EnableHurtBox(25f, 5f, 15f); //hitbox should be disable and enabled during attacks.
 
         Debug.DrawRay(Collider.bounds.center - new Vector3(1, 0, 0), RayDir * 0.85f, Color.white);
         if (Calm) //No Aggro AI, Deciding how many and in which direction slime would make slides, the sliding itself is called through animation
         {
+            //hurtSpawner.DisableHurtBox();
             if (!ActionFlag)
             {
                 ActionFlag = true;
@@ -59,7 +61,7 @@ public class SlimeNPC : NPC
         else //Aggro AI, jumping if on ground and CoolDown cooled
         {
             Direction = getPlayerPosition().x > position.x ? 1 : -1;
-            if(!ActionFlag) SlimeAnim.SetBool("OnGround", Grounded);
+            if (!ActionFlag) SlimeAnim.SetBool("OnGround", Grounded);
             if (!ActionFlag && Grounded)
             {
                 ActionFlag = true;
@@ -68,6 +70,7 @@ public class SlimeNPC : NPC
                     SlimeAnim.SetBool("OnGround", false);
                     if (Grounded)
                     {
+                        //hurtSpawner.EnableHurtBox(25f, 5f, 15f);
                         SlimeAnim.SetTrigger("Jump");
                     }
                     doAfterSeconds(0.9f, () =>

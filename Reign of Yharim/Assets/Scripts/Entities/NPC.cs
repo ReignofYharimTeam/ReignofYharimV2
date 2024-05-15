@@ -25,6 +25,7 @@ public abstract class NPC : MonoBehaviour, IEntity
     public float gravityTerminalVelocity = 30;
     public float gravity = 8f;
     public bool canDamagePlayer;
+    public HurtSpawner hurtSpawner;
     public Vector2 position
     {
         get => RB.position;
