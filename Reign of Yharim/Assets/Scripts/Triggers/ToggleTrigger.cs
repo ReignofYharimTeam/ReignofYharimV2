@@ -17,7 +17,7 @@ public class ToggleTrigger : EventTrigger
 
 	public override void TriggerEnter()
 	{
-		objectToToggle.SetActive(!invertToggle);
+		objectToToggle.SetActive(invertToggle);
 	}
 
 	public override void TriggerExit()
