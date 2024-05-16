@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class LoadingThing : MonoBehaviour
+public class Loading : MonoBehaviour
 {
 	IEnumerator Start()
 	{
@@ -15,7 +15,7 @@ public class LoadingThing : MonoBehaviour
 			DontDestroyOnLoad(settingsobj);
 		}
 		EventTrigger defl = GameObject.Find("Default Trigger").GetComponent<EventTrigger>();
-		defl.Load("_Systems");
+		defl.Load("Systems");
 		Debug.Log("Systems loaded");
 		defl.Load(GameSettings.instance.saveScene);
 		Debug.Log($"The {GameSettings.instance.saveScene} loaded");
