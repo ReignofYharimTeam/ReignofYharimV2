@@ -315,7 +315,7 @@ public class PlayerScript : MonoBehaviour, IEntity
 	{
 		if (collision.gameObject.TryGetComponent(out EventTrigger trig))
 		{
-			trig.TriggerEnter(collision);
+			trig.TriggerEnter();
 		}
 	}
 
@@ -323,7 +323,7 @@ public class PlayerScript : MonoBehaviour, IEntity
 	{
 		if (collision.gameObject.TryGetComponent(out EventTrigger trig))
 		{
-			trig.TriggerExit(collision);
+			trig.TriggerExit();
 		}
 	}
 	
@@ -331,7 +331,7 @@ public class PlayerScript : MonoBehaviour, IEntity
 	{
 		if (collision.gameObject.TryGetComponent(out EventTrigger trig))
 		{
-			trig.TriggerStay(collision);
+			trig.TriggerStay();
 		}
 	}
 }
