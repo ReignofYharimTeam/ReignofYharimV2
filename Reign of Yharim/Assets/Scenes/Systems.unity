@@ -139,6 +139,18 @@ PrefabInstance:
       propertyPath: itemStack
       value: 
       objectReference: {fileID: 1921675646}
+    - target: {fileID: 7854149156739978055, guid: 60ce1ddf0a7421346bebc964ad4db6a3, type: 3}
+      propertyPath: m_Colors.m_PressedColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7854149156739978055, guid: 60ce1ddf0a7421346bebc964ad4db6a3, type: 3}
+      propertyPath: m_Colors.m_PressedColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7854149156739978055, guid: 60ce1ddf0a7421346bebc964ad4db6a3, type: 3}
+      propertyPath: m_Colors.m_PressedColor.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8234784596700033128, guid: 60ce1ddf0a7421346bebc964ad4db6a3, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1234,6 +1246,18 @@ PrefabInstance:
     - target: {fileID: 6900709338809155462, guid: a2086a609c851504da490eaf4baaaee3, type: 3}
       propertyPath: m_Name
       value: HotbarSlot
+      objectReference: {fileID: 0}
+    - target: {fileID: 7223101235433211752, guid: a2086a609c851504da490eaf4baaaee3, type: 3}
+      propertyPath: m_Colors.m_PressedColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7223101235433211752, guid: a2086a609c851504da490eaf4baaaee3, type: 3}
+      propertyPath: m_Colors.m_PressedColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7223101235433211752, guid: a2086a609c851504da490eaf4baaaee3, type: 3}
+      propertyPath: m_Colors.m_PressedColor.r
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8393919295600400175, guid: a2086a609c851504da490eaf4baaaee3, type: 3}
       propertyPath: m_Pivot.x
