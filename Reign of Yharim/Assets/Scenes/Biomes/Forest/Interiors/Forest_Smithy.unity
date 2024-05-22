@@ -6538,7 +6538,7 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -92.91613, y: -2.7032728}
+    - - {x: -93.01617, y: -2.7845526}
       - {x: -93.05633, y: 2.4265375}
       - {x: -93.98672, y: 2.4321837}
       - {x: -93.93919, y: -2.687514}
@@ -6587,7 +6587,7 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -92.91613, y: -2.7032728}
+    - - {x: -93.080185, y: -2.689601}
       - {x: -93.05633, y: 2.4265375}
       - {x: -93.98672, y: 2.4321837}
       - {x: -93.93919, y: -2.687514}
@@ -6656,12 +6656,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sceneToLoad:
-    m_SceneAsset: {fileID: 0}
-    m_SceneName: 
+    m_SceneAsset: {fileID: 102900000, guid: a1c26769caf1d264888e4f8af60dd6d2, type: 3}
+    m_SceneName: Forest_Spawn Plains
   sceneToUnload:
-    m_SceneAsset: {fileID: 0}
-    m_SceneName: 
-  newPlayerPos: {x: 0, y: 0}
+    m_SceneAsset: {fileID: 102900000, guid: 7082fa28cc5700946b998ceb61cfd55f, type: 3}
+    m_SceneName: Forest_Smithy
+  newPlayerPos: {x: 89.35, y: 33.39}
 --- !u!4 &6978448836391697455
 Transform:
   m_ObjectHideFlags: 0
@@ -6690,12 +6690,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sceneToLoad:
-    m_SceneAsset: {fileID: 0}
-    m_SceneName: 
+    m_SceneAsset: {fileID: 102900000, guid: a1c26769caf1d264888e4f8af60dd6d2, type: 3}
+    m_SceneName: Forest_Spawn Plains
   sceneToUnload:
-    m_SceneAsset: {fileID: 0}
-    m_SceneName: 
-  newPlayerPos: {x: 0, y: 0}
+    m_SceneAsset: {fileID: 102900000, guid: 7082fa28cc5700946b998ceb61cfd55f, type: 3}
+    m_SceneName: Forest_Smithy
+  newPlayerPos: {x: 109.9, y: 33.39}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
