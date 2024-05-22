@@ -41,19 +41,19 @@ public class WorldTime : MonoBehaviour
 		{
 			if (count <= dayStart)
 			{
-				orbitPoint.rotation = Quaternion.Lerp(Quaternion.Euler(0, 0, 90), Quaternion.Euler(0, 0, 0), (count-0)/(dayStart-0));
+				orbitPoint.rotation = Quaternion.Lerp(Quaternion.Euler(0, 0, -90), Quaternion.Euler(0, 0, 0), (count-0)/(dayStart-0));
 			}
 			else if (count <= midDay)
 			{
-				orbitPoint.rotation = Quaternion.Lerp(Quaternion.Euler(0, 0, 0), Quaternion.Euler(0, 0, -90f), (count-dayStart)/(midDay-dayStart));
+				orbitPoint.rotation = Quaternion.Lerp(Quaternion.Euler(0, 0, 0), Quaternion.Euler(0, 0, 90f), (count-dayStart)/(midDay-dayStart));
 			}
 			else if (count <= nightStart)
 			{
-				orbitPoint.rotation = Quaternion.Lerp(Quaternion.Euler(0, 0, -90f), Quaternion.Euler(0, 0, -180f), (count-midDay)/(nightStart-midDay));
+				orbitPoint.rotation = Quaternion.Lerp(Quaternion.Euler(0, 0, 90f), Quaternion.Euler(0, 0, 180f), (count-midDay)/(nightStart-midDay));
 			}
 			else
 			{
-				orbitPoint.rotation = Quaternion.Lerp(Quaternion.Euler(0, 0, -180f), Quaternion.Euler(0, 0, -270f), (count-nightStart)/(midNight-nightStart));
+				orbitPoint.rotation = Quaternion.Lerp(Quaternion.Euler(0, 0, 180f), Quaternion.Euler(0, 0, 270f), (count-nightStart)/(midNight-nightStart));
 			}
 		}
 		
