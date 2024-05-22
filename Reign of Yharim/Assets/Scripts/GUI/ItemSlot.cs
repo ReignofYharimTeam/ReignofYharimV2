@@ -36,7 +36,7 @@ public class ItemSlot : MonoBehaviour
             itemRenderer.sprite = itemStack.GetComponent<ItemStack>().Renderer.sprite;
             int val = (int) itemStack.GetComponent<ItemStack>().itemStackValue;
             if (val > 1)
-                text.text = itemStack.GetComponent<ItemStack>().itemStackValue.ToString();
+                text.text = val.ToString();
             else
                 text.text = string.Empty;
         }
