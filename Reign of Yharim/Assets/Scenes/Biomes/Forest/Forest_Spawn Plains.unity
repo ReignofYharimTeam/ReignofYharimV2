@@ -735,7 +735,7 @@ SpriteShapeRenderer:
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
+  m_DynamicOccludee: 0
   m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
@@ -25284,19 +25284,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4665200577448978719, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: m_Points.m_Paths.Array.data[0].Array.data[1].x
-      value: -90.95009
+      value: -90.74933
       objectReference: {fileID: 0}
     - target: {fileID: 4665200577448978719, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: m_Points.m_Paths.Array.data[0].Array.data[1].y
-      value: 3.6175365
+      value: 3.5640001
       objectReference: {fileID: 0}
     - target: {fileID: 4665200577448978719, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: m_Points.m_Paths.Array.data[0].Array.data[2].x
-      value: -90.924736
+      value: -90.73736
       objectReference: {fileID: 0}
     - target: {fileID: 4665200577448978719, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: m_Points.m_Paths.Array.data[0].Array.data[2].y
-      value: -1.4311285
+      value: -1.4445124
       objectReference: {fileID: 0}
     - target: {fileID: 4665200577448978719, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: m_Points.m_Paths.Array.data[0].Array.data[3].x
@@ -58292,11 +58292,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4665200577448978719, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: m_Points.m_Paths.Array.data[0].Array.data[0].x
-      value: -90.0468
+      value: -90.15436
       objectReference: {fileID: 0}
     - target: {fileID: 4665200577448978719, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: m_Points.m_Paths.Array.data[0].Array.data[0].y
-      value: 3.668562
+      value: 3.685543
       objectReference: {fileID: 0}
     - target: {fileID: 4665200577448978719, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: m_Points.m_Paths.Array.data[0].Array.data[1].x
@@ -58316,7 +58316,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4665200577448978719, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: m_Points.m_Paths.Array.data[0].Array.data[3].x
-      value: -90.00539
+      value: -90.12425
       objectReference: {fileID: 0}
     - target: {fileID: 4665200577448978719, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
       propertyPath: m_Points.m_Paths.Array.data[0].Array.data[3].y
@@ -59719,7 +59719,7 @@ SpriteShapeRenderer:
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
+  m_DynamicOccludee: 0
   m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
@@ -623795,12 +623795,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sceneToLoad:
-    m_SceneAsset: {fileID: 0}
-    m_SceneName: 
+    m_SceneAsset: {fileID: 102900000, guid: 679d16300b1a36f499fa88a905eab284, type: 3}
+    m_SceneName: Forest_Jacob House
   sceneToUnload:
-    m_SceneAsset: {fileID: 0}
-    m_SceneName: 
-  newPlayerPos: {x: 0, y: 0}
+    m_SceneAsset: {fileID: 102900000, guid: a1c26769caf1d264888e4f8af60dd6d2, type: 3}
+    m_SceneName: Forest_Spawn Plains
+  newPlayerPos: {x: -134, y: 11.4}
 --- !u!1 &1707655540
 GameObject:
   m_ObjectHideFlags: 0
@@ -624813,7 +624813,7 @@ SpriteShapeRenderer:
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
+  m_DynamicOccludee: 0
   m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
@@ -624929,8 +624929,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: -104.46484, y: 39.506702, z: 0}
-    m_Extent: {x: 1070.8959, y: 51.8923, z: 0}
+    m_Center: {x: -104.46738, y: 39.49615, z: 0}
+    m_Extent: {x: 1070.8936, y: 51.89385, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0
@@ -625942,12 +625942,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sceneToLoad:
-    m_SceneAsset: {fileID: 0}
-    m_SceneName: 
+    m_SceneAsset: {fileID: 102900000, guid: 679d16300b1a36f499fa88a905eab284, type: 3}
+    m_SceneName: Forest_Jacob House
   sceneToUnload:
-    m_SceneAsset: {fileID: 0}
-    m_SceneName: 
-  newPlayerPos: {x: 0, y: 0}
+    m_SceneAsset: {fileID: 102900000, guid: a1c26769caf1d264888e4f8af60dd6d2, type: 3}
+    m_SceneName: Forest_Spawn Plains
+  newPlayerPos: {x: -156.2, y: 11.4}
 --- !u!1 &2139114425
 GameObject:
   m_ObjectHideFlags: 0

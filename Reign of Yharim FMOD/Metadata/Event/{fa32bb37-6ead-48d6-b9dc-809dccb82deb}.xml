@@ -108,7 +108,7 @@
 	<object class="MixerBusPanner" id="{3aa66417-8353-455e-a6f1-8fa93dff7bb6}" />
 	<object class="SingleSound" id="{54130a70-2a7c-4020-9da9-38681090ffa2}">
 		<relationship name="audioFile">
-			<destination>{82680f46-cc97-470f-bbc8-a278fc341324}</destination>
+			<destination>{cfca5089-3320-4aca-b69e-b03280a08ec7}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusFader" id="{fe7448a6-e8be-4676-b97b-0fcd311fee75}" />
