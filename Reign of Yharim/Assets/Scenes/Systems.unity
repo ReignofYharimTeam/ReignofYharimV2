@@ -2601,6 +2601,7 @@ MonoBehaviour:
   SelectedHotbar: {fileID: 21300000, guid: d959b1c9426dea9449d6c29b01ecdafb, type: 3}
   RegularHotbar: {fileID: 21300000, guid: d5fa73dcaf7174148aa65e42fa7621d0, type: 3}
   itemCursor: {fileID: 1210922687}
+  inPlayerCursorItemObject: {fileID: 1921675649}
 --- !u!114 &1031343649
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4271,6 +4272,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5712108070273832379, guid: f2b1b8fd72819de45a1d6e21a7d4a6a8, type: 3}
   m_PrefabInstance: {fileID: 1921675645}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1921675649 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2792916434993420893, guid: f2b1b8fd72819de45a1d6e21a7d4a6a8, type: 3}
+  m_PrefabInstance: {fileID: 1921675645}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1921675646}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7baeaa2aa1189d4ea5073f709ff13c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1930145484
 PrefabInstance:
   m_ObjectHideFlags: 0

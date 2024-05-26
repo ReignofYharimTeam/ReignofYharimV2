@@ -39,5 +39,8 @@ public class ItemSystem : MonoBehaviour
         ItemStack.createItemStack(testItem2, 1, new Vector2(-34, 30), Vector2.zero);
         ItemStack.createItemStack(testItem2, 1, new Vector2(-33, 30), Vector2.zero);
         ItemStack.createItemStack(testItem2, 1, new Vector2(-32, 30), Vector2.zero);
+        ItemStack.createItemStack(testItem2, 1, new Vector2(-31, 30), Vector2.zero);
+        ItemStack.createItemStack(testItem2, 1, new Vector2(-30, 30), Vector2.zero);
+        ItemStack.createItemStack(testItem2, 1, new Vector2(-29, 30), Vector2.zero);
     }
 }

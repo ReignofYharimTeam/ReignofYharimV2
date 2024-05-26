@@ -9,8 +9,11 @@ public class PlayerUIManager : MonoBehaviour
     [SerializeField] private Sprite SelectedHotbar;
     [SerializeField] private Sprite RegularHotbar;
     [SerializeField] private Image itemCursor;
+    [SerializeField] public ItemStack inPlayerCursorItemObject;
     public static bool inventoryOpened = false;
-    public static int inPlayerCursorItemSlot = -1;
+
+    public static PlayerUIManager Instance;
+
     public static int selectedHand { get; private set; } = 0;
     public static List<ItemSlot> Slots = new List<ItemSlot>();
     private KeyCode[] numberKeyCodes = {
@@ -42,6 +45,7 @@ public class PlayerUIManager : MonoBehaviour
         }
 
         Slots[selectedHand].GetComponent<Image>().sprite = SelectedHotbar;
+        Instance = this;
     }
 
     public static bool setHand(GameObject itemObject)
@@ -59,13 +63,21 @@ public class PlayerUIManager : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetButtonDown("Submit"))
+        Debug.Log(inPlayerCursorItemObject);
+        if (Input.GetButtonDown("OpenInventory"))
         {
             inventoryOpened = !inventoryOpened;
             inventoryObject.SetActive(inventoryOpened);
             if (!inventoryOpened)
             {
-                inPlayerCursorItemSlot = -1;
+                if (!inPlayerCursorItemObject.EmptyItemStack)
+                {
+                    if (!inPlayerCursorItemObject.GetComponent<ItemStack>().changeStateToInventory())
+                    {
+                        inPlayerCursorItemObject.GetComponent<ItemStack>().changeStateToGround(new Vector2(0, 10), Vector2.zero);
+                    }
+                }
+                inPlayerCursorItemObject = ItemSystem.Instance.emptyItemStack.GetComponent<ItemStack>();
                 itemCursor.color = Color.clear;
                 itemCursor.sprite = null;
             }
@@ -73,10 +85,10 @@ public class PlayerUIManager : MonoBehaviour
 
         if (inventoryOpened)
         {
-            if (inPlayerCursorItemSlot != -1)
+            if (!inPlayerCursorItemObject.EmptyItemStack)
             {
                 itemCursor.color = Color.white;
-                itemCursor.sprite = Slots[inPlayerCursorItemSlot].itemRenderer.sprite;
+                itemCursor.sprite = inPlayerCursorItemObject.GetComponent<ItemStack>().ItemObject.ItemRenderer.sprite;
                 itemCursor.rectTransform.position = (Vector2) Camera.main.ScreenToWorldPoint(Input.mousePosition);
             } else
             {

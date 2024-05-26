@@ -16,22 +16,7 @@ public class ItemSlot : MonoBehaviour
     {
         if (PlayerUIManager.inventoryOpened)
         {
-            if (PlayerUIManager.inPlayerCursorItemSlot != -1)
-            {
-                ItemSlot swappingSlot = PlayerUIManager.Slots[PlayerUIManager.inPlayerCursorItemSlot];
-                GameObject swappingItemWithThis = swappingSlot.itemStack;
-
-                swappingSlot.itemStack = itemStack;
-                itemStack = swappingItemWithThis;
-
-                if (swappingSlot.itemStack.GetComponent<ItemStack>().EmptyItemStack || itemStack.GetComponent<ItemStack>().EmptyItemStack)
-                    PlayerUIManager.inPlayerCursorItemSlot = -1;
-                else PlayerUIManager.inPlayerCursorItemSlot = InventorySlotNum;
-
-            } else if (!itemStack.GetComponent<ItemStack>().EmptyItemStack)
-            {
-                PlayerUIManager.inPlayerCursorItemSlot = InventorySlotNum;
-            }
+            (PlayerUIManager.Instance.inPlayerCursorItemObject, itemStack) = (itemStack.GetComponent<ItemStack>(), PlayerUIManager.Instance.inPlayerCursorItemObject.gameObject);
         }
     }
 

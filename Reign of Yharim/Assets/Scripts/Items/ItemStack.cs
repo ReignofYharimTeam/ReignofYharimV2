@@ -137,8 +137,6 @@ public class ItemStack : MonoBehaviour
 
                 if (stack.EmptyItemStack) continue;
 
-                Debug.Log(PlayerUIManager.Slots);
-                Debug.Log(slot.name);
                 if (stack.ItemObject.ID == ItemObject.ID && stack.itemStackValue < ItemObject.maxStack)
                 {
                     stack.itemStackValue++;
