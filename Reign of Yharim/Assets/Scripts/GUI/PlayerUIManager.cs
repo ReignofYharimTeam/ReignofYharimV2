@@ -8,7 +8,9 @@ public class PlayerUIManager : MonoBehaviour
     [SerializeField] private GameObject Hotbar;
     [SerializeField] private Sprite SelectedHotbar;
     [SerializeField] private Sprite RegularHotbar;
+    [SerializeField] private Image itemCursor;
     public static bool inventoryOpened = false;
+    public static int inPlayerCursorItemSlot = -1;
     public static int selectedHand { get; private set; } = 0;
     public static List<ItemSlot> Slots = new List<ItemSlot>();
     private KeyCode[] numberKeyCodes = {
@@ -61,6 +63,26 @@ public class PlayerUIManager : MonoBehaviour
         {
             inventoryOpened = !inventoryOpened;
             inventoryObject.SetActive(inventoryOpened);
+            if (!inventoryOpened)
+            {
+                inPlayerCursorItemSlot = -1;
+                itemCursor.color = Color.clear;
+                itemCursor.sprite = null;
+            }
+        }
+
+        if (inventoryOpened)
+        {
+            if (inPlayerCursorItemSlot != -1)
+            {
+                itemCursor.color = Color.white;
+                itemCursor.sprite = Slots[inPlayerCursorItemSlot].itemRenderer.sprite;
+                itemCursor.rectTransform.position = (Vector2) Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            } else
+            {
+                itemCursor.color = Color.clear;
+                itemCursor.sprite = null;
+            }
         }
 
         if (Input.GetMouseButtonDown(0) && itemObjectInHand != null)
