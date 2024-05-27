@@ -16,8 +16,6 @@ public class ItemSystem : MonoBehaviour
 
     void Start()
     {
-        ItemManager.emptyItemStack = emptyItemStack;
-        ItemManager.RegisterItems();
         Instance = this;
 
         ItemStack.createItemStack(testItem, 1, new Vector2(-50, 30), Vector2.zero);

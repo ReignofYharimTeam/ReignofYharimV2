@@ -25,7 +25,7 @@ public class ItemStack : MonoBehaviour
 
     public static GameObject createItemStack(GameObject itemPrefab, uint signedValue, Vector2 pos, Vector2 vel)
     {
-        GameObject newStack = Instantiate(ItemManager.emptyItemStack);
+        GameObject newStack = Instantiate(ItemSystem.Instance.emptyItemStack);
         ItemStack itemStack = newStack.GetComponent<ItemStack>();
 
         itemStack.EmptyItemStack = false;
