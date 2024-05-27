@@ -12,9 +12,6 @@ public abstract class ItemObject : MonoBehaviour
 
     public abstract int maxStack { get; }
     public abstract bool itemAffectedByWorldGravity { get; }
-    public abstract bool WorldItemCanGoThroughBlocks { get; }
-    public abstract float pngScaleInInventory { get; }
-    public abstract float pngScaleOnGround { get; }
     public abstract string itemName { get; }
     public abstract string itemDesc { get; }
     public abstract bool canDespawn { get; }

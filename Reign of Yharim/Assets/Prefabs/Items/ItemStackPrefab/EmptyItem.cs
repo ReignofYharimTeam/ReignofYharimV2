@@ -2,9 +2,6 @@ public class EmptyItem : ItemObject
 {
     public override int maxStack => 1;
     public override bool itemAffectedByWorldGravity => false;
-    public override bool WorldItemCanGoThroughBlocks => false;
-    public override float pngScaleInInventory => 1f;
-    public override float pngScaleOnGround => 1f;
     public override string itemName => "";
     public override string itemDesc => "";
     public override bool canDespawn => false;
