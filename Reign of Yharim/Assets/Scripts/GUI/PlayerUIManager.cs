@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 public class PlayerUIManager : MonoBehaviour
 {
@@ -9,6 +10,7 @@ public class PlayerUIManager : MonoBehaviour
     [SerializeField] private Sprite SelectedHotbar;
     [SerializeField] private Sprite RegularHotbar;
     public static bool inventoryOpened = false;
+
     public static int selectedHand { get; private set; } = 0;
     public static List<ItemSlot> Slots = new List<ItemSlot>();
     private KeyCode[] numberKeyCodes = {
@@ -40,7 +42,8 @@ public class PlayerUIManager : MonoBehaviour
         }
 
         Slots[selectedHand].GetComponent<Image>().sprite = SelectedHotbar;
-    }
+    
+}
 
     public static bool setHand(GameObject itemObject)
     {

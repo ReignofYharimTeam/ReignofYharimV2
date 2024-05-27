@@ -6,14 +6,14 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/Other/Dead.unity
+    guid: c71cd07abb16b6b4fa66f3d8791e4d52
+  - enabled: 1
     path: Assets/Scenes/Biomes/Forest/Forest_Spawn Plains.unity
     guid: a1c26769caf1d264888e4f8af60dd6d2
   - enabled: 1
     path: Assets/Scenes/Systems.unity
     guid: 7a51b26a055254841a0c0a639dd11868
-  - enabled: 1
-    path: Assets/Scenes/Other/Dead.unity
-    guid: c71cd07abb16b6b4fa66f3d8791e4d52
   - enabled: 1
     path: Assets/Scenes/Other/Loading.unity
     guid: 11b8838a69d376a45acaee09b828726f

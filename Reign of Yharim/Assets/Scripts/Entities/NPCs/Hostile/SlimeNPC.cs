@@ -40,7 +40,6 @@ public class SlimeNPC : NPC
         RaycastHit2D hit2 = Physics2D.Raycast(Collider.bounds.center + new Vector3(1, 0, 0), RayDir, 0.85f, groundLayer);
         Grounded = (hit.collider != null || hit2.collider != null);
         if(Grounded) velocity = new Vector2(velocity.x * 0.9f, velocity.y); //Stopping from sliding too much
-        hurtSpawner.EnableHurtBox(25f, 5f, 15f); //hitbox should be disable and enabled during attacks.
 
         Debug.DrawRay(Collider.bounds.center - new Vector3(1, 0, 0), RayDir * 0.85f, Color.white);
         if (Calm) //No Aggro AI, Deciding how many and in which direction slime would make slides, the sliding itself is called through animation
