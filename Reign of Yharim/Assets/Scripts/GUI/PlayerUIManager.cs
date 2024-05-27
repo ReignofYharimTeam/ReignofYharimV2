@@ -59,6 +59,10 @@ public class PlayerUIManager : MonoBehaviour
         
         itemObjectInHand = itemObject;
         itemObjectInHand.transform.SetParent(ItemSystem.Instance.hand.transform, false);
+
+        ItemObject itemobj = itemObjectInHand.GetComponent<ItemObject>();
+
+        if (!itemobj.canBeHeld) itemobj.ItemRenderer.color = Color.clear;
         return true;
     }
 
