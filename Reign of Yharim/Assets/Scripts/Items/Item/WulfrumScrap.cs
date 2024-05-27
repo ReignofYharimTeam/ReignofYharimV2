@@ -7,9 +7,6 @@ public class WulfrumScrap : ItemObject
     public override string ID => "WulfrumScrap";
     public override int maxStack => 10;
     public override bool itemAffectedByWorldGravity => true;
-    public override bool WorldItemCanGoThroughBlocks => false;
-    public override float pngScaleInInventory => 1f;
-    public override float pngScaleOnGround => 1f;
     public override string itemName => "Wulfrum Scrap";
     public override string itemDesc => "the creation of john";
     public override bool canDespawn => false;

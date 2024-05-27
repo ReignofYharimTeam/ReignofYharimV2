@@ -7,9 +7,6 @@ public class WMaidBodyPillow : ItemObject
     public override string ID => "WMmaidBodyPillow";
     public override int maxStack => 1;
     public override bool itemAffectedByWorldGravity => true;
-    public override bool WorldItemCanGoThroughBlocks => false;
-    public override float pngScaleInInventory => 1f;
-    public override float pngScaleOnGround => 1f;
     public override string itemName => "test item";
     public override string itemDesc => "idk lmao";
     public override bool canDespawn => false;
