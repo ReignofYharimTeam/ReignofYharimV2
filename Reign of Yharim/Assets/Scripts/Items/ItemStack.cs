@@ -139,10 +139,20 @@ public class ItemStack : MonoBehaviour
 
                 if (stack.ItemObject.ID == ItemObject.ID && stack.itemStackValue < ItemObject.maxStack)
                 {
-                    stack.itemStackValue++;
+                    do
+                    {
+                        stack.itemStackValue++;
+                        itemStackValue--;
+                    }
+                    while (stack.itemStackValue < ItemObject.maxStack && itemStackValue > 0);
+
                     stack.ItemObject.onStateChanged(State.InInventory);
-                    Destroy(this.gameObject);
-                    return true;
+
+                    if (itemStackValue == 0)
+                    {
+                        Destroy(this.gameObject);
+                        return true;
+                    }
                 }
             }
 
