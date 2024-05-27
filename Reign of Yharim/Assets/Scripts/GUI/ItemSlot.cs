@@ -2,9 +2,10 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class ItemSlot : MonoBehaviour
+public class ItemSlot : MonoBehaviour, IPointerClickHandler
 {
     public GameObject itemStack;
     public Image itemRenderer;
@@ -12,18 +13,19 @@ public class ItemSlot : MonoBehaviour
     public int InventorySlotNum;
     public TextMeshProUGUI text;
 
-    private void clicked()
+    public void OnPointerClick(PointerEventData eventData)
     {
-        if (PlayerUIManager.inventoryOpened)
+        if (eventData.button == PointerEventData.InputButton.Left)
         {
-            (PlayerUIManager.Instance.inPlayerCursorItemObject, itemStack) = (itemStack.GetComponent<ItemStack>(), PlayerUIManager.Instance.inPlayerCursorItemObject.gameObject);
+            if (PlayerUIManager.inventoryOpened)
+            {
+                (PlayerUIManager.Instance.inPlayerCursorItemObject, itemStack) = (itemStack.GetComponent<ItemStack>(), PlayerUIManager.Instance.inPlayerCursorItemObject.gameObject);
+            }
         }
     }
 
     void Start()
     {
-        button = GetComponent<Button>();
-        button.onClick.AddListener(clicked);
     }
 
     void Update()

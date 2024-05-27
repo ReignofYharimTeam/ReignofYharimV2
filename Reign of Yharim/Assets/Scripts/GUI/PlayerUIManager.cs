@@ -86,7 +86,7 @@ public class PlayerUIManager : MonoBehaviour
 
         if (inventoryOpened)
         {
-            if (Input.GetMouseButtonDown(1))
+            if (Input.GetMouseButtonDown(1) && !inPlayerCursorItemObject.GetComponent<ItemStack>().EmptyItemStack)
             {
                 inPlayerCursorItemObject.GetComponent<ItemStack>().ItemObject.onDropped();
                 inPlayerCursorItemObject.GetComponent<ItemStack>().changeStateToGround(new Vector2(0, 10), Vector2.zero);
