@@ -10,6 +10,7 @@ public class PlayerUIManager : MonoBehaviour
     [SerializeField] private Sprite RegularHotbar;
     [SerializeField] private Image itemCursor;
     [SerializeField] public ItemStack inPlayerCursorItemObject;
+    public int lastClickedInventorySlot = -1;
     public static bool inventoryOpened = false;
 
     public static PlayerUIManager Instance;
@@ -97,22 +98,25 @@ public class PlayerUIManager : MonoBehaviour
             {
                 itemCursor.color = Color.white;
                 itemCursor.sprite = inPlayerCursorItemObject.GetComponent<ItemStack>().ItemObject.ItemRenderer.sprite;
-                itemCursor.rectTransform.position = (Vector2) Camera.main.ScreenToWorldPoint(Input.mousePosition);
-            } else
+                itemCursor.rectTransform.position = (Vector2)Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            }
+            else
             {
                 itemCursor.color = Color.clear;
                 itemCursor.sprite = null;
             }
         }
-
-        if (Input.GetMouseButtonDown(0) && itemObjectInHand != null)
+        else
         {
-            itemObjectInHand.GetComponent<ItemObject>().onUse(MouseButton.Left);
-        }
+            if (Input.GetMouseButtonDown(0) && itemObjectInHand != null)
+            {
+                itemObjectInHand.GetComponent<ItemObject>().onUse(MouseButton.Left);
+            }
 
-        if (Input.GetMouseButtonDown(1) && itemObjectInHand != null)
-        {
-            itemObjectInHand.GetComponent<ItemObject>().onUse(MouseButton.Right);
+            if (Input.GetMouseButtonDown(1) && itemObjectInHand != null)
+            {
+                itemObjectInHand.GetComponent<ItemObject>().onUse(MouseButton.Right);
+            }
         }
 
         for (int i = 0; i < numberKeyCodes.Length; i++)
@@ -126,16 +130,22 @@ public class PlayerUIManager : MonoBehaviour
                 selectedHand = i;
                 Slots[selectedHand].GetComponent<Image>().sprite = SelectedHotbar;
 
-                if (Slots[selectedHand].itemStack.GetComponent<ItemStack>().EmptyItemStack)
-                {
-                    Destroy(itemObjectInHand);
-                    itemObjectInHand = null;
-                } else
-                {
-                    Slots[selectedHand].itemStack.GetComponent<ItemStack>().changeStateToHand();
-                }
+                setHand();
                 break;
             }
+        }
+    }
+
+    public void setHand()
+    {
+        if (Slots[selectedHand].itemStack.GetComponent<ItemStack>().EmptyItemStack)
+        {
+            Destroy(itemObjectInHand);
+            itemObjectInHand = null;
+        }
+        else
+        {
+            Slots[selectedHand].itemStack.GetComponent<ItemStack>().changeStateToHand();
         }
     }
 }

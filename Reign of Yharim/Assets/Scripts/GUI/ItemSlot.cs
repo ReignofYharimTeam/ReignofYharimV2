@@ -19,7 +19,13 @@ public class ItemSlot : MonoBehaviour, IPointerClickHandler
         {
             if (PlayerUIManager.inventoryOpened)
             {
+                if (PlayerUIManager.selectedHand == InventorySlotNum)
+                {
+                    itemStack.GetComponent<ItemStack>().changeStateToInventoryFromHand();
+                }
                 (PlayerUIManager.Instance.inPlayerCursorItemObject, itemStack) = (itemStack.GetComponent<ItemStack>(), PlayerUIManager.Instance.inPlayerCursorItemObject.gameObject);
+
+                PlayerUIManager.Instance.setHand();
             }
         }
     }
