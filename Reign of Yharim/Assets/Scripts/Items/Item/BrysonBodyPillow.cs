@@ -5,7 +5,7 @@ using UnityEngine;
 public class BrysonBodyPillow : ItemObject
 {
     public override string ID => "testItem";
-    public override int maxStack => 5;
+    public override int maxStack => 100;
     public override bool itemAffectedByWorldGravity => true;
     public override string itemName => "test item";
     public override string itemDesc => "idk lmao";

@@ -5,7 +5,7 @@ using UnityEngine;
 public class WulfrumScrap : ItemObject
 {
     public override string ID => "WulfrumScrap";
-    public override int maxStack => 10;
+    public override int maxStack => 100;
     public override bool itemAffectedByWorldGravity => true;
     public override string itemName => "Wulfrum Scrap";
     public override string itemDesc => "the creation of john";

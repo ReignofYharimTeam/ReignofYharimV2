@@ -5,7 +5,7 @@ using UnityEngine;
 public class WMaidBodyPillow : ItemObject
 {
     public override string ID => "WMmaidBodyPillow";
-    public override int maxStack => 1;
+    public override int maxStack => 100;
     public override bool itemAffectedByWorldGravity => true;
     public override string itemName => "test item";
     public override string itemDesc => "idk lmao";
