@@ -74,6 +74,7 @@ public class PlayerUIManager : MonoBehaviour
                 {
                     if (!inPlayerCursorItemObject.GetComponent<ItemStack>().changeStateToInventory())
                     {
+                        inPlayerCursorItemObject.GetComponent<ItemStack>().ItemObject.onDropped();
                         inPlayerCursorItemObject.GetComponent<ItemStack>().changeStateToGround(new Vector2(0, 10), Vector2.zero);
                     }
                 }
@@ -87,6 +88,7 @@ public class PlayerUIManager : MonoBehaviour
         {
             if (Input.GetMouseButtonDown(1))
             {
+                inPlayerCursorItemObject.GetComponent<ItemStack>().ItemObject.onDropped();
                 inPlayerCursorItemObject.GetComponent<ItemStack>().changeStateToGround(new Vector2(0, 10), Vector2.zero);
                 inPlayerCursorItemObject = ItemSystem.Instance.emptyItemStack.GetComponent<ItemStack>();
             }
