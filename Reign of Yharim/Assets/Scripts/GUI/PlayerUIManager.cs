@@ -85,6 +85,12 @@ public class PlayerUIManager : MonoBehaviour
 
         if (inventoryOpened)
         {
+            if (Input.GetMouseButtonDown(1))
+            {
+                inPlayerCursorItemObject.GetComponent<ItemStack>().changeStateToGround(new Vector2(0, 10), Vector2.zero);
+                inPlayerCursorItemObject = ItemSystem.Instance.emptyItemStack.GetComponent<ItemStack>();
+            }
+
             if (!inPlayerCursorItemObject.EmptyItemStack)
             {
                 itemCursor.color = Color.white;
