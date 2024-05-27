@@ -113,3 +113,4 @@ Reign\ of\ Yharim/[Aa]ssets/StreamingAssets/**/*.bank.meta
 # If the source bank files are kept outside of the StreamingAssets folder then these can be ignored.
 # Log files can be ignored.
 Reign\ of\ Yharim/fmod_editor.log
+Reign of Yharim/Assets/Plugins/FMOD/Cache/Editor/FMODStudioCache.asset
