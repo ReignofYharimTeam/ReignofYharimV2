@@ -83,15 +83,18 @@ public abstract class NPC : MonoBehaviour, IEntity
         else this.health = Mathf.FloorToInt(health);
     }
 
-    public void damage(float damage)
+    public void damage(float damage, float XKnockback, float YKnockback, float YKnockbackJumpUp)
     {
         if (!invulnerable)
         {
             if (!iFrameImmune)
             {
+                health = Mathf.FloorToInt(health - damage);
+                Vector2 knockback = (position - PlayerScript.instance.position).normalized;
+                Debug.Log(knockback);
+                velocity = new Vector2(knockback.x * XKnockback, knockback.y * YKnockback + YKnockbackJumpUp);
                 iFrameImmune = true;
                 doAfterSeconds(iFrames, () => { iFrameImmune = false; });
-                health = Mathf.FloorToInt(health - damage);
             }
         }
     }
@@ -102,7 +105,7 @@ public abstract class NPC : MonoBehaviour, IEntity
         {
             PlayerScript.instance.damage(damageValue);
             Vector2 knockback = (PlayerScript.instance.position - position).normalized;
-            Debug.Log(knockback);
+            //Debug.Log(knockback);
             PlayerScript.instance.currentSpeed = knockback.x * XKnockback;
             PlayerScript.instance.velocity = new Vector2(knockback.x * XKnockback, knockback.y * YKnockback + YKnockbackJumpUp);
             playerImmunityToThisNpc = true;

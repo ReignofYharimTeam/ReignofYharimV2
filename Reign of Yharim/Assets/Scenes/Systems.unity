@@ -1226,7 +1226,6 @@ Transform:
   - {fileID: 866614890}
   - {fileID: 784728415}
   - {fileID: 1434393463}
-  - {fileID: 1269645229}
   - {fileID: 1724094500}
   - {fileID: 951776359}
   m_Father: {fileID: 0}
@@ -2602,6 +2601,7 @@ MonoBehaviour:
   RegularHotbar: {fileID: 21300000, guid: d5fa73dcaf7174148aa65e42fa7621d0, type: 3}
   itemCursor: {fileID: 1210922687}
   inPlayerCursorItemObject: {fileID: 1921675649}
+  lastClickedInventorySlot: -1
 --- !u!114 &1031343649
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2722,7 +2722,7 @@ MonoBehaviour:
   InventoryObject: {fileID: 1209020963}
   WorldItems: {fileID: 1773185009}
   testItem: {fileID: 4335260374994404588, guid: 7869c7924e948134eb3801653fd0518d, type: 3}
-  testItem2: {fileID: 4335260374994404588, guid: f6e3183ff8fa16740b89ce67a1f0a8b3, type: 3}
+  testItem2: {fileID: 2084156317201357832, guid: d9c6adf663b73f64c9a5d055c4246f6f, type: 3}
   wulfrumScrap: {fileID: 2084156317201357832, guid: ffc8b14e993e92f4897b0f2eca5f4594, type: 3}
 --- !u!4 &1096406320
 Transform:
@@ -3143,97 +3143,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 13, y: 13}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!1 &1269645228
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1269645229}
-  - component: {fileID: 1269645230}
-  - component: {fileID: 1269645231}
-  m_Layer: 10
-  m_Name: PlayerHurtBox
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1269645229
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1269645228}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 409229434}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!61 &1269645230
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1269645228}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: -0.05865097, y: 0.052237988}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 0.360466, y: 0.6188822}
-  m_EdgeRadius: 0
---- !u!114 &1269645231
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1269645228}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3a40f3fde836d0d4c97c109167700e7e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  playerScript: {fileID: 409229431}
 --- !u!1 &1344447842
 GameObject:
   m_ObjectHideFlags: 0

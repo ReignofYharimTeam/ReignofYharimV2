@@ -12,20 +12,27 @@ public class WindBlade : ItemObject
     public override bool canDespawn => false;
     public override bool canBeHeld => true;
 
+    private Animator itemAnim;
+
     public override void onCreation() { /* ... */}
     public override void onDespawn() { /* ... */}
     public override void onDropped() { /* ... */}
     public override void onStateChanged(State newState) { /* ... */}
     public override void OnUpdate() { /* ... */}
 
+    private void Awake()
+    {
+        itemAnim = GetComponent<Animator>();
+    }
+
     public override void onUse(MouseButton button)
     {
         if (button == MouseButton.Left)
         {
-            Debug.Log("ayy left click lmaooooo");
+            itemAnim.SetBool("Attack", true);
         } else
         {
-            Debug.Log("ayy right click lmaooooo");
+            itemAnim.SetBool("Attack", false);
         }
     }
 
