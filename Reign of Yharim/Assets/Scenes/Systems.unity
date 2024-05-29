@@ -365,7 +365,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 06efc1969f390a5478664095f5f0d2d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  count: 695
+  count: 270
   cam: {fileID: 1410809685}
   day: 1
   wasDay: 0
@@ -707,6 +707,8 @@ MonoBehaviour:
       Path: event:/Music/Biomes/LazeoftheSky
     showSun: 1
   inMusicTrigger: 0
+  biomeTriggerScene:
+    m_Handle: 0
 --- !u!1 &69864914
 GameObject:
   m_ObjectHideFlags: 0

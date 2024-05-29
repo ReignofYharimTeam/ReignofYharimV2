@@ -619923,8 +619923,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: -104.4689, y: 39.5027, z: 0}
-    m_Extent: {x: 1070.893, y: 51.893303, z: 0}
+    m_Center: {x: -104.47162, y: 39.49535, z: 0}
+    m_Extent: {x: 1070.8877, y: 51.894047, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0
@@ -621238,11 +621238,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sceneToLoad:
-    m_SceneAsset: {fileID: 0}
-    m_SceneName: 
+    m_SceneAsset: {fileID: 102900000, guid: 0bd3028af3264084fad85a480e4444ff, type: 3}
+    m_SceneName: Forest_Trophy Hall
   sceneToUnload:
-    m_SceneAsset: {fileID: 0}
-    m_SceneName: 
+    m_SceneAsset: {fileID: 102900000, guid: a1c26769caf1d264888e4f8af60dd6d2, type: 3}
+    m_SceneName: Forest_Spawn Plains
   newPlayerPos: {x: 0, y: 0}
 --- !u!4 &6978448835460395939
 Transform:
