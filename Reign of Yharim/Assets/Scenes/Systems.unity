@@ -2724,6 +2724,9 @@ MonoBehaviour:
   testItem: {fileID: 4335260374994404588, guid: 7869c7924e948134eb3801653fd0518d, type: 3}
   testItem2: {fileID: 2084156317201357832, guid: d9c6adf663b73f64c9a5d055c4246f6f, type: 3}
   wulfrumScrap: {fileID: 2084156317201357832, guid: ffc8b14e993e92f4897b0f2eca5f4594, type: 3}
+  pickupDebounceTime: 3
+  ySpeedForDroppingItem: 1
+  xSpeedForDroppingItem: 7.5
 --- !u!4 &1096406320
 Transform:
   m_ObjectHideFlags: 0

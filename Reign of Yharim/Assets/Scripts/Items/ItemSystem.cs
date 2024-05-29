@@ -14,6 +14,10 @@ public class ItemSystem : MonoBehaviour
     [SerializeField] public GameObject testItem2;
     [SerializeField] public GameObject wulfrumScrap;
 
+    public float pickupDebounceTime;
+    public float ySpeedForDroppingItem;
+    public float xSpeedForDroppingItem;
+
     void Start()
     {
         Instance = this;

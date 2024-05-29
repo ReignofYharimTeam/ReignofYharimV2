@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
@@ -14,7 +15,7 @@ public class ItemStack : MonoBehaviour
     public ItemObject ItemObject { get; private set; }
     public uint itemStackValue;
     public ItemStackState state { get; private set; }
-
+    public bool dropDebounce = false;
 
     public enum ItemStackState
     {
@@ -84,7 +85,7 @@ public class ItemStack : MonoBehaviour
             RB.velocity = new Vector2(RB.velocity.x, Mathf.MoveTowards(RB.velocity.y, 0, 0.25f));
         RB.velocity = new Vector2(Mathf.MoveTowards(RB.velocity.x, 0, 0.25f), RB.velocity.y);
         
-        if (Physics2D.OverlapBox(Collider.transform.position, Collider.size, 0, LayerMask.GetMask("Player")))
+        if (Physics2D.OverlapBox(Collider.transform.position, Collider.size, 0, LayerMask.GetMask("Player")) && !dropDebounce)
         {
             changeStateToInventory();
         }
@@ -104,13 +105,20 @@ public class ItemStack : MonoBehaviour
 
     public void changeStateToGround(Vector2 position, Vector2 vel)
     {
+        StartCoroutine(waitForItemPickupDebounce());
         Collider.enabled = true;
         Renderer.enabled = true;
         state = ItemStackState.Ground;
         RB.velocity = vel;
-        transform.position = position;
+        transform.localPosition = position;
         this.gameObject.transform.SetParent(ItemSystem.Instance.WorldItems.transform, true);
         ItemObject.onStateChanged(this, State.OnGround);
+    }
+
+    private IEnumerator waitForItemPickupDebounce()
+    {
+        yield return new WaitForSeconds(ItemSystem.Instance.pickupDebounceTime);
+        dropDebounce = false;
     }
 
     public ItemObject changeStateToHand()

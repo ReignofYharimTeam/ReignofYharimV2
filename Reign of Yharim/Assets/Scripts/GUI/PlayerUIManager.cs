@@ -79,8 +79,10 @@ public class PlayerUIManager : MonoBehaviour
                 {
                     if (!inPlayerCursorItemObject.GetComponent<ItemStack>().changeStateToInventory())
                     {
+                        inPlayerCursorItemObject.GetComponent<ItemStack>().dropDebounce = true;
                         inPlayerCursorItemObject.GetComponent<ItemStack>().ItemObject.onDropped(inPlayerCursorItemObject.GetComponent<ItemStack>());
-                        inPlayerCursorItemObject.GetComponent<ItemStack>().changeStateToGround(new Vector2(0, 10), Vector2.zero);
+                        inPlayerCursorItemObject.GetComponent<ItemStack>().changeStateToGround(PlayerScript.instance.transform.position, PlayerScript.instance.flipped ?
+                            new Vector2(-ItemSystem.Instance.xSpeedForDroppingItem, 1) : new Vector2(ItemSystem.Instance.xSpeedForDroppingItem, ItemSystem.Instance.ySpeedForDroppingItem));
                     }
                 }
                 inPlayerCursorItemObject = ItemSystem.Instance.emptyItemStack.GetComponent<ItemStack>();
@@ -93,8 +95,10 @@ public class PlayerUIManager : MonoBehaviour
         {
             if (Input.GetMouseButtonDown(1) && !inPlayerCursorItemObject.GetComponent<ItemStack>().EmptyItemStack)
             {
+                inPlayerCursorItemObject.GetComponent<ItemStack>().dropDebounce = true;
                 inPlayerCursorItemObject.GetComponent<ItemStack>().ItemObject.onDropped(inPlayerCursorItemObject.GetComponent<ItemStack>());
-                inPlayerCursorItemObject.GetComponent<ItemStack>().changeStateToGround(new Vector2(0, 10), Vector2.zero);
+                inPlayerCursorItemObject.GetComponent<ItemStack>().changeStateToGround(PlayerScript.instance.transform.position, PlayerScript.instance.flipped ? 
+                    new Vector2(-ItemSystem.Instance.xSpeedForDroppingItem, 1) : new Vector2(ItemSystem.Instance.xSpeedForDroppingItem, ItemSystem.Instance.ySpeedForDroppingItem));
                 inPlayerCursorItemObject = ItemSystem.Instance.emptyItemStack.GetComponent<ItemStack>();
             }
 
