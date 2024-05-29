@@ -19,13 +19,13 @@ public abstract class ItemObject : MonoBehaviour
 
     public abstract string ID { get; }
 
-    public abstract void onDropped();
-    public abstract void onDespawn();
-    public abstract void OnUpdate();
-    public abstract void onUse(MouseButton button);
-    public abstract void UpdateInInventory();
-    public abstract void UpdateInHand();
-    public abstract void UpdateOnGround();
-    public abstract void onStateChanged(State newState);
-    public abstract void onCreation();
+    public abstract void onDropped(ItemStack stack);
+    public abstract void onDespawn(ItemStack stack);
+    public abstract void OnUpdate(ItemStack stack);
+    public abstract void onUse(ItemStack stack, MouseButton button);
+    public abstract void UpdateInInventory(ItemStack stack);
+    public abstract void UpdateInHand(ItemStack stack);
+    public abstract void UpdateOnGround(ItemStack stack);
+    public abstract void onStateChanged(ItemStack stack, State newState);
+    public abstract void onCreation(ItemStack stack);
 }

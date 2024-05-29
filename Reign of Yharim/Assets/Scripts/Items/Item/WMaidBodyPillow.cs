@@ -12,13 +12,13 @@ public class WMaidBodyPillow : ItemObject
     public override bool canDespawn => false;
     public override bool canBeHeld => true;
 
-    public override void onCreation() { /* ... */}
-    public override void onDespawn() { /* ... */}
-    public override void onDropped() { /* ... */}
-    public override void onStateChanged(State newState) { /* ... */}
-    public override void OnUpdate() { /* ... */}
+    public override void onCreation(ItemStack stack) { /* ... */}
+    public override void onDespawn(ItemStack stack) { /* ... */}
+    public override void onDropped(ItemStack stack) { /* ... */}
+    public override void onStateChanged(ItemStack stack, State newState) { /* ... */}
+    public override void OnUpdate(ItemStack stack) { /* ... */}
 
-    public override void onUse(MouseButton button)
+    public override void onUse(ItemStack stack, MouseButton button)
     {
         if (button == MouseButton.Left)
         {
@@ -29,7 +29,7 @@ public class WMaidBodyPillow : ItemObject
         }
     }
 
-    public override void UpdateInHand() { /* ... */ }
-    public override void UpdateInInventory() { /* ... */ }
-    public override void UpdateOnGround() { /* ... */ }
+    public override void UpdateInHand(ItemStack stack) { /* ... */ }
+    public override void UpdateInInventory(ItemStack stack) { /* ... */ }
+    public override void UpdateOnGround(ItemStack stack) { /* ... */ }
 }

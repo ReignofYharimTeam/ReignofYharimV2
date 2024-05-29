@@ -79,7 +79,7 @@ public class PlayerUIManager : MonoBehaviour
                 {
                     if (!inPlayerCursorItemObject.GetComponent<ItemStack>().changeStateToInventory())
                     {
-                        inPlayerCursorItemObject.GetComponent<ItemStack>().ItemObject.onDropped();
+                        inPlayerCursorItemObject.GetComponent<ItemStack>().ItemObject.onDropped(inPlayerCursorItemObject.GetComponent<ItemStack>());
                         inPlayerCursorItemObject.GetComponent<ItemStack>().changeStateToGround(new Vector2(0, 10), Vector2.zero);
                     }
                 }
@@ -93,7 +93,7 @@ public class PlayerUIManager : MonoBehaviour
         {
             if (Input.GetMouseButtonDown(1) && !inPlayerCursorItemObject.GetComponent<ItemStack>().EmptyItemStack)
             {
-                inPlayerCursorItemObject.GetComponent<ItemStack>().ItemObject.onDropped();
+                inPlayerCursorItemObject.GetComponent<ItemStack>().ItemObject.onDropped(inPlayerCursorItemObject.GetComponent<ItemStack>());
                 inPlayerCursorItemObject.GetComponent<ItemStack>().changeStateToGround(new Vector2(0, 10), Vector2.zero);
                 inPlayerCursorItemObject = ItemSystem.Instance.emptyItemStack.GetComponent<ItemStack>();
             }
@@ -114,12 +114,12 @@ public class PlayerUIManager : MonoBehaviour
         {
             if (Input.GetMouseButtonDown(0) && itemObjectInHand != null)
             {
-                itemObjectInHand.GetComponent<ItemObject>().onUse(MouseButton.Left);
+                itemObjectInHand.GetComponent<ItemObject>().onUse(Slots[selectedHand].itemStack.GetComponent<ItemStack>(), MouseButton.Left);
             }
 
             if (Input.GetMouseButtonDown(1) && itemObjectInHand != null)
             {
-                itemObjectInHand.GetComponent<ItemObject>().onUse(MouseButton.Right);
+                itemObjectInHand.GetComponent<ItemObject>().onUse(Slots[selectedHand].itemStack.GetComponent<ItemStack>(),MouseButton.Right);
             }
         }
 
