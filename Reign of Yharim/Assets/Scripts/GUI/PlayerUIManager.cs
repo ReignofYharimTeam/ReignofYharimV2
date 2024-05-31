@@ -68,7 +68,6 @@ public class PlayerUIManager : MonoBehaviour
 
     private void Update()
     {
-        Debug.Log(inPlayerCursorItemObject);
         if (Input.GetButtonDown("OpenInventory"))
         {
             inventoryOpened = !inventoryOpened;

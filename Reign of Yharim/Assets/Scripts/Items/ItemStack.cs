@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class ItemStack : MonoBehaviour
 {
@@ -111,7 +112,17 @@ public class ItemStack : MonoBehaviour
         state = ItemStackState.Ground;
         RB.velocity = vel;
         transform.localPosition = position;
-        this.gameObject.transform.SetParent(ItemSystem.Instance.WorldItems.transform, true);
+        Debug.Log(BiomeSystem.instance.currentScene.SceneName);
+        if (BiomeSystem.instance.currentScene != null)
+        {
+            this.transform.parent = null;
+            SceneManager.MoveGameObjectToScene(this.gameObject, SceneManager.GetSceneByName(BiomeSystem.instance.currentScene.SceneName));
+        } else
+        {
+            Debug.LogWarning("No scene found in biomeTriggerScene, setting item parent to system scene");
+            this.transform.parent = null;
+            this.gameObject.transform.SetParent(ItemSystem.Instance.WorldItems.transform, true);
+        }
         ItemObject.onStateChanged(this, State.OnGround);
     }
 
