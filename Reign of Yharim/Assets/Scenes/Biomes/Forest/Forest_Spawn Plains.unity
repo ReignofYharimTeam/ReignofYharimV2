@@ -1080,6 +1080,23 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6978448835680599765, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
   m_PrefabInstance: {fileID: 220204406}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &222047739 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6645631490065586296, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
+  m_PrefabInstance: {fileID: 1253839796}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &222047743
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 222047739}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92830cf60a580254ebd63bfc5fdb908b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &236679190 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6645631490065586296, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
@@ -25725,11 +25742,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sceneToLoad:
-    m_SceneAsset: {fileID: 0}
-    m_SceneName: 
+    m_SceneAsset: {fileID: 102900000, guid: 784aac8413226604ab01fda4cddc5cda, type: 3}
+    m_SceneName: Forest_General Shop
   sceneToUnload:
-    m_SceneAsset: {fileID: 0}
-    m_SceneName: 
+    m_SceneAsset: {fileID: 102900000, guid: a1c26769caf1d264888e4f8af60dd6d2, type: 3}
+    m_SceneName: Forest_Spawn Plains
   newPlayerPos: {x: 0, y: 0}
 --- !u!4 &855235139 stripped
 Transform:
@@ -26143,7 +26160,7 @@ SpriteShapeRenderer:
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
+  m_DynamicOccludee: 0
   m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
@@ -26272,6 +26289,18 @@ PrefabInstance:
     - target: {fileID: 3596236516420150648, guid: 94110cd1d3953a449ad3b6045a441873, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8328607781106515715, guid: 94110cd1d3953a449ad3b6045a441873, type: 3}
+      propertyPath: m_Color.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8328607781106515715, guid: 94110cd1d3953a449ad3b6045a441873, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8328607781106515715, guid: 94110cd1d3953a449ad3b6045a441873, type: 3}
+      propertyPath: m_Color.r
+      value: 0.065295935
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -58791,10 +58820,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 1295344292276676378, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6645631490065586296, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 222047743}
   m_SourcePrefab: {fileID: 100100000, guid: 6354454cdf864b244b123091d1fe468c, type: 3}
 --- !u!1 &1280631670
 GameObject:
@@ -59209,11 +59242,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sceneToLoad:
-    m_SceneAsset: {fileID: 0}
-    m_SceneName: 
+    m_SceneAsset: {fileID: 102900000, guid: 784aac8413226604ab01fda4cddc5cda, type: 3}
+    m_SceneName: Forest_General Shop
   sceneToUnload:
-    m_SceneAsset: {fileID: 0}
-    m_SceneName: 
+    m_SceneAsset: {fileID: 102900000, guid: a1c26769caf1d264888e4f8af60dd6d2, type: 3}
+    m_SceneName: Forest_Spawn Plains
   newPlayerPos: {x: 0, y: 0}
 --- !u!1 &1505347615
 GameObject:
@@ -624913,8 +624946,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: -104.46637, y: 39.501503, z: 0}
-    m_Extent: {x: 1070.8994, y: 51.8919, z: 0}
+    m_Center: {x: -104.47348, y: 39.502296, z: 0}
+    m_Extent: {x: 1070.8926, y: 51.8955, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0
@@ -625481,11 +625514,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sceneToLoad:
-    m_SceneAsset: {fileID: 0}
-    m_SceneName: 
+    m_SceneAsset: {fileID: 102900000, guid: 377fbdb565e1d4b4fab4f404373239d4, type: 3}
+    m_SceneName: Underground1_Entrance
   sceneToUnload:
-    m_SceneAsset: {fileID: 0}
-    m_SceneName: 
+    m_SceneAsset: {fileID: 102900000, guid: 428be188483f41a41b9c0f9db8e6617a, type: 3}
+    m_SceneName: No Scene
   newPlayerPos: {x: 0, y: 0}
 --- !u!1 &2009189579
 GameObject:
