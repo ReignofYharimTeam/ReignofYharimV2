@@ -7276,7 +7276,7 @@ Transform:
   m_GameObject: {fileID: 6645631489161194769}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -124.6, y: 31.5, z: 0}
+  m_LocalPosition: {x: -124.25, y: 31.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7295,12 +7295,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sceneToLoad:
-    m_SceneAsset: {fileID: 0}
-    m_SceneName: 
+    m_SceneAsset: {fileID: 102900000, guid: a1c26769caf1d264888e4f8af60dd6d2, type: 3}
+    m_SceneName: Forest_Spawn Plains
   sceneToUnload:
-    m_SceneAsset: {fileID: 0}
-    m_SceneName: 
-  newPlayerPos: {x: 0, y: 0}
+    m_SceneAsset: {fileID: 102900000, guid: 784aac8413226604ab01fda4cddc5cda, type: 3}
+    m_SceneName: Forest_General Shop
+  newPlayerPos: {x: -211.48, y: 27.62}
 --- !u!4 &6978448836819801260
 Transform:
   m_ObjectHideFlags: 0
@@ -7329,12 +7329,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sceneToLoad:
-    m_SceneAsset: {fileID: 0}
-    m_SceneName: 
+    m_SceneAsset: {fileID: 102900000, guid: a1c26769caf1d264888e4f8af60dd6d2, type: 3}
+    m_SceneName: Forest_Spawn Plains
   sceneToUnload:
-    m_SceneAsset: {fileID: 0}
-    m_SceneName: 
-  newPlayerPos: {x: 0, y: 0}
+    m_SceneAsset: {fileID: 102900000, guid: 784aac8413226604ab01fda4cddc5cda, type: 3}
+    m_SceneName: Forest_General Shop
+  newPlayerPos: {x: -239.31, y: 29.58}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
