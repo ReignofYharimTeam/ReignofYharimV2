@@ -24,7 +24,7 @@ public class BiomeSystem : MonoBehaviour
 	public BiomeData[] biomeDatas;
 	public BiomeData currentBiomeData;
 	public bool inMusicTrigger;
-	public Scene biomeTriggerScene;
+	public SceneField currentScene;
 	
 	public BiomeData GetData(string name)
 	{

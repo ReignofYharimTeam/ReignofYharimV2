@@ -25,5 +25,6 @@ public class SceneTrigger : EventTrigger
 		{
 			PlayerScript.instance.gameObject.transform.position = newPlayerPos;
 		}
+		BiomeSystem.instance.currentScene = sceneToLoad;
 	}	
 }

@@ -791,8 +791,9 @@ MonoBehaviour:
       Path: event:/Music/Biomes/LazeoftheSky
     showSun: 1
   inMusicTrigger: 0
-  biomeTriggerScene:
-    m_Handle: 0
+  currentScene:
+    m_SceneAsset: {fileID: 102900000, guid: a1c26769caf1d264888e4f8af60dd6d2, type: 3}
+    m_SceneName: Forest_Spawn Plains
 --- !u!1 &69864914
 GameObject:
   m_ObjectHideFlags: 0

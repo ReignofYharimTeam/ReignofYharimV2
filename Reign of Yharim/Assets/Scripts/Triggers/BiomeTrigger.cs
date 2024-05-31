@@ -19,6 +19,5 @@ public class BiomeTrigger : EventTrigger
 		{
 			BiomeSystem.instance.currentBiome = gameObject.scene.name.Substring(0, index);  // cuts everything past the first _ from the scene name to become the biome name, same as the old system
 		}
-		BiomeSystem.instance.biomeTriggerScene = gameObject.scene;
 	}
 }
