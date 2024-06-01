@@ -46,6 +46,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ItemRenderer: {fileID: 384659938636211047}
+  itemName: Wulfrum Scrap
+  itemDesc: the creation of John Wulfrum
+  canDespawn: 0
+  canBeHeld: 0
+  itemAffectedByWorldGravity: 1
 --- !u!1 &6455694579913677731
 GameObject:
   m_ObjectHideFlags: 0
