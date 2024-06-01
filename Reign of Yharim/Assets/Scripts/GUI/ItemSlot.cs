@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class ItemSlot : MonoBehaviour, IPointerClickHandler
+public class ItemSlot : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler
 {
     public GameObject itemStack;
     public Image itemRenderer;
@@ -27,6 +27,20 @@ public class ItemSlot : MonoBehaviour, IPointerClickHandler
 
                 PlayerUIManager.Instance.setHand();
             }
+        }
+    }
+
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        if (!itemStack.GetComponent<ItemStack>().EmptyItemStack)
+        {
+            PlayerUIManager.Instance.ItemInfoTitle.text = itemStack.GetComponent<ItemStack>().ItemObject.itemName;
+            PlayerUIManager.Instance.ItemInfoDescription.text = itemStack.GetComponent<ItemStack>().ItemObject.itemDesc;
+        }
+        else
+        {
+            PlayerUIManager.Instance.ItemInfoTitle.text = string.Empty;
+            PlayerUIManager.Instance.ItemInfoDescription.text = string.Empty;
         }
     }
 

@@ -1,14 +1,18 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class PlayerUIManager : MonoBehaviour
 {
     [SerializeField] private GameObject inventoryObject;
+    [SerializeField] private GameObject ItemInfoScreen;
     [SerializeField] private GameObject Hotbar;
     [SerializeField] private Sprite SelectedHotbar;
     [SerializeField] private Sprite RegularHotbar;
     [SerializeField] private Image itemCursor;
+    [SerializeField] public TextMeshProUGUI ItemInfoDescription;
+    [SerializeField] public TextMeshProUGUI ItemInfoTitle;
     [SerializeField] public ItemStack inPlayerCursorItemObject;
     public int lastClickedInventorySlot = -1;
     public static bool inventoryOpened = false;
@@ -31,6 +35,7 @@ public class PlayerUIManager : MonoBehaviour
     {
         Slots.Clear();
         inventoryObject.SetActive(false);
+        ItemInfoScreen.SetActive(false);
 
         foreach (Transform child in Hotbar.transform)
         {
@@ -72,6 +77,7 @@ public class PlayerUIManager : MonoBehaviour
         {
             inventoryOpened = !inventoryOpened;
             inventoryObject.SetActive(inventoryOpened);
+            ItemInfoScreen.SetActive(inventoryOpened);
             if (!inventoryOpened)
             {
                 if (!inPlayerCursorItemObject.EmptyItemStack)
