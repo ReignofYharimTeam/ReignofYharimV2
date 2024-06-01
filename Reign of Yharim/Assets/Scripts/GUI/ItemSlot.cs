@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class ItemSlot : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler
+public class ItemSlot : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, IPointerExitHandler
 {
     public GameObject itemStack;
     public Image itemRenderer;
@@ -26,18 +26,46 @@ public class ItemSlot : MonoBehaviour, IPointerClickHandler, IPointerEnterHandle
                 (PlayerUIManager.Instance.inPlayerCursorItemObject, itemStack) = (itemStack.GetComponent<ItemStack>(), PlayerUIManager.Instance.inPlayerCursorItemObject.gameObject);
 
                 PlayerUIManager.Instance.setHand();
+
+                if (!PlayerUIManager.Instance.inPlayerCursorItemObject.EmptyItemStack)
+                {
+                    PlayerUIManager.Instance.ItemInfoTitle.text = PlayerUIManager.Instance.inPlayerCursorItemObject.ItemObject.itemName;
+                    PlayerUIManager.Instance.ItemInfoDescription.text = PlayerUIManager.Instance.inPlayerCursorItemObject.ItemObject.itemDesc;
+                }
+            }
+        } else if (eventData.button == PointerEventData.InputButton.Right)
+        {
+            if (itemStack.GetComponent<ItemStack>().EmptyItemStack) {
+                PlayerUIManager.Instance.ItemInfoTitle.text = string.Empty;
+                PlayerUIManager.Instance.ItemInfoDescription.text = string.Empty;
+            } else
+            {
+                PlayerUIManager.Instance.ItemInfoTitle.text = itemStack.GetComponent<ItemStack>().ItemObject.itemName;
+                PlayerUIManager.Instance.ItemInfoDescription.text = itemStack.GetComponent<ItemStack>().ItemObject.itemDesc;
             }
         }
     }
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        if (!itemStack.GetComponent<ItemStack>().EmptyItemStack)
+        if (PlayerUIManager.Instance.inPlayerCursorItemObject.EmptyItemStack)
         {
-            PlayerUIManager.Instance.ItemInfoTitle.text = itemStack.GetComponent<ItemStack>().ItemObject.itemName;
-            PlayerUIManager.Instance.ItemInfoDescription.text = itemStack.GetComponent<ItemStack>().ItemObject.itemDesc;
+            if (!itemStack.GetComponent<ItemStack>().EmptyItemStack)
+            {
+                PlayerUIManager.Instance.ItemInfoTitle.text = itemStack.GetComponent<ItemStack>().ItemObject.itemName;
+                PlayerUIManager.Instance.ItemInfoDescription.text = itemStack.GetComponent<ItemStack>().ItemObject.itemDesc;
+            }
+            else
+            {
+                PlayerUIManager.Instance.ItemInfoTitle.text = string.Empty;
+                PlayerUIManager.Instance.ItemInfoDescription.text = string.Empty;
+            }
         }
-        else
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        if (PlayerUIManager.Instance.inPlayerCursorItemObject.EmptyItemStack)
         {
             PlayerUIManager.Instance.ItemInfoTitle.text = string.Empty;
             PlayerUIManager.Instance.ItemInfoDescription.text = string.Empty;
