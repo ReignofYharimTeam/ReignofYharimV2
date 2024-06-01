@@ -49,6 +49,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ItemRenderer: {fileID: 384659938636211047}
+  itemName: Wind Blade
+  itemDesc: A very light sword
+  canDespawn: 0
+  canBeHeld: 1
+  itemAffectedByWorldGravity: 1
 --- !u!95 &3893653095322541110
 Animator:
   serializedVersion: 5

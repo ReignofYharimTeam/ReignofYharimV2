@@ -6,17 +6,6 @@ public class WMaidBodyPillow : ItemObject
 {
     public override string ID => "WMmaidBodyPillow";
     public override int maxStack => 100;
-    public override bool itemAffectedByWorldGravity => true;
-    public override string itemName => "test item";
-    public override string itemDesc => "idk lmao";
-    public override bool canDespawn => false;
-    public override bool canBeHeld => true;
-
-    public override void onCreation(ItemStack stack) { /* ... */}
-    public override void onDespawn(ItemStack stack) { /* ... */}
-    public override void onDropped(ItemStack stack) { /* ... */}
-    public override void onStateChanged(ItemStack stack, State newState) { /* ... */}
-    public override void OnUpdate(ItemStack stack) { /* ... */}
 
     public override void onUse(ItemStack stack, MouseButton button)
     {
@@ -28,8 +17,4 @@ public class WMaidBodyPillow : ItemObject
             Debug.Log("ayy right click lmaooooo");
         }
     }
-
-    public override void UpdateInHand(ItemStack stack) { /* ... */ }
-    public override void UpdateInInventory(ItemStack stack) { /* ... */ }
-    public override void UpdateOnGround(ItemStack stack) { /* ... */ }
 }
