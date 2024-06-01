@@ -2733,10 +2733,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   inventoryObject: {fileID: 1974827876}
+  ItemInfoScreen: {fileID: 2062068566}
   Hotbar: {fileID: 1025021117}
   SelectedHotbar: {fileID: 21300000, guid: d959b1c9426dea9449d6c29b01ecdafb, type: 3}
   RegularHotbar: {fileID: 21300000, guid: d5fa73dcaf7174148aa65e42fa7621d0, type: 3}
   itemCursor: {fileID: 1210922687}
+  ItemInfoDescription: {fileID: 1551168168}
+  ItemInfoTitle: {fileID: 960645776}
   inPlayerCursorItemObject: {fileID: 1921675649}
   lastClickedInventorySlot: -1
 --- !u!114 &1031343649
