@@ -87,6 +87,7 @@ public class PlayerUIManager : MonoBehaviour
                         inPlayerCursorItemObject.GetComponent<ItemStack>().ItemObject.onDropped(inPlayerCursorItemObject.GetComponent<ItemStack>());
                         inPlayerCursorItemObject.GetComponent<ItemStack>().changeStateToGround(PlayerScript.instance.transform.position, PlayerScript.instance.flipped ?
                             new Vector2(-ItemSystem.Instance.xSpeedForDroppingItem, 1) : new Vector2(ItemSystem.Instance.xSpeedForDroppingItem, ItemSystem.Instance.ySpeedForDroppingItem));
+                        ItemInfoScreen.SetActive(false);
                     }
                 }
                 inPlayerCursorItemObject = ItemSystem.Instance.emptyItemStack.GetComponent<ItemStack>();
@@ -104,6 +105,7 @@ public class PlayerUIManager : MonoBehaviour
                 inPlayerCursorItemObject.GetComponent<ItemStack>().changeStateToGround(PlayerScript.instance.transform.position, PlayerScript.instance.flipped ? 
                     new Vector2(-ItemSystem.Instance.xSpeedForDroppingItem, 1) : new Vector2(ItemSystem.Instance.xSpeedForDroppingItem, ItemSystem.Instance.ySpeedForDroppingItem));
                 inPlayerCursorItemObject = ItemSystem.Instance.emptyItemStack.GetComponent<ItemStack>();
+                ItemInfoScreen.SetActive(false);
             }
 
             if (!inPlayerCursorItemObject.EmptyItemStack)
