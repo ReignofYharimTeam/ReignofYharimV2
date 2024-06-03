@@ -29,6 +29,7 @@ public class ItemSlot : MonoBehaviour, IPointerClickHandler, IPointerEnterHandle
 
                 if (!PlayerUIManager.Instance.inPlayerCursorItemObject.EmptyItemStack)
                 {
+                    PlayerUIManager.Instance.ItemInfoScreen.SetActive(true);
                     PlayerUIManager.Instance.ItemInfoTitle.text = PlayerUIManager.Instance.inPlayerCursorItemObject.ItemObject.itemName;
                     PlayerUIManager.Instance.ItemInfoDescription.text = PlayerUIManager.Instance.inPlayerCursorItemObject.ItemObject.itemDesc;
                 }
@@ -36,10 +37,12 @@ public class ItemSlot : MonoBehaviour, IPointerClickHandler, IPointerEnterHandle
         } else if (eventData.button == PointerEventData.InputButton.Right)
         {
             if (itemStack.GetComponent<ItemStack>().EmptyItemStack) {
+                PlayerUIManager.Instance.ItemInfoScreen.SetActive(false);
                 PlayerUIManager.Instance.ItemInfoTitle.text = string.Empty;
                 PlayerUIManager.Instance.ItemInfoDescription.text = string.Empty;
             } else
             {
+                PlayerUIManager.Instance.ItemInfoScreen.SetActive(true);
                 PlayerUIManager.Instance.ItemInfoTitle.text = itemStack.GetComponent<ItemStack>().ItemObject.itemName;
                 PlayerUIManager.Instance.ItemInfoDescription.text = itemStack.GetComponent<ItemStack>().ItemObject.itemDesc;
             }
@@ -52,11 +55,13 @@ public class ItemSlot : MonoBehaviour, IPointerClickHandler, IPointerEnterHandle
         {
             if (!itemStack.GetComponent<ItemStack>().EmptyItemStack)
             {
+                PlayerUIManager.Instance.ItemInfoScreen.SetActive(true);
                 PlayerUIManager.Instance.ItemInfoTitle.text = itemStack.GetComponent<ItemStack>().ItemObject.itemName;
                 PlayerUIManager.Instance.ItemInfoDescription.text = itemStack.GetComponent<ItemStack>().ItemObject.itemDesc;
             }
             else
             {
+                PlayerUIManager.Instance.ItemInfoScreen.SetActive(false);
                 PlayerUIManager.Instance.ItemInfoTitle.text = string.Empty;
                 PlayerUIManager.Instance.ItemInfoDescription.text = string.Empty;
             }
@@ -67,6 +72,7 @@ public class ItemSlot : MonoBehaviour, IPointerClickHandler, IPointerEnterHandle
     {
         if (PlayerUIManager.Instance.inPlayerCursorItemObject.EmptyItemStack)
         {
+            PlayerUIManager.Instance.ItemInfoScreen.SetActive(false);
             PlayerUIManager.Instance.ItemInfoTitle.text = string.Empty;
             PlayerUIManager.Instance.ItemInfoDescription.text = string.Empty;
         }
