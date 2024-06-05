@@ -65,7 +65,7 @@ public class EventTrigger : MonoBehaviour
 
 	public virtual void TriggerStay() {}
 
-	public void Load(string scenetoload, bool disable=true)
+	public void Load(string scenetoload)
 	{
 		Debug.Log($"Loading {scenetoload}");
 		bool sceneloaded = false;
@@ -96,5 +96,52 @@ public class EventTrigger : MonoBehaviour
 				break;
 			}
 		}
+	}
+
+	public void ToggleScene(string scenetodisable, bool toggle)
+	{
+		Scene scenetotoggle = SceneManager.GetActiveScene(); // temp
+		for (int j = 0; j < SceneManager.sceneCount; j++)
+		{
+			Scene loadedScene = SceneManager.GetSceneAt(j);
+			if (loadedScene.name == scenetodisable)
+			{
+				scenetotoggle = loadedScene;
+				break;
+			}
+		}
+		foreach (GameObject evil in scenetotoggle.GetRootGameObjects())
+		{
+			if (toggle)
+			{
+				if (evil.tag != "Was Disabled")
+				{
+					evil.SetActive(true);
+				}
+			}
+			
+			else
+			{
+				if (!evil.activeSelf)
+				{
+					evil.tag = "Was Disabled";
+				}
+				else
+					evil.SetActive(false);
+			}
+		}
+	}
+
+	public bool SceneIsActive(string scenetocheck)
+	{
+		for (int j = 0; j < SceneManager.sceneCount; j++)
+		{
+			Scene loadedScene = SceneManager.GetSceneAt(j);
+			if (loadedScene.name == scenetocheck)
+			{
+				return true;
+			}
+		}
+		return false;
 	}
 }

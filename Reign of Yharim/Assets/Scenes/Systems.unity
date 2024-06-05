@@ -1091,7 +1091,7 @@ GameObject:
   - component: {fileID: 409229431}
   m_Layer: 7
   m_Name: JacobBryson
-  m_TagString: Player
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3169,7 +3169,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1344447843
 Transform:
   m_ObjectHideFlags: 0
@@ -5090,8 +5090,7 @@ MonoBehaviour:
   sceneToUnload:
     m_SceneAsset: {fileID: 102900000, guid: 428be188483f41a41b9c0f9db8e6617a, type: 3}
     m_SceneName: No Scene
-  fadeToBlack: 1
-  blackScreen: {fileID: 1344447844}
+  toggleScene: 1
   newPlayerPos: {x: 0, y: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
