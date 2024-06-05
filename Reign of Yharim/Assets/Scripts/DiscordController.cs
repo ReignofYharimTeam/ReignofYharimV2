@@ -3,14 +3,15 @@ using System.Collections.Generic;
 using UnityEngine;
 using Discord;
 
-public class DiscordController : MonoBehaviour {
-
+public class DiscordController : MonoBehaviour 
+{
+	public static DiscordController instance;
 	public Discord.Discord discord;
 	public string state, details;
 
 	void OnEnable() 
 	{
-		DontDestroyOnLoad(gameObject);
+		instance = this;
 		discord = new Discord.Discord(1206833634603044864, (int)Discord.CreateFlags.Default);
 		var activityManager = discord.GetActivityManager();
 		var activity = new Discord.Activity

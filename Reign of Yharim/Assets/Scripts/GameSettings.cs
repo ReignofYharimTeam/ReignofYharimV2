@@ -16,12 +16,13 @@ public class GameSettings : MonoBehaviour
 	[Range(0, 1)]
 	public float SFXVolume = 1;
 
-	private void Awake()
+	void Awake()
 	{
 		if (instance != null)
 		{
 			Debug.LogError($"Found more than one {this.name} script loaded");
 		}
 		instance = this;
+		gameObject.AddComponent<DiscordController>();
 	}
 }

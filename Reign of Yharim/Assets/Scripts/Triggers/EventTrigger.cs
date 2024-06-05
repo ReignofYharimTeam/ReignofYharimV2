@@ -65,7 +65,7 @@ public class EventTrigger : MonoBehaviour
 
 	public virtual void TriggerStay() {}
 
-	public void Load(string scenetoload)
+	public void Load(string scenetoload, bool disable=true)
 	{
 		Debug.Log($"Loading {scenetoload}");
 		bool sceneloaded = false;
