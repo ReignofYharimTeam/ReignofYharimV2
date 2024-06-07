@@ -1,7 +1,9 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class ItemStack : MonoBehaviour
 {
@@ -14,7 +16,7 @@ public class ItemStack : MonoBehaviour
     public ItemObject ItemObject { get; private set; }
     public uint itemStackValue;
     public ItemStackState state { get; private set; }
-
+    public bool dropDebounce = false;
 
     public enum ItemStackState
     {
@@ -25,7 +27,7 @@ public class ItemStack : MonoBehaviour
 
     public static GameObject createItemStack(GameObject itemPrefab, uint signedValue, Vector2 pos, Vector2 vel)
     {
-        GameObject newStack = Instantiate(ItemManager.emptyItemStack);
+        GameObject newStack = Instantiate(ItemSystem.Instance.emptyItemStack);
         ItemStack itemStack = newStack.GetComponent<ItemStack>();
 
         itemStack.EmptyItemStack = false;
@@ -33,7 +35,7 @@ public class ItemStack : MonoBehaviour
         itemStack.ItemObjectPrefab = itemPrefab;
         itemStack.itemStackValue = signedValue;
         itemStack.ItemObject = itemStack.ItemObjectPrefab.GetComponent<ItemObject>();
-        itemStack.ItemObject.onCreation();
+        itemStack.ItemObject.onCreation(itemStack);
 
         itemStack.Renderer.transform.localScale = itemStack.ItemObject.ItemRenderer.transform.lossyScale;
         itemStack.Renderer.transform.position = itemStack.ItemObject.ItemRenderer.transform.position;
@@ -60,7 +62,7 @@ public class ItemStack : MonoBehaviour
     {
         if (!EmptyItemStack)
         {
-            ItemObject.OnUpdate();
+            ItemObject.OnUpdate(this);
             switch (state)
             {
                 case ItemStackState.Inventory:
@@ -84,47 +86,64 @@ public class ItemStack : MonoBehaviour
             RB.velocity = new Vector2(RB.velocity.x, Mathf.MoveTowards(RB.velocity.y, 0, 0.25f));
         RB.velocity = new Vector2(Mathf.MoveTowards(RB.velocity.x, 0, 0.25f), RB.velocity.y);
         
-        if (Physics2D.OverlapBox(Collider.transform.position, Collider.size, 0, LayerMask.GetMask("Player")))
+        if (Physics2D.OverlapBox(Collider.transform.position, Collider.size, 0, LayerMask.GetMask("Player")) && !dropDebounce)
         {
             changeStateToInventory();
         }
 
-        ItemObject.UpdateOnGround();
+        ItemObject.UpdateOnGround(this);
     }
 
     private void UpdateInHand()
     {
-        ItemObject.UpdateInHand();
+        ItemObject.UpdateInHand(this);
     }
 
     private void UpdateInInventory()
     {
-        ItemObject.UpdateInInventory();
+        ItemObject.UpdateInInventory(this);
     }
 
     public void changeStateToGround(Vector2 position, Vector2 vel)
     {
+        StartCoroutine(waitForItemPickupDebounce());
         Collider.enabled = true;
         Renderer.enabled = true;
         state = ItemStackState.Ground;
         RB.velocity = vel;
-        transform.position = position;
-        this.gameObject.transform.SetParent(ItemSystem.Instance.WorldItems.transform, true);
-        ItemObject.onStateChanged(State.OnGround);
+        transform.localPosition = position;
+        Debug.Log(BiomeSystem.instance.currentScene.SceneName);
+        if (BiomeSystem.instance.currentScene != null)
+        {
+            this.transform.parent = null;
+            SceneManager.MoveGameObjectToScene(this.gameObject, SceneManager.GetSceneByName(BiomeSystem.instance.currentScene.SceneName));
+        } else
+        {
+            Debug.LogWarning("No scene found in biomeTriggerScene, setting item parent to system scene");
+            this.transform.parent = null;
+            this.gameObject.transform.SetParent(ItemSystem.Instance.WorldItems.transform, true);
+        }
+        ItemObject.onStateChanged(this, State.OnGround);
+    }
+
+    private IEnumerator waitForItemPickupDebounce()
+    {
+        yield return new WaitForSeconds(ItemSystem.Instance.pickupDebounceTime);
+        dropDebounce = false;
     }
 
     public ItemObject changeStateToHand()
     {
         PlayerUIManager.setHand(Instantiate(ItemObjectPrefab));
         state = ItemStackState.Hand;
-        ItemObject.onStateChanged(State.InHand);
+        ItemObject.onStateChanged(this, State.InHand);
         return ItemObject;
     }
 
     public void changeStateToInventoryFromHand()
     {
         state = ItemStackState.Inventory;
-        ItemObject.onStateChanged(State.InInventory);
+        ItemObject.onStateChanged(this, State.InInventory);
     }
 
     public bool changeStateToInventory(int inventoryPos = -1)
@@ -137,14 +156,22 @@ public class ItemStack : MonoBehaviour
 
                 if (stack.EmptyItemStack) continue;
 
-                Debug.Log(PlayerUIManager.Slots);
-                Debug.Log(slot.name);
                 if (stack.ItemObject.ID == ItemObject.ID && stack.itemStackValue < ItemObject.maxStack)
                 {
-                    stack.itemStackValue++;
-                    stack.ItemObject.onStateChanged(State.InInventory);
-                    Destroy(this.gameObject);
-                    return true;
+                    do
+                    {
+                        stack.itemStackValue++;
+                        itemStackValue--;
+                    }
+                    while (stack.itemStackValue < ItemObject.maxStack && itemStackValue > 0);
+
+                    stack.ItemObject.onStateChanged(this, State.InInventory);
+
+                    if (itemStackValue == 0)
+                    {
+                        Destroy(this.gameObject);
+                        return true;
+                    }
                 }
             }
 
@@ -158,7 +185,7 @@ public class ItemStack : MonoBehaviour
                     Collider.enabled = false;
                     Renderer.enabled = false;
                     this.gameObject.transform.SetParent(ItemSystem.Instance.InventoryObject.transform);
-                    ItemObject.onStateChanged(State.InInventory);
+                    ItemObject.onStateChanged(this, State.InInventory);
 
                     if (slot.InventorySlotNum == PlayerUIManager.selectedHand) changeStateToHand();
                     return true;
@@ -177,14 +204,14 @@ public class ItemStack : MonoBehaviour
                 state = ItemStackState.Inventory;
                 slot.itemStack = this.gameObject;
                 this.gameObject.transform.SetParent(ItemSystem.Instance.InventoryObject.transform);
-                ItemObject.onStateChanged(State.InInventory);
+                ItemObject.onStateChanged(this, State.InInventory);
 
                 if (slot.InventorySlotNum == PlayerUIManager.selectedHand) changeStateToHand();
                 return true;
             } else if (stack.ItemObject.ID == this.ItemObject.ID && stack.itemStackValue < ItemObject.maxStack)
             {
                 stack.itemStackValue++;
-                stack.ItemObject.onStateChanged(State.InInventory);
+                stack.ItemObject.onStateChanged(this, State.InInventory);
                 Destroy(this.gameObject);
                 return true;
             }

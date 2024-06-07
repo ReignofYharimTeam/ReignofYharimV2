@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
+using UnityEngine.SceneManagement;
 using FMODUnity;
 using FMOD.Studio;
 
@@ -19,10 +20,11 @@ public class BiomeSystem : MonoBehaviour
 {
 	public static BiomeSystem instance;
 	public string currentBiome, prevBiome;
-	public const int strife1 = 270, strife2 = 450, strife3 = 720, strife4 = 990;
+	public const float strife1 = 270, strife2 = 442.2f, strife3 = 697f, strife4 = 955.7f;
 	public BiomeData[] biomeDatas;
 	public BiomeData currentBiomeData;
 	public bool inMusicTrigger;
+	public SceneField currentScene;
 	
 	public BiomeData GetData(string name)
 	{
@@ -61,15 +63,15 @@ public class BiomeSystem : MonoBehaviour
 		if (currentBiomeData.dayTheme.ToString() == FMODEvents.instance.FullDay.ToString() && day && !inMusicTrigger)
 		{
 			var eventref = FMODEvents.instance.FullDay; // the eventref to use
-			if (count >= strife1 && count < strife2)
+			if (count > strife1 && count <= strife2)
 			{
 				eventref = FMODEvents.instance.Day1;
 			}
-			else if (count >= strife2 && count < strife3)
+			else if (count > strife2 && count <= strife3)
 			{
 				eventref = FMODEvents.instance.Day2;
 			}
-			else if (count >= strife3 && count < strife4)
+			else if (count > strife3 && count <= strife4)
 			{
 				eventref = FMODEvents.instance.Day3;
 			}

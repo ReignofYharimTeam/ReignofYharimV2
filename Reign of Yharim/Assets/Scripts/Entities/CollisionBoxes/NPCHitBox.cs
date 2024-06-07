@@ -10,8 +10,8 @@ public class NPCHitBox : MonoBehaviour //box that recieves damage
 
     }
 
-    public void Damage(float damage)
+    public void Damage(float damage, float xKB, float yKB, float yKBUp)
     {
-        npcClass.damage(damage);
+        npcClass.damage(damage, xKB, yKB, yKBUp);
     }
 }

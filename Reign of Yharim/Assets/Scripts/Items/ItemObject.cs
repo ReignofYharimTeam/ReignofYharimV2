@@ -10,25 +10,22 @@ public abstract class ItemObject : MonoBehaviour
 {
     [SerializeField] public SpriteRenderer ItemRenderer;
 
-    public abstract int maxStack { get; }
-    public abstract bool itemAffectedByWorldGravity { get; }
-    public abstract bool WorldItemCanGoThroughBlocks { get; }
-    public abstract float pngScaleInInventory { get; }
-    public abstract float pngScaleOnGround { get; }
-    public abstract string itemName { get; }
-    public abstract string itemDesc { get; }
-    public abstract bool canDespawn { get; }
-    public abstract bool canBeHeld { get; }
+    public string itemName;
+    [TextAreaAttribute] public string itemDesc;
+    public bool canDespawn;
+    public bool canBeHeld;
+    public bool itemAffectedByWorldGravity;
 
     public abstract string ID { get; }
+    public abstract int maxStack { get; }
 
-    public abstract void onDropped();
-    public abstract void onDespawn();
-    public abstract void OnUpdate();
-    public abstract void onUse(MouseButton button);
-    public abstract void UpdateInInventory();
-    public abstract void UpdateInHand();
-    public abstract void UpdateOnGround();
-    public abstract void onStateChanged(State newState);
-    public abstract void onCreation();
+    public virtual void onDropped(ItemStack stack) { }
+    public virtual void onDespawn(ItemStack stack) { }
+    public virtual void OnUpdate(ItemStack stack) { }
+    public virtual void onUse(ItemStack stack, MouseButton button) { }
+    public virtual void UpdateInInventory(ItemStack stack) { }
+    public virtual void UpdateInHand(ItemStack stack) { }
+    public virtual void UpdateOnGround(ItemStack stack) { }
+    public virtual void onStateChanged(ItemStack stack, State newState) { }
+    public virtual void onCreation(ItemStack stack) { }
 }

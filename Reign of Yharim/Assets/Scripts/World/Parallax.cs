@@ -7,10 +7,11 @@ public class Parallax : MonoBehaviour
     //private float length; 
     private Vector2 startPos;
     [SerializeField] private Vector2 parallax;
+    [SerializeField] private GameObject firstObject;
 
     private void Start()
     {
-        startPos = transform.position;
+        startPos = firstObject.transform.position;
         //length = GetComponent<SpriteRenderer>().bounds.size.x;
     }
 
