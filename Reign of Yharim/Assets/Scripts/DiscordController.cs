@@ -12,7 +12,7 @@ public class DiscordController : MonoBehaviour
 	void OnEnable() 
 	{
 		instance = this;
-		discord = new Discord.Discord(1206833634603044864, (int)Discord.CreateFlags.Default);
+		discord = new Discord.Discord(1206833634603044864, (int)Discord.CreateFlags.NoRequireDiscord);
 		var activityManager = discord.GetActivityManager();
 		var activity = new Discord.Activity
 		{
