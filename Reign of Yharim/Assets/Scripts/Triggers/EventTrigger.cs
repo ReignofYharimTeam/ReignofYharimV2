@@ -59,6 +59,8 @@ public class SceneFieldPropertyDrawer : PropertyDrawer
 
 public class EventTrigger : MonoBehaviour
 {
+	public static bool devDebugMode = true; // must be changed in the editor
+
 	public virtual void TriggerEnter() {}
 
 	public virtual void TriggerExit() {}

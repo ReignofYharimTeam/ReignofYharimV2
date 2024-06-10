@@ -6,11 +6,12 @@ using UnityEngine.Serialization;
 using UnityEngine.SceneManagement;
 using FMODUnity;
 using FMOD.Studio;
+using Discord;
 
 [System.Serializable]
 public class BiomeData
 {
-	public string biomeName;
+	public string biomeName, biomeDisplayName;
 	public Gradient dayBg, nightBg;
 	public EventReference dayTheme, nightTheme;
 	public bool showSun = true;
@@ -56,6 +57,30 @@ public class BiomeSystem : MonoBehaviour
 		if (currentBiome != prevBiome)
 		{	
 			currentBiomeData = GetData(currentBiome);
+			var activityManager = DiscordController.discord.GetActivityManager();
+			var activity = new Discord.Activity {};
+			if (!EventTrigger.devDebugMode)
+				activity = new Discord.Activity
+				{
+					Details = $"You have been a Calamity to my reign",
+					State = $"In the {currentBiomeData.biomeDisplayName}",
+					Assets = new Discord.ActivityAssets { LargeImage = "logo" }
+				};
+			else
+				activity = new Discord.Activity
+				{
+					Details = $"Debug mode",
+					State = $"Debugging {currentBiome}",
+					Assets = new Discord.ActivityAssets { LargeImage = "debug", SmallImage = "logocircle", SmallText = "Debugging"}
+				};
+			activityManager.UpdateActivity(activity, (res) =>
+			{
+				if (res == Discord.Result.Ok)
+				{
+					Debug.Log($"Discord Status Updated, Debug mode {EventTrigger.devDebugMode}");
+				}
+			});
+			prevBiome = currentBiome;
 		}
 		float count = WorldTime.instance.count;
 		bool day = WorldTime.instance.day;

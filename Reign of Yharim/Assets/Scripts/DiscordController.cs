@@ -5,20 +5,27 @@ using Discord;
 
 public class DiscordController : MonoBehaviour 
 {
-	public static DiscordController instance;
-	public Discord.Discord discord;
-	public string state, details;
+	public static Discord.Discord discord;
 
 	void OnEnable() 
 	{
-		instance = this;
-		discord = new Discord.Discord(1206833634603044864, (int)Discord.CreateFlags.Default);
+		discord = new Discord.Discord(1206833634603044864, (int)Discord.CreateFlags.NoRequireDiscord);
 		var activityManager = discord.GetActivityManager();
-		var activity = new Discord.Activity
-		{
-			State = state,
-			Details = details
-		};
+		var activity = new Discord.Activity {};
+		if (!EventTrigger.devDebugMode)
+			activity = new Discord.Activity
+			{
+				Details = $"You have been a Calamity to my reign",
+				State = $"In the game",
+				Assets = new Discord.ActivityAssets { LargeImage = "logo" }
+			};
+		else
+			activity = new Discord.Activity
+			{
+				Details = $"Debug mode",
+				State = $"Debugging game",
+				Assets = new Discord.ActivityAssets { LargeImage = "debug", SmallImage = "logocircle", SmallText = "Debugging"}
+			};
 		activityManager.UpdateActivity(activity, (res) =>
 		{
 			if (res == Discord.Result.Ok)

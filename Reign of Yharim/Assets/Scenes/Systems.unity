@@ -486,6 +486,7 @@ MonoBehaviour:
   prevBiome: 
   biomeDatas:
   - biomeName: Forest
+    biomeDisplayName: Plains
     dayBg:
       serializedVersion: 2
       key0: {r: 0.027340692, g: 0.0586889, b: 0.11320752, a: 1}
@@ -562,6 +563,7 @@ MonoBehaviour:
       Path: event:/Music/Biomes/LazeoftheSky
     showSun: 1
   - biomeName: Tundra
+    biomeDisplayName: Tundra
     dayBg:
       serializedVersion: 2
       key0: {r: 0.13529412, g: 0.22369623, b: 0.38002223, a: 1}
@@ -638,6 +640,7 @@ MonoBehaviour:
       Path: event:/Music/Biomes/FrozenOver
     showSun: 1
   - biomeName: Underground1
+    biomeDisplayName: Underground
     dayBg:
       serializedVersion: 2
       key0: {r: 0, g: 0, b: 0, a: 1}
@@ -715,6 +718,7 @@ MonoBehaviour:
     showSun: 0
   currentBiomeData:
     biomeName: Forest
+    biomeDisplayName: 
     dayBg:
       serializedVersion: 2
       key0: {r: 0.13529412, g: 0.22369623, b: 0.38002223, a: 1}
@@ -5049,7 +5053,6 @@ GameObject:
   m_Component:
   - component: {fileID: 6978448836900969151}
   - component: {fileID: 1865077192}
-  - component: {fileID: 6978448836900969152}
   m_Layer: 0
   m_Name: Default Trigger
   m_TagString: Untagged
@@ -5072,26 +5075,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6978448836900969152
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6645631489415379986}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b4cceadf8c0083f45b49aaffdba59b13, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  sceneToLoad:
-    m_SceneAsset: {fileID: 102900000, guid: 428be188483f41a41b9c0f9db8e6617a, type: 3}
-    m_SceneName: No Scene
-  sceneToUnload:
-    m_SceneAsset: {fileID: 102900000, guid: 428be188483f41a41b9c0f9db8e6617a, type: 3}
-    m_SceneName: No Scene
-  toggleScene: 1
-  newPlayerPos: {x: 0, y: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

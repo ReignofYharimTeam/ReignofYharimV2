@@ -146,7 +146,7 @@ public abstract class NPC : MonoBehaviour, IEntity
 
     public abstract void AI(float DeltaTime);
 
-    private void Start()
+    private void OnEnable()
     {
         AIStart();
         Player = GameObject.Find("JacobBryson");
