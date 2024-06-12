@@ -708,7 +708,7 @@ MonoBehaviour:
       spriteIndex: 0
       corner: 1
       m_CornerMode: 1
-  m_SpriteShape: {fileID: 11400000, guid: a8939c373b3c08c428eb6e02567ba807, type: 2}
+  m_SpriteShape: {fileID: 11400000, guid: f24cddf7c09a6442abbce710a6fd7397, type: 2}
   m_FillPixelPerUnit: 256
   m_StretchTiling: 1
   m_SplineDetail: 16
@@ -24709,7 +24709,7 @@ MonoBehaviour:
       spriteIndex: 0
       corner: 1
       m_CornerMode: 1
-  m_SpriteShape: {fileID: 11400000, guid: a8939c373b3c08c428eb6e02567ba807, type: 2}
+  m_SpriteShape: {fileID: 11400000, guid: f24cddf7c09a6442abbce710a6fd7397, type: 2}
   m_FillPixelPerUnit: 256
   m_StretchTiling: 1
   m_SplineDetail: 16
@@ -24900,8 +24900,7 @@ MonoBehaviour:
   sceneToUnload:
     m_SceneAsset: {fileID: 102900000, guid: a1c26769caf1d264888e4f8af60dd6d2, type: 3}
     m_SceneName: Forest_Spawn Plains
-  fadeToBlack: 1
-  blackScreen: {fileID: 0}
+  toggleScene: 1
   newPlayerPos: {x: 94, y: 33.39}
 --- !u!114 &838356366
 MonoBehaviour:
@@ -24921,8 +24920,7 @@ MonoBehaviour:
   sceneToUnload:
     m_SceneAsset: {fileID: 102900000, guid: a1c26769caf1d264888e4f8af60dd6d2, type: 3}
     m_SceneName: Forest_Spawn Plains
-  fadeToBlack: 1
-  blackScreen: {fileID: 0}
+  toggleScene: 1
   newPlayerPos: {x: -231.56, y: 30.5}
 --- !u!1 &890532044
 GameObject:
@@ -57537,8 +57535,7 @@ MonoBehaviour:
   sceneToUnload:
     m_SceneAsset: {fileID: 102900000, guid: a1c26769caf1d264888e4f8af60dd6d2, type: 3}
     m_SceneName: Forest_Spawn Plains
-  fadeToBlack: 1
-  blackScreen: {fileID: 0}
+  toggleScene: 1
   newPlayerPos: {x: 105.2, y: 33.39}
 --- !u!1 &1419639739
 GameObject:
@@ -57640,8 +57637,7 @@ MonoBehaviour:
   sceneToUnload:
     m_SceneAsset: {fileID: 102900000, guid: a1c26769caf1d264888e4f8af60dd6d2, type: 3}
     m_SceneName: Forest_Spawn Plains
-  fadeToBlack: 1
-  blackScreen: {fileID: 0}
+  toggleScene: 1
   newPlayerPos: {x: -221.1, y: 30.5}
 --- !u!1 &1505347615
 GameObject:
@@ -58104,7 +58100,7 @@ MonoBehaviour:
       spriteIndex: 0
       corner: 1
       m_CornerMode: 1
-  m_SpriteShape: {fileID: 11400000, guid: a8939c373b3c08c428eb6e02567ba807, type: 2}
+  m_SpriteShape: {fileID: 11400000, guid: f24cddf7c09a6442abbce710a6fd7397, type: 2}
   m_FillPixelPerUnit: 256
   m_StretchTiling: 1
   m_SplineDetail: 16
@@ -58252,8 +58248,7 @@ MonoBehaviour:
   sceneToUnload:
     m_SceneAsset: {fileID: 102900000, guid: a1c26769caf1d264888e4f8af60dd6d2, type: 3}
     m_SceneName: Forest_Spawn Plains
-  fadeToBlack: 1
-  blackScreen: {fileID: 0}
+  toggleScene: 1
   newPlayerPos: {x: 19.9, y: 7.4}
 --- !u!1 &1692574738
 GameObject:
@@ -622118,8 +622113,7 @@ MonoBehaviour:
   sceneToUnload:
     m_SceneAsset: {fileID: 102900000, guid: a1c26769caf1d264888e4f8af60dd6d2, type: 3}
     m_SceneName: Forest_Spawn Plains
-  fadeToBlack: 1
-  blackScreen: {fileID: 0}
+  toggleScene: 1
   newPlayerPos: {x: -134, y: 11.4}
 --- !u!1 &1707655540
 GameObject:
@@ -623106,7 +623100,7 @@ MonoBehaviour:
       spriteIndex: 0
       corner: 1
       m_CornerMode: 1
-  m_SpriteShape: {fileID: 11400000, guid: a8939c373b3c08c428eb6e02567ba807, type: 2}
+  m_SpriteShape: {fileID: 11400000, guid: f24cddf7c09a6442abbce710a6fd7397, type: 2}
   m_FillPixelPerUnit: 12
   m_StretchTiling: 1
   m_SplineDetail: 16
@@ -623249,8 +623243,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: -104.461975, y: 39.499302, z: 0}
-    m_Extent: {x: 1070.8943, y: 51.8941, z: 0}
+    m_Center: {x: -104.47232, y: 39.50295, z: 0}
+    m_Extent: {x: 1070.8934, y: 51.893948, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0
@@ -623817,8 +623811,7 @@ MonoBehaviour:
   sceneToUnload:
     m_SceneAsset: {fileID: 102900000, guid: 428be188483f41a41b9c0f9db8e6617a, type: 3}
     m_SceneName: No Scene
-  fadeToBlack: 1
-  blackScreen: {fileID: 0}
+  toggleScene: 1
   newPlayerPos: {x: 0, y: 0}
 --- !u!1 &2009189579
 GameObject:
@@ -624062,8 +624055,7 @@ MonoBehaviour:
   sceneToUnload:
     m_SceneAsset: {fileID: 102900000, guid: a1c26769caf1d264888e4f8af60dd6d2, type: 3}
     m_SceneName: Forest_Spawn Plains
-  fadeToBlack: 1
-  blackScreen: {fileID: 0}
+  toggleScene: 1
   newPlayerPos: {x: -156.2, y: 11.4}
 --- !u!1 &2139114425
 GameObject:
@@ -624346,7 +624338,7 @@ MonoBehaviour:
       spriteIndex: 0
       corner: 1
       m_CornerMode: 1
-  m_SpriteShape: {fileID: 11400000, guid: a8939c373b3c08c428eb6e02567ba807, type: 2}
+  m_SpriteShape: {fileID: 11400000, guid: f24cddf7c09a6442abbce710a6fd7397, type: 2}
   m_FillPixelPerUnit: 256
   m_StretchTiling: 1
   m_SplineDetail: 16
