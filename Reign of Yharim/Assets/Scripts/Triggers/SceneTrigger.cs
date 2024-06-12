@@ -13,28 +13,36 @@ using FMOD.Studio;
 public class SceneTrigger : EventTrigger
 {
 	public SceneField sceneToLoad, sceneToUnload;
-	public bool toggleScene = true;
+	public bool toggleScene = true, blackFade = true;
 	public Vector2 newPlayerPos;
 
 	public override void TriggerEnter()
 	{
-		if (toggleScene && SceneIsActive(sceneToUnload.SceneName))
+		if (blackFade)
 		{
-			ToggleScene(sceneToUnload.SceneName, false);
+			BlackScreen.instance.currentAccessingScript = this;
+			BlackScreen.instance.doing = true;
 		}
-		else if (sceneToUnload.SceneName != "No Scene")
-			Unload(sceneToUnload.SceneName);
-
-		if (toggleScene && SceneIsActive(sceneToLoad.SceneName))
+		if (!blackFade)
 		{
-			ToggleScene(sceneToLoad.SceneName, true);
-		}
-		else if (sceneToLoad.SceneName != "No Scene")
-			Load(sceneToLoad.SceneName);
+			if (toggleScene && SceneIsActive(sceneToUnload.SceneName))
+			{
+				ToggleScene(sceneToUnload.SceneName, false);
+			}
+			else if (sceneToUnload.SceneName != "No Scene")
+				Unload(sceneToUnload.SceneName);
 
-		if (newPlayerPos != new Vector2(0, 0))
-		{
-			PlayerScript.instance.gameObject.transform.position = newPlayerPos;
+			if (toggleScene && SceneIsActive(sceneToLoad.SceneName))
+			{
+				ToggleScene(sceneToLoad.SceneName, true);
+			}
+			else if (sceneToLoad.SceneName != "No Scene")
+				Load(sceneToLoad.SceneName);
+
+			if (newPlayerPos != new Vector2(0, 0))
+			{
+				PlayerScript.instance.gameObject.transform.position = newPlayerPos;
+			}
 		}
 		BiomeSystem.instance.currentScene = sceneToLoad;
 	}	

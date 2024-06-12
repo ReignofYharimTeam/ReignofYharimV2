@@ -24,7 +24,7 @@ public class DiscordController : MonoBehaviour
 			{
 				Details = $"Debug mode",
 				State = $"Debugging game",
-				Assets = new Discord.ActivityAssets { LargeImage = "debug", SmallImage = "logocircle", SmallText = "Debugging"}
+				Assets = new Discord.ActivityAssets { LargeImage = "debug", SmallImage = "logocircle" }
 			};
 		activityManager.UpdateActivity(activity, (res) =>
 		{

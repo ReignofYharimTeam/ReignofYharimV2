@@ -55,7 +55,8 @@ public class BiomeSystem : MonoBehaviour
 	void FixedUpdate()
 	{
 		if (currentBiome != prevBiome)
-		{	
+		{
+			prevBiome = currentBiome;
 			currentBiomeData = GetData(currentBiome);
 			var activityManager = DiscordController.discord.GetActivityManager();
 			var activity = new Discord.Activity {};
@@ -71,7 +72,7 @@ public class BiomeSystem : MonoBehaviour
 				{
 					Details = $"Debug mode",
 					State = $"Debugging {currentBiome}",
-					Assets = new Discord.ActivityAssets { LargeImage = "debug", SmallImage = "logocircle", SmallText = "Debugging"}
+					Assets = new Discord.ActivityAssets { LargeImage = "debug", SmallImage = "logocircle" }
 				};
 			activityManager.UpdateActivity(activity, (res) =>
 			{
@@ -80,7 +81,6 @@ public class BiomeSystem : MonoBehaviour
 					Debug.Log($"Discord Status Updated, Debug mode {EventTrigger.devDebugMode}");
 				}
 			});
-			prevBiome = currentBiome;
 		}
 		float count = WorldTime.instance.count;
 		bool day = WorldTime.instance.day;
