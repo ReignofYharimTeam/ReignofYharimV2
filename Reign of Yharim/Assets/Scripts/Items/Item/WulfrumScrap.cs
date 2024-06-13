@@ -11,7 +11,7 @@ public class WulfrumScrap : ItemObject
     {
         itemAffectedByWorldGravity = true;
         itemName = "Wulfrum Scrap";
-        itemName = "the creation of john";
+        itemDesc = "the creation of john";
         canDespawn = false;
     }
 
