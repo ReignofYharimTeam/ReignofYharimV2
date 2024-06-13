@@ -13,7 +13,7 @@ using FMOD.Studio;
 public class SceneTrigger : EventTrigger
 {
 	public SceneField sceneToLoad, sceneToUnload;
-	public bool toggleScene = true, blackFade = true;
+	public bool toggleScene = true, blackFade = true, purgeDisabled = false;
 	public Vector2 newPlayerPos;
 	public float triggerCooldown = 2;
 	public static float lastcount;
@@ -23,6 +23,8 @@ public class SceneTrigger : EventTrigger
 		if ((WorldTime.instance.count-lastcount) >= triggerCooldown)
 		{
 			lastcount = WorldTime.instance.count;
+			if (purgeDisabled)
+				PurgeDisabled();
 			if (blackFade)
 			{
 				BlackScreen.instance.currentAccessingScript = this;

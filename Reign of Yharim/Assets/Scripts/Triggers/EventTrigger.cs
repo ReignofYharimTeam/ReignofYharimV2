@@ -119,6 +119,11 @@ public class EventTrigger : MonoBehaviour
 				if (evil.tag != "Was Disabled")
 				{
 					evil.SetActive(true);
+					evil.tag = "Untagged";
+				}
+				else
+				{
+					evil.tag = "Untagged";
 				}
 			}
 			
@@ -129,7 +134,10 @@ public class EventTrigger : MonoBehaviour
 					evil.tag = "Was Disabled";
 				}
 				else
+				{
+					evil.tag = "Disabled Scene";
 					evil.SetActive(false);
+				}
 			}
 		}
 	}
@@ -145,5 +153,29 @@ public class EventTrigger : MonoBehaviour
 			}
 		}
 		return false;
+	}
+
+	public bool SceneIsDisabled(Scene scene)
+	{
+		foreach (GameObject evil in scene.GetRootGameObjects())
+		{
+			if ((!evil.activeSelf) && (evil.tag == "Disabled Scene" || evil.tag == "Was Disabled"))
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
+	public void PurgeDisabled()
+	{
+		for (int j = 0; j < SceneManager.sceneCount; j++)
+		{
+			Scene loadedScene = SceneManager.GetSceneAt(j);
+			if (SceneIsDisabled(loadedScene))
+			{
+				Unload(loadedScene.name);
+			}
+		}
 	}
 }
