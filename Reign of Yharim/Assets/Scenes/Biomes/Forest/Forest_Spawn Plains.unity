@@ -25018,7 +25018,7 @@ GameObject:
   - component: {fileID: 900835834}
   - component: {fileID: 900835833}
   - component: {fileID: 900835836}
-  m_Layer: 0
+  m_Layer: 15
   m_Name: Layer cool
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -623353,8 +623353,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: -104.466156, y: 39.499603, z: 0}
-    m_Extent: {x: 1070.8995, y: 51.8993, z: 0}
+    m_Center: {x: -104.46805, y: 39.5037, z: 0}
+    m_Extent: {x: 1070.8921, y: 51.888496, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0
