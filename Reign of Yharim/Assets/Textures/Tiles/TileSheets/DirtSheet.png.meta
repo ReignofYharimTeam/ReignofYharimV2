@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: e578948d7298c824294ce855ac45303b
+guid: 8009d099e01882e499efe1ed3d9c2052
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -72,7 +72,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -110,7 +110,133 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: DirtSheetNew_0
+      name: DirtSheet_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 73
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00428f370567ad642993e0db022bdb99
+      internalID: 684015290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DirtSheet_1
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 73
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b160a00007fe49d4d96804124bd4fd06
+      internalID: 927341394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DirtSheet_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 64
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb7c37d4ed64f634d82a682d22eff47a
+      internalID: -1507832781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DirtSheet_3
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 64
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe3b5d1fb4cf50942927fdd58c66e65a
+      internalID: 153668442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DirtSheet_4
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 64
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53237c2190f66b642a7d6b4b3407ffbf
+      internalID: -1264787599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DirtSheet_5
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 64
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 996c7d53d7406fd4b968f475642ff05c
+      internalID: 1953044641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DirtSheet_6
       rect:
         serializedVersion: 2
         x: 1
@@ -124,14 +250,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f39248e711bfcce49b59d63c3eaab927
-      internalID: -462429500
+      spriteID: e2c9586d16690d345b42129593b07aba
+      internalID: 984381663
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DirtSheetNew_1
+      name: DirtSheet_7
       rect:
         serializedVersion: 2
         x: 10
@@ -145,14 +271,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b10ca16f9e3f9bf4389c994e9098d629
-      internalID: -596946032
+      spriteID: 926b1d20747a0154f9e5d0bf7d1ac383
+      internalID: 709486310
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DirtSheetNew_2
+      name: DirtSheet_8
       rect:
         serializedVersion: 2
         x: 19
@@ -166,14 +292,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ec9f42fe92e12c545bf8d35bb0d0e786
-      internalID: -701158491
+      spriteID: e2148b7e4f3dafb4dad66b60826b1104
+      internalID: -2044354813
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DirtSheetNew_3
+      name: DirtSheet_9
       rect:
         serializedVersion: 2
         x: 28
@@ -187,14 +313,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 18383ee54d20b264d947bf3e42c74273
-      internalID: 478548508
+      spriteID: 9ea814a805dc7b04594f480cef294412
+      internalID: -1378869830
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DirtSheetNew_4
+      name: DirtSheet_10
       rect:
         serializedVersion: 2
         x: 37
@@ -208,14 +334,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ea62ca22b6fe646488f90550b52514c5
-      internalID: 138759302
+      spriteID: 975c7bbffbaf97f46bbc9462dca1f42d
+      internalID: -938434471
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DirtSheetNew_5
+      name: DirtSheet_11
       rect:
         serializedVersion: 2
         x: 46
@@ -229,14 +355,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b30bdeb5d385efa4caeb3c950210bae1
-      internalID: 1716389214
+      spriteID: 8141b3766b440114fb10c9dc04ca4043
+      internalID: -548551627
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DirtSheetNew_6
+      name: DirtSheet_12
       rect:
         serializedVersion: 2
         x: 1
@@ -250,14 +376,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f62a780399693374cab34bc0ebb8e53f
-      internalID: 1139952888
+      spriteID: df782fc95552ca24797be290c22979db
+      internalID: -1216041437
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DirtSheetNew_7
+      name: DirtSheet_13
       rect:
         serializedVersion: 2
         x: 10
@@ -271,14 +397,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0071191abe7fc94418abb758052e6a5e
-      internalID: 1836140870
+      spriteID: 133e4a326eb085242a9b50f6d59f7a77
+      internalID: -1028254332
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DirtSheetNew_8
+      name: DirtSheet_14
       rect:
         serializedVersion: 2
         x: 19
@@ -292,14 +418,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5e6a6dfd9b619ba40b831365ec3ea1a6
-      internalID: -30453338
+      spriteID: f5ce004d18a73104eb6292039d84189a
+      internalID: -1064654883
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DirtSheetNew_9
+      name: DirtSheet_15
       rect:
         serializedVersion: 2
         x: 28
@@ -313,14 +439,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6ac73c5197e559448927472fed00b389
-      internalID: -1896278071
+      spriteID: 0cd5fb872d4943149850514b3d62646f
+      internalID: -1442012332
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DirtSheetNew_10
+      name: DirtSheet_16
       rect:
         serializedVersion: 2
         x: 37
@@ -334,14 +460,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b1ab34b798306e845b9203eca3caf4a5
-      internalID: 440065109
+      spriteID: 4b5defaf45825554db4afe95ec2bb239
+      internalID: 1560476647
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DirtSheetNew_11
+      name: DirtSheet_17
       rect:
         serializedVersion: 2
         x: 46
@@ -355,14 +481,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0b7f0a0bcf7085f40b6a2c363dd3402d
-      internalID: 2044199407
+      spriteID: 17ecaa32180622d4d821d2dfc0c5a6d5
+      internalID: -1148525695
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DirtSheetNew_12
+      name: DirtSheet_18
       rect:
         serializedVersion: 2
         x: 1
@@ -376,14 +502,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8917edabea54acc4985ef947fc664ca7
-      internalID: -274331932
+      spriteID: 698cfde75010dff4fa38ed979d41032b
+      internalID: 1877540585
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DirtSheetNew_13
+      name: DirtSheet_19
       rect:
         serializedVersion: 2
         x: 10
@@ -397,14 +523,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e29f728b152d4d54299a039829c5e95b
-      internalID: 1764256423
+      spriteID: f365b2d44dc3ba6438654dedce9c66d8
+      internalID: 1015508788
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DirtSheetNew_14
+      name: DirtSheet_20
       rect:
         serializedVersion: 2
         x: 19
@@ -418,14 +544,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6b78cf808dd632840afde76f9f31c4e4
-      internalID: 226029391
+      spriteID: 2a8d76ae02465b848ae79876f89a9006
+      internalID: 415425853
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DirtSheetNew_15
+      name: DirtSheet_21
       rect:
         serializedVersion: 2
         x: 28
@@ -439,14 +565,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7b59ba3fe33373c4187dd49d6ee77ee2
-      internalID: -1752052650
+      spriteID: 045a5e6ebf270f545926d3356474ef6e
+      internalID: 637532708
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DirtSheetNew_16
+      name: DirtSheet_22
       rect:
         serializedVersion: 2
         x: 37
@@ -460,14 +586,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 791cdf1c3150e414f866bcc62fbcfc38
-      internalID: 1408540441
+      spriteID: 816ae59fdd354e749832bfc5badfa831
+      internalID: 1090320675
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DirtSheetNew_17
+      name: DirtSheet_23
       rect:
         serializedVersion: 2
         x: 46
@@ -481,14 +607,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c912daadd71d6e644ae9be2355fcec53
-      internalID: -1579197456
+      spriteID: e7d6c80996669ed4db49a683ffb81442
+      internalID: -2002921191
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DirtSheetNew_18
+      name: DirtSheet_24
       rect:
         serializedVersion: 2
         x: 1
@@ -502,14 +628,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a3532ed43587d2a45813e6b3f564e9b6
-      internalID: 1985891927
+      spriteID: f8f196e50a42fe543bcbbeaae392edf0
+      internalID: 1254298778
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DirtSheetNew_19
+      name: DirtSheet_25
       rect:
         serializedVersion: 2
         x: 10
@@ -523,14 +649,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 68b4c9a91cd632640bf8691d05007685
-      internalID: -665361017
+      spriteID: 73be59f7937688f4e8fd95b1ae3d5b9a
+      internalID: 1383735966
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DirtSheetNew_20
+      name: DirtSheet_26
       rect:
         serializedVersion: 2
         x: 19
@@ -544,14 +670,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 52ffd3e772e39e34f825a1ed1853dad5
-      internalID: -1404796916
+      spriteID: 0eda9142b90c0d6448a19dff3d285efa
+      internalID: 470469164
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DirtSheetNew_21
+      name: DirtSheet_27
       rect:
         serializedVersion: 2
         x: 28
@@ -565,14 +691,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0e77e9ce557706845998600ee6a81cf1
-      internalID: -137501126
+      spriteID: 2d0b2c18d3ddb124193e3e3c2994e8ca
+      internalID: 1379988704
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DirtSheetNew_22
+      name: DirtSheet_28
       rect:
         serializedVersion: 2
         x: 37
@@ -586,14 +712,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 73e5d2bdc28391a418b9668cf7a9ef0d
-      internalID: -608262003
+      spriteID: 11df40f660019494d9b0d4a871a37caf
+      internalID: 1392109197
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DirtSheetNew_23
+      name: DirtSheet_29
       rect:
         serializedVersion: 2
         x: 46
@@ -607,14 +733,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 78921db2fc5691846a5d061fe8b3bdfd
-      internalID: -1282145740
+      spriteID: 06866657c67a20f4d9de81cd5db75fec
+      internalID: -2058140968
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DirtSheetNew_24
+      name: DirtSheet_30
       rect:
         serializedVersion: 2
         x: 1
@@ -628,14 +754,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a6de7a91282ce684091013e7dacc6ada
-      internalID: -51696739
+      spriteID: b2be1265b582dc841965f63f0d234988
+      internalID: 926409249
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DirtSheetNew_25
+      name: DirtSheet_31
       rect:
         serializedVersion: 2
         x: 10
@@ -649,14 +775,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 40c1a721c9650b24cb2f031ffb59752e
-      internalID: 11134747
+      spriteID: f75be1554812be04e98b00c7f8728e38
+      internalID: 92255006
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DirtSheetNew_26
+      name: DirtSheet_32
       rect:
         serializedVersion: 2
         x: 19
@@ -670,14 +796,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7df6fdc3dd467a54c9d7a4074d3722d6
-      internalID: 1989538286
+      spriteID: 0b9f3141d71d1d342a202c31d76796df
+      internalID: 2092432242
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DirtSheetNew_27
+      name: DirtSheet_33
       rect:
         serializedVersion: 2
         x: 28
@@ -691,14 +817,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dbfc7ba907b64b44da4a2cf4a9b24153
-      internalID: 1579001986
+      spriteID: 7a535e6728e42404987d32fe01e603c1
+      internalID: -1893776084
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DirtSheetNew_28
+      name: DirtSheet_34
       rect:
         serializedVersion: 2
         x: 37
@@ -712,14 +838,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 30cefc84a84e5084095b2d9e2a98529f
-      internalID: -1040805977
+      spriteID: 6f3680eff0e457040a167fcf78b19f1f
+      internalID: 673110270
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DirtSheetNew_29
+      name: DirtSheet_35
       rect:
         serializedVersion: 2
         x: 46
@@ -733,14 +859,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 63d06f0343d1aa24cb6ce4d63e243e68
-      internalID: 404694341
+      spriteID: d2c26330006569b44a3a79cb5ee614e4
+      internalID: -2092709448
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DirtSheetNew_30
+      name: DirtSheet_36
       rect:
         serializedVersion: 2
         x: 1
@@ -754,14 +880,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cfeebcf8fa5b95046a09ad059657fcd3
-      internalID: 1504685124
+      spriteID: 75a8526b382ee074d8d746a5f331a281
+      internalID: 292586686
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DirtSheetNew_31
+      name: DirtSheet_37
       rect:
         serializedVersion: 2
         x: 10
@@ -775,14 +901,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 57ff1f2eb23194f448277ca282531597
-      internalID: 1950879542
+      spriteID: eb7ac0cc199922b42830ba5b3092d7f4
+      internalID: -1811536714
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DirtSheetNew_32
+      name: DirtSheet_38
       rect:
         serializedVersion: 2
         x: 19
@@ -796,14 +922,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7aedef8b23c68d645a2a6ad2e4a3a9d5
-      internalID: -181790818
+      spriteID: 6946fc40eeb5f35448c049aff95a0021
+      internalID: -1697513157
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DirtSheetNew_33
+      name: DirtSheet_39
       rect:
         serializedVersion: 2
         x: 28
@@ -817,14 +943,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1b92e797ea93d574c999e973095632b8
-      internalID: 1532733631
+      spriteID: fcb72d96bfb81d242b90a70736c74b28
+      internalID: 1693971265
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DirtSheetNew_34
+      name: DirtSheet_40
       rect:
         serializedVersion: 2
         x: 37
@@ -838,14 +964,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f562328b3c72ec949bec32032185f49a
-      internalID: 527091783
+      spriteID: db9686703d496c549a05b2b7b5544c82
+      internalID: 210680372
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DirtSheetNew_35
+      name: DirtSheet_41
       rect:
         serializedVersion: 2
         x: 46
@@ -859,14 +985,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6e40959ab8189634ab27e5ec4f08966a
-      internalID: -1703481493
+      spriteID: 58793670bd9fc9b4cabe740cf3d7060c
+      internalID: -803276455
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DirtSheetNew_36
+      name: DirtSheet_42
       rect:
         serializedVersion: 2
         x: 1
@@ -877,22 +1003,17 @@ TextureImporter:
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
-      physicsShape:
-      - - {x: -4, y: 4}
-        - {x: -4, y: -4}
-        - {x: 4, y: -4}
-        - {x: 4, y: -4}
-        - {x: -4, y: 4}
+      physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 573df1e2bdade764cbb73955b8076d6d
-      internalID: 1710466061
+      spriteID: a61c48a9acab82244a87e9413d3d145f
+      internalID: -1618403089
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DirtSheetNew_37
+      name: DirtSheet_43
       rect:
         serializedVersion: 2
         x: 10
@@ -903,22 +1024,17 @@ TextureImporter:
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
-      physicsShape:
-      - - {x: -4, y: 4}
-        - {x: -4, y: -4}
-        - {x: 4, y: -4}
-        - {x: 4, y: -4}
-        - {x: -4, y: 4}
+      physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d08f7fd5d0a71f2429335bbcdf88411f
-      internalID: 136237683
+      spriteID: 5c8636da65d0d4d45bb73a48084ef1e3
+      internalID: -1412825402
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DirtSheetNew_38
+      name: DirtSheet_44
       rect:
         serializedVersion: 2
         x: 19
@@ -929,22 +1045,17 @@ TextureImporter:
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
-      physicsShape:
-      - - {x: -4, y: 4}
-        - {x: -4, y: -4}
-        - {x: 4, y: -4}
-        - {x: 4, y: -4}
-        - {x: -4, y: 4}
+      physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b16e7c0fd8f26f6478a206adfbb1f745
-      internalID: 1778564854
+      spriteID: d9a44e64d7135ba41a45bdc5c83b7aa4
+      internalID: 1832734365
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DirtSheetNew_39
+      name: DirtSheet_45
       rect:
         serializedVersion: 2
         x: 28
@@ -955,22 +1066,17 @@ TextureImporter:
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
-      physicsShape:
-      - - {x: -4, y: 4}
-        - {x: -4, y: 4}
-        - {x: 4, y: -4}
-        - {x: 4, y: -4}
-        - {x: 4, y: 4}
+      physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1854f32f884a1764a98308678c129be1
-      internalID: 301389655
+      spriteID: b6b237b3930af094f87e3d612a47d235
+      internalID: -487698113
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DirtSheetNew_40
+      name: DirtSheet_46
       rect:
         serializedVersion: 2
         x: 37
@@ -981,22 +1087,17 @@ TextureImporter:
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
-      physicsShape:
-      - - {x: -4, y: 4}
-        - {x: -4, y: 4}
-        - {x: 4, y: -4}
-        - {x: 4, y: -4}
-        - {x: 4, y: 4}
+      physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 29b4fcd9d5f777c42af46057de6d0e9a
-      internalID: 697912248
+      spriteID: bdd20e5f7669d61458a9fba4fc36d76d
+      internalID: 1089341238
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DirtSheetNew_41
+      name: DirtSheet_47
       rect:
         serializedVersion: 2
         x: 46
@@ -1007,16 +1108,11 @@ TextureImporter:
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
-      physicsShape:
-      - - {x: -4, y: 4}
-        - {x: -4, y: 4}
-        - {x: 4, y: -4}
-        - {x: 4, y: -4}
-        - {x: 4, y: 4}
+      physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 133dcb3efe452fd4488cdabedc73b2ee
-      internalID: 1370919003
+      spriteID: bb9b37ba786bf8544949457a3db1bc80
+      internalID: 796058831
       vertices: []
       indices: 
       edges: []
@@ -1032,48 +1128,54 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      DirtSheetNew_0: -462429500
-      DirtSheetNew_1: -596946032
-      DirtSheetNew_10: 440065109
-      DirtSheetNew_11: 2044199407
-      DirtSheetNew_12: -274331932
-      DirtSheetNew_13: 1764256423
-      DirtSheetNew_14: 226029391
-      DirtSheetNew_15: -1752052650
-      DirtSheetNew_16: 1408540441
-      DirtSheetNew_17: -1579197456
-      DirtSheetNew_18: 1985891927
-      DirtSheetNew_19: -665361017
-      DirtSheetNew_2: -701158491
-      DirtSheetNew_20: -1404796916
-      DirtSheetNew_21: -137501126
-      DirtSheetNew_22: -608262003
-      DirtSheetNew_23: -1282145740
-      DirtSheetNew_24: -51696739
-      DirtSheetNew_25: 11134747
-      DirtSheetNew_26: 1989538286
-      DirtSheetNew_27: 1579001986
-      DirtSheetNew_28: -1040805977
-      DirtSheetNew_29: 404694341
-      DirtSheetNew_3: 478548508
-      DirtSheetNew_30: 1504685124
-      DirtSheetNew_31: 1950879542
-      DirtSheetNew_32: -181790818
-      DirtSheetNew_33: 1532733631
-      DirtSheetNew_34: 527091783
-      DirtSheetNew_35: -1703481493
-      DirtSheetNew_36: 1710466061
-      DirtSheetNew_37: 136237683
-      DirtSheetNew_38: 1778564854
-      DirtSheetNew_39: 301389655
-      DirtSheetNew_4: 138759302
-      DirtSheetNew_40: 697912248
-      DirtSheetNew_41: 1370919003
-      DirtSheetNew_5: 1716389214
-      DirtSheetNew_6: 1139952888
-      DirtSheetNew_7: 1836140870
-      DirtSheetNew_8: -30453338
-      DirtSheetNew_9: -1896278071
+      DirtSheet_0: 684015290
+      DirtSheet_1: 927341394
+      DirtSheet_10: -938434471
+      DirtSheet_11: -548551627
+      DirtSheet_12: -1216041437
+      DirtSheet_13: -1028254332
+      DirtSheet_14: -1064654883
+      DirtSheet_15: -1442012332
+      DirtSheet_16: 1560476647
+      DirtSheet_17: -1148525695
+      DirtSheet_18: 1877540585
+      DirtSheet_19: 1015508788
+      DirtSheet_2: -1507832781
+      DirtSheet_20: 415425853
+      DirtSheet_21: 637532708
+      DirtSheet_22: 1090320675
+      DirtSheet_23: -2002921191
+      DirtSheet_24: 1254298778
+      DirtSheet_25: 1383735966
+      DirtSheet_26: 470469164
+      DirtSheet_27: 1379988704
+      DirtSheet_28: 1392109197
+      DirtSheet_29: -2058140968
+      DirtSheet_3: 153668442
+      DirtSheet_30: 926409249
+      DirtSheet_31: 92255006
+      DirtSheet_32: 2092432242
+      DirtSheet_33: -1893776084
+      DirtSheet_34: 673110270
+      DirtSheet_35: -2092709448
+      DirtSheet_36: 292586686
+      DirtSheet_37: -1811536714
+      DirtSheet_38: -1697513157
+      DirtSheet_39: 1693971265
+      DirtSheet_4: -1264787599
+      DirtSheet_40: 210680372
+      DirtSheet_41: -803276455
+      DirtSheet_42: -1618403089
+      DirtSheet_43: -1412825402
+      DirtSheet_44: 1832734365
+      DirtSheet_45: -487698113
+      DirtSheet_46: 1089341238
+      DirtSheet_47: 796058831
+      DirtSheet_5: 1953044641
+      DirtSheet_6: 984381663
+      DirtSheet_7: 709486310
+      DirtSheet_8: -2044354813
+      DirtSheet_9: -1378869830
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
