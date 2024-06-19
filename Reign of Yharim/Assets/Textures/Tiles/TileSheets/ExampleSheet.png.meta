@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 0f080174fa5f0b640a0c01c2f34df780
+guid: 4195812af082c2a42b35ef33e6753e4f
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -72,7 +72,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -110,7 +110,133 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Pixilart selection_0
+      name: ExampleSheet_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 73
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc6a4ba02561d384ca8a141ab7e11269
+      internalID: -1001826006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExampleSheet_1
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 73
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4865367df564c840a047d8da8a67410
+      internalID: 709912670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExampleSheet_2
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 64
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6e6fcb22eec3b9428c9a73e12249a04
+      internalID: 3498664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExampleSheet_3
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 64
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8214f80152bc04747ae6cc6273c0877c
+      internalID: -2093705823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExampleSheet_4
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 64
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb58fdb803c2f5d4eb4e910c76976c13
+      internalID: -1625339411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExampleSheet_5
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 64
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e105deebeb1cbb649ad6c390700e3c1f
+      internalID: -471080134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ExampleSheet_6
       rect:
         serializedVersion: 2
         x: 1
@@ -118,20 +244,20 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9c9e859c51439b84894ddf7980b62faa
-      internalID: -1551910320
+      spriteID: 001dcdae23c541d4ab312f67855a3c64
+      internalID: 1331599912
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixilart selection_1
+      name: ExampleSheet_7
       rect:
         serializedVersion: 2
         x: 10
@@ -139,20 +265,20 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d5c5b5c8a7dcf7b49bbcc8bec6d7b071
-      internalID: 1653426602
+      spriteID: dd64ba2b92c919c4d81fc04c91f32c92
+      internalID: 275749792
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixilart selection_2
+      name: ExampleSheet_8
       rect:
         serializedVersion: 2
         x: 19
@@ -160,20 +286,20 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: db2c4ff1ba310d04ebcbfaf58be4880a
-      internalID: -1400201828
+      spriteID: 0a9dfd0a2ff3df348ad26d8e99884185
+      internalID: 1125287299
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixilart selection_3
+      name: ExampleSheet_9
       rect:
         serializedVersion: 2
         x: 28
@@ -181,20 +307,20 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5395fcd1dd040c14b82e5bdbf2ffbe12
-      internalID: -840395356
+      spriteID: 570e9984da6ff69499195f544346fd6d
+      internalID: 1160144261
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixilart selection_4
+      name: ExampleSheet_10
       rect:
         serializedVersion: 2
         x: 37
@@ -202,20 +328,20 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 766669182aff303439b7ebc22331daa3
-      internalID: -531871892
+      spriteID: bf440906f53fb964d8b75dbf3ac8cc37
+      internalID: 1555906218
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixilart selection_5
+      name: ExampleSheet_11
       rect:
         serializedVersion: 2
         x: 46
@@ -223,20 +349,20 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a15d41f7f9610874a829c0285d0f7e11
-      internalID: -1984097454
+      spriteID: a1d428afd9510c7488e55aebfa065449
+      internalID: -1060608480
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixilart selection_6
+      name: ExampleSheet_12
       rect:
         serializedVersion: 2
         x: 1
@@ -244,20 +370,20 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f82cc25f04e81674cab9cd55ca1823f8
-      internalID: 355567395
+      spriteID: e3856e4a846fc6a43967e736eca2be0a
+      internalID: 752889615
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixilart selection_7
+      name: ExampleSheet_13
       rect:
         serializedVersion: 2
         x: 10
@@ -265,20 +391,20 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1fce871765d26aa418c430b78cc6a0ba
-      internalID: 505666014
+      spriteID: 587da979414a12748b028dbe9c568f66
+      internalID: -332027108
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixilart selection_8
+      name: ExampleSheet_14
       rect:
         serializedVersion: 2
         x: 19
@@ -286,20 +412,20 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ffbc11d771e54c4449d9d5a1c76e9a63
-      internalID: 1557141244
+      spriteID: 62ee727374f4e774e847e9f119ac6431
+      internalID: -1456720946
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixilart selection_9
+      name: ExampleSheet_15
       rect:
         serializedVersion: 2
         x: 28
@@ -307,20 +433,20 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ba02689bd355f314d97451af0c4aae1f
-      internalID: 803109963
+      spriteID: 6a5c0b21596bc254a8d8b4bcc83e4f0f
+      internalID: 672304957
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixilart selection_10
+      name: ExampleSheet_16
       rect:
         serializedVersion: 2
         x: 37
@@ -328,20 +454,20 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6849146868f47ce4786f7cee393a3478
-      internalID: 976073328
+      spriteID: 0f1c58267424d8742aab545bf701c8b0
+      internalID: 767488234
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixilart selection_11
+      name: ExampleSheet_17
       rect:
         serializedVersion: 2
         x: 46
@@ -349,20 +475,20 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1d7f2d67c2f57684d86398af465b591d
-      internalID: 1925235668
+      spriteID: e4b028e05d59b054b9ec6b47a503135d
+      internalID: 138763126
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixilart selection_12
+      name: ExampleSheet_18
       rect:
         serializedVersion: 2
         x: 1
@@ -370,20 +496,20 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c87780ec73994e041a668ae564abe542
-      internalID: -882125584
+      spriteID: e6a2ffb5b02806148aebfffd9e8523a3
+      internalID: -766478348
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixilart selection_13
+      name: ExampleSheet_19
       rect:
         serializedVersion: 2
         x: 10
@@ -391,20 +517,20 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 381b60a77a1b2c149a9a6fdf020403d4
-      internalID: 128571829
+      spriteID: 10c1517a63f4856439e37a10d3ade1cd
+      internalID: -689499583
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixilart selection_14
+      name: ExampleSheet_20
       rect:
         serializedVersion: 2
         x: 19
@@ -412,20 +538,20 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d0493d4d09a6ce54aa5c1d979346e426
-      internalID: -1845516358
+      spriteID: 45d73a58807155c4db6ab2e8877de4fa
+      internalID: 498759189
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixilart selection_15
+      name: ExampleSheet_21
       rect:
         serializedVersion: 2
         x: 28
@@ -433,20 +559,20 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 75abe2441bce2e743b22d0d3d75ce107
-      internalID: -1543718576
+      spriteID: 2f3cdbe31407027489d8f30c34815beb
+      internalID: 1555190888
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixilart selection_16
+      name: ExampleSheet_22
       rect:
         serializedVersion: 2
         x: 37
@@ -454,20 +580,20 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 18ed902b578a2564ab402973007cbd2e
-      internalID: -842338246
+      spriteID: 6887f8181770ae547befdb803542ee26
+      internalID: 1833430759
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixilart selection_17
+      name: ExampleSheet_23
       rect:
         serializedVersion: 2
         x: 46
@@ -475,20 +601,20 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d0d4c95d425cc3242917f3280382d68d
-      internalID: -1713622321
+      spriteID: d07c616a91fed56428b907c2a3487717
+      internalID: 1351503984
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixilart selection_18
+      name: ExampleSheet_24
       rect:
         serializedVersion: 2
         x: 1
@@ -496,20 +622,20 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 05c4200a04976c4469592c01e094933a
-      internalID: 841847488
+      spriteID: fe06804fd626e1f4992bfbe61fdb463b
+      internalID: 1280759378
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixilart selection_19
+      name: ExampleSheet_25
       rect:
         serializedVersion: 2
         x: 10
@@ -517,20 +643,20 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 99b970a0a0541c24194e5293bb755632
-      internalID: 1369767249
+      spriteID: 111ba00d6bbe24146901eb0721ed77d0
+      internalID: 1682232375
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixilart selection_20
+      name: ExampleSheet_26
       rect:
         serializedVersion: 2
         x: 19
@@ -538,20 +664,20 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6caf411189fa6634b934a9bdfce8d4b8
-      internalID: 1907216910
+      spriteID: 8f67a108f17dad144b6c4d8dcc7da3b2
+      internalID: -1229470353
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixilart selection_21
+      name: ExampleSheet_27
       rect:
         serializedVersion: 2
         x: 28
@@ -559,20 +685,20 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 69372299ca8ba0d4a86e584d1dd505cf
-      internalID: 1027451857
+      spriteID: 086a6fe4b288dec47a70af103955f466
+      internalID: 318859643
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixilart selection_22
+      name: ExampleSheet_28
       rect:
         serializedVersion: 2
         x: 37
@@ -580,20 +706,20 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7f530008c532c2543a87986fc774ed4a
-      internalID: 621836244
+      spriteID: b2ff8493c8fbf1a4b9adc673747ecddb
+      internalID: -1513576341
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixilart selection_23
+      name: ExampleSheet_29
       rect:
         serializedVersion: 2
         x: 46
@@ -601,20 +727,20 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a5e1e9e56709f604bbfdc5f2c69d5469
-      internalID: 162012303
+      spriteID: 69b6625aaaf12b1489397fe1e71148f2
+      internalID: 405265778
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixilart selection_24
+      name: ExampleSheet_30
       rect:
         serializedVersion: 2
         x: 1
@@ -622,20 +748,20 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d2e9837f38c96ab47bd6824ddca51077
-      internalID: -1626013764
+      spriteID: 11758acf2915809428ecac1a87a69747
+      internalID: -1417642635
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixilart selection_25
+      name: ExampleSheet_31
       rect:
         serializedVersion: 2
         x: 10
@@ -643,20 +769,20 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3e014473a7d7c7b4aaf7a6b3919ea9aa
-      internalID: -2003408306
+      spriteID: f7b48274bb2a7ce4fbdc4ee58688f7cd
+      internalID: 594335939
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixilart selection_26
+      name: ExampleSheet_32
       rect:
         serializedVersion: 2
         x: 19
@@ -664,20 +790,20 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1a86afe477f34e146bed02fe5322e37f
-      internalID: 773656161
+      spriteID: 7a96d8ec17006b54fbaf4b04ca2bc762
+      internalID: -348416331
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixilart selection_27
+      name: ExampleSheet_33
       rect:
         serializedVersion: 2
         x: 28
@@ -685,20 +811,20 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: af882fc8ffbca03489c150638c576237
-      internalID: 2111336821
+      spriteID: fe00bd71949642443af427fe7734bfce
+      internalID: -978718278
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixilart selection_28
+      name: ExampleSheet_34
       rect:
         serializedVersion: 2
         x: 37
@@ -706,20 +832,20 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f57e2cdbd731dcb4cb4c2cca845f2bba
-      internalID: 1505340330
+      spriteID: 4e1d2a73484ed854684cffa02f9f74dd
+      internalID: 832905900
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixilart selection_29
+      name: ExampleSheet_35
       rect:
         serializedVersion: 2
         x: 46
@@ -727,20 +853,20 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: da26800f6f5b4204aa6b383d8b63d600
-      internalID: 975164669
+      spriteID: 91fe0eb85a43b614bbc7af27ea086742
+      internalID: -8721743
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixilart selection_30
+      name: ExampleSheet_36
       rect:
         serializedVersion: 2
         x: 1
@@ -748,20 +874,20 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4a72b059e50327d448dca038809cf14d
-      internalID: 542291782
+      spriteID: f81888c8853d495408c6bab550621ea2
+      internalID: -137979690
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixilart selection_31
+      name: ExampleSheet_37
       rect:
         serializedVersion: 2
         x: 10
@@ -769,20 +895,20 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 897c10289b1eed7459f7933d01c27916
-      internalID: -416309208
+      spriteID: aa9207123bde8194ebb4f1241ea6d7e3
+      internalID: -1542871322
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixilart selection_32
+      name: ExampleSheet_38
       rect:
         serializedVersion: 2
         x: 19
@@ -790,20 +916,20 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fa1df25ddee4a52449888375c34ee89b
-      internalID: 1084892422
+      spriteID: 5d8c0bc4377ba594485c5fa8bcc77513
+      internalID: 24538349
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixilart selection_33
+      name: ExampleSheet_39
       rect:
         serializedVersion: 2
         x: 28
@@ -811,20 +937,20 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 80c26482d88d63a46a23d40e692742ca
-      internalID: 218737869
+      spriteID: 37f905d0b38fe6d498aa15b7a3e7f7c3
+      internalID: -492067893
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixilart selection_34
+      name: ExampleSheet_40
       rect:
         serializedVersion: 2
         x: 37
@@ -832,20 +958,20 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7f10172f54970454c992aab81bbc635b
-      internalID: -1190416429
+      spriteID: e78210b4deabd3c4c93660e6538223e5
+      internalID: -1393393598
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixilart selection_35
+      name: ExampleSheet_41
       rect:
         serializedVersion: 2
         x: 46
@@ -853,20 +979,20 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d664321602f36ae4c94f4b4c301e2e49
-      internalID: -768072202
+      spriteID: 645aad03bd33d39438fd3408f7b0bde8
+      internalID: -1129433515
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixilart selection_36
+      name: ExampleSheet_42
       rect:
         serializedVersion: 2
         x: 1
@@ -874,25 +1000,20 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
-      physicsShape:
-      - - {x: -4, y: 4}
-        - {x: -4, y: -4}
-        - {x: 4, y: -4}
-        - {x: 4, y: -4}
-        - {x: -4, y: 4}
+      physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1250db6f7c0a5b54caa916c34e46b6a9
-      internalID: 187267090
+      spriteID: 770d8da8079d18d4c861ae54e5ce0639
+      internalID: -147188279
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixilart selection_37
+      name: ExampleSheet_43
       rect:
         serializedVersion: 2
         x: 10
@@ -900,25 +1021,20 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
-      physicsShape:
-      - - {x: -4, y: 4}
-        - {x: -4, y: -4}
-        - {x: 4, y: -4}
-        - {x: 4, y: -4}
-        - {x: -4, y: 4}
+      physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 30f41338fac5881429240511b2adbf4c
-      internalID: 32703129
+      spriteID: 531c5f45a62807c4a9e815683b377e25
+      internalID: 205669874
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixilart selection_38
+      name: ExampleSheet_44
       rect:
         serializedVersion: 2
         x: 19
@@ -926,25 +1042,20 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
-      physicsShape:
-      - - {x: -4, y: 4}
-        - {x: -4, y: -4}
-        - {x: 4, y: -4}
-        - {x: 4, y: -4}
-        - {x: -4, y: 4}
+      physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 965fcec43d0fa88409d82191e6d28c47
-      internalID: 606305320
+      spriteID: 5010d047e2cf7944d843c8be08b57fcb
+      internalID: 1422927574
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixilart selection_39
+      name: ExampleSheet_45
       rect:
         serializedVersion: 2
         x: 28
@@ -952,25 +1063,20 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
-      physicsShape:
-      - - {x: -4, y: 4}
-        - {x: -4, y: 4}
-        - {x: 4, y: -4}
-        - {x: 4, y: -4}
-        - {x: 4, y: 4}
+      physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a744a9840bb92f54e9ac8b47b8a388f7
-      internalID: 1167034815
+      spriteID: e8ea345e355cc424f8fec95e6fbc0c65
+      internalID: 1167107232
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixilart selection_40
+      name: ExampleSheet_46
       rect:
         serializedVersion: 2
         x: 37
@@ -978,25 +1084,20 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
-      physicsShape:
-      - - {x: -4, y: 4}
-        - {x: -4, y: 4}
-        - {x: 4, y: -4}
-        - {x: 4, y: -4}
-        - {x: 4, y: 4}
+      physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e6b4501a0af179c4f948d16d6901ad30
-      internalID: -692951877
+      spriteID: 37ff5daa6ef4d094fb72ff1b640033da
+      internalID: -1963924580
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Pixilart selection_41
+      name: ExampleSheet_47
       rect:
         serializedVersion: 2
         x: 46
@@ -1004,19 +1105,14 @@ TextureImporter:
         width: 8
         height: 8
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
-      physicsShape:
-      - - {x: -4, y: 4}
-        - {x: -4, y: 4}
-        - {x: 4, y: -4}
-        - {x: 4, y: -4}
-        - {x: 4, y: 4}
+      physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5ef9b8373df0d0c4fa884d64398d0af7
-      internalID: 1586413490
+      spriteID: 0b7a8dc7ee852df44864a6d671e7b527
+      internalID: 550745101
       vertices: []
       indices: 
       edges: []
@@ -1032,48 +1128,54 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      Pixilart selection_0: -1551910320
-      Pixilart selection_1: 1653426602
-      Pixilart selection_10: 976073328
-      Pixilart selection_11: 1925235668
-      Pixilart selection_12: -882125584
-      Pixilart selection_13: 128571829
-      Pixilart selection_14: -1845516358
-      Pixilart selection_15: -1543718576
-      Pixilart selection_16: -842338246
-      Pixilart selection_17: -1713622321
-      Pixilart selection_18: 841847488
-      Pixilart selection_19: 1369767249
-      Pixilart selection_2: -1400201828
-      Pixilart selection_20: 1907216910
-      Pixilart selection_21: 1027451857
-      Pixilart selection_22: 621836244
-      Pixilart selection_23: 162012303
-      Pixilart selection_24: -1626013764
-      Pixilart selection_25: -2003408306
-      Pixilart selection_26: 773656161
-      Pixilart selection_27: 2111336821
-      Pixilart selection_28: 1505340330
-      Pixilart selection_29: 975164669
-      Pixilart selection_3: -840395356
-      Pixilart selection_30: 542291782
-      Pixilart selection_31: -416309208
-      Pixilart selection_32: 1084892422
-      Pixilart selection_33: 218737869
-      Pixilart selection_34: -1190416429
-      Pixilart selection_35: -768072202
-      Pixilart selection_36: 187267090
-      Pixilart selection_37: 32703129
-      Pixilart selection_38: 606305320
-      Pixilart selection_39: 1167034815
-      Pixilart selection_4: -531871892
-      Pixilart selection_40: -692951877
-      Pixilart selection_41: 1586413490
-      Pixilart selection_5: -1984097454
-      Pixilart selection_6: 355567395
-      Pixilart selection_7: 505666014
-      Pixilart selection_8: 1557141244
-      Pixilart selection_9: 803109963
+      ExampleSheet_0: -1001826006
+      ExampleSheet_1: 709912670
+      ExampleSheet_10: 1555906218
+      ExampleSheet_11: -1060608480
+      ExampleSheet_12: 752889615
+      ExampleSheet_13: -332027108
+      ExampleSheet_14: -1456720946
+      ExampleSheet_15: 672304957
+      ExampleSheet_16: 767488234
+      ExampleSheet_17: 138763126
+      ExampleSheet_18: -766478348
+      ExampleSheet_19: -689499583
+      ExampleSheet_2: 3498664
+      ExampleSheet_20: 498759189
+      ExampleSheet_21: 1555190888
+      ExampleSheet_22: 1833430759
+      ExampleSheet_23: 1351503984
+      ExampleSheet_24: 1280759378
+      ExampleSheet_25: 1682232375
+      ExampleSheet_26: -1229470353
+      ExampleSheet_27: 318859643
+      ExampleSheet_28: -1513576341
+      ExampleSheet_29: 405265778
+      ExampleSheet_3: -2093705823
+      ExampleSheet_30: -1417642635
+      ExampleSheet_31: 594335939
+      ExampleSheet_32: -348416331
+      ExampleSheet_33: -978718278
+      ExampleSheet_34: 832905900
+      ExampleSheet_35: -8721743
+      ExampleSheet_36: -137979690
+      ExampleSheet_37: -1542871322
+      ExampleSheet_38: 24538349
+      ExampleSheet_39: -492067893
+      ExampleSheet_4: -1625339411
+      ExampleSheet_40: -1393393598
+      ExampleSheet_41: -1129433515
+      ExampleSheet_42: -147188279
+      ExampleSheet_43: 205669874
+      ExampleSheet_44: 1422927574
+      ExampleSheet_45: 1167107232
+      ExampleSheet_46: -1963924580
+      ExampleSheet_47: 550745101
+      ExampleSheet_5: -471080134
+      ExampleSheet_6: 1331599912
+      ExampleSheet_7: 275749792
+      ExampleSheet_8: 1125287299
+      ExampleSheet_9: 1160144261
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
