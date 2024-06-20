@@ -10,20 +10,21 @@ public enum ProjectileType
     PlayerProjectile
 }
 
-public abstract class Projectile : MonoBehaviour
+public class Projectile : MonoBehaviour
 {
-    float speed { get; } = 1;
-    bool canCollideWithWalls { get; } = true;
-    bool customTrajectory { get; } = false;
-    ProjectileType type { get; } = ProjectileType.EnemyProjectile;
-    int pierces { get; } = 0;
+    [SerializeField] float speed = 1;
+    [SerializeField] bool canCollideWithWalls = true;
+    [SerializeField] bool customTrajectory = false;
+    [SerializeField] ProjectileType type = ProjectileType.EnemyProjectile;
+    [SerializeField] int pierces = 0;
+    [SerializeField] Rigidbody2D RB;
+    [SerializeField] Collider2D col;
 
     [NonSerialized] Vector2 angle;
     [NonSerialized] bool hasTarget;
     [NonSerialized] NPC target;
 
-    [SerializeField] Rigidbody2D RB;
-
+    
     public static Projectile SpawnProjectile(Projectile proj, NPC target)
     {
         GameObject newProjectile = Instantiate(proj.gameObject);
@@ -37,6 +38,7 @@ public abstract class Projectile : MonoBehaviour
         }
 
         SceneManager.MoveGameObjectToScene(newProjectile.gameObject, SceneManager.GetSceneByName(BiomeSystem.instance.currentScene.SceneName));
+        projClass.onSpawnIn();
         return projClass;
     }
 
@@ -53,6 +55,7 @@ public abstract class Projectile : MonoBehaviour
         }
 
         SceneManager.MoveGameObjectToScene(newProjectile.gameObject, SceneManager.GetSceneByName(BiomeSystem.instance.currentScene.SceneName));
+        projClass.onSpawnIn();
         return projClass;
     }
 
@@ -70,7 +73,16 @@ public abstract class Projectile : MonoBehaviour
             }
         }
         else customTrajectoryUpdate();
+
+        switch (type)
+        {
+            case ProjectileType.EnemyProjectile:
+                break;
+            case ProjectileType.PlayerProjectile: 
+                break;
+        }
     }
 
     public virtual void customTrajectoryUpdate() { /*...*/ }
+    public virtual void onSpawnIn() { /*...*/ }
 }
