@@ -19,7 +19,7 @@ public class ItemSlot : MonoBehaviour, IPointerClickHandler, IPointerEnterHandle
         {
             if (PlayerUIManager.inventoryOpened)
             {
-                if (PlayerUIManager.selectedHand == InventorySlotNum)
+                if (PlayerUIManager.selectedHand == InventorySlotNum && !itemStack.GetComponent<ItemStack>().EmptyItemStack)
                 {
                     itemStack.GetComponent<ItemStack>().changeStateToInventoryFromHand();
                 }
