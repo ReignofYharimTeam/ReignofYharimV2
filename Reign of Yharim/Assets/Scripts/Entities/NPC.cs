@@ -148,7 +148,7 @@ public abstract class NPC : MonoBehaviour, IEntity
 
     public abstract void AI(float DeltaTime);
 
-    private void OnEnable()
+    private void Start()
     {
         AIStart();
         Player = GameObject.Find("JacobBryson");
@@ -162,6 +162,11 @@ public abstract class NPC : MonoBehaviour, IEntity
         RB.mass = 1;
 
         maxHealth = health;
+    }
+
+    private void OnEnable()
+    {
+        AIStart();
     }
 
     private void FixedUpdate()

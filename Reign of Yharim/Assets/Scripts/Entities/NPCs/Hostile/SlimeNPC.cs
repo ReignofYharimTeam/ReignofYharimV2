@@ -24,6 +24,9 @@ public class SlimeNPC : NPC
     public override void AIStart()
     {
         Alarm.SetActive(false);
+        Calm = true;
+        Slides = 0;
+        ActionFlag = false;
         RayDir = new Vector2(0, -1);
         groundLayer = 1 << LayerMask.NameToLayer("Ground");
         SlimeAnim = GetComponent<Animator>();

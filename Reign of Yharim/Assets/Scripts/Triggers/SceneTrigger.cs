@@ -17,6 +17,8 @@ public class SceneTrigger : EventTrigger
 	public Vector2 newPlayerPos;
 	public float triggerCooldown = 2;
 	public static float lastcount;
+	public List<SceneField> additionalScenesToLoad = new List<SceneField>();
+	//public bool disableAdditional = true;
 
 	public override void TriggerEnter()
 	{
@@ -25,6 +27,13 @@ public class SceneTrigger : EventTrigger
 			lastcount = WorldTime.instance.count;
 			if (purgeDisabled)
 				PurgeDisabled();
+			if (additionalScenesToLoad.Count > 0)
+				foreach (SceneField additionalScene in additionalScenesToLoad)
+				{
+					Load(additionalScene.SceneName);
+					//if (disableAdditional) 
+						//ToggleScene(additionalScene.SceneName, false);
+				}
 			if (blackFade)
 			{
 				BlackScreen.instance.currentAccessingScript = this;

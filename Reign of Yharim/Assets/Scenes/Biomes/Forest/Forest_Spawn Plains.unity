@@ -24905,6 +24905,7 @@ MonoBehaviour:
   purgeDisabled: 0
   newPlayerPos: {x: 94, y: 33.39}
   triggerCooldown: 2
+  additionalScenesToLoad: []
 --- !u!114 &838356366
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24928,6 +24929,7 @@ MonoBehaviour:
   purgeDisabled: 0
   newPlayerPos: {x: -231.56, y: 30.5}
   triggerCooldown: 2
+  additionalScenesToLoad: []
 --- !u!1 &890532044
 GameObject:
   m_ObjectHideFlags: 0
@@ -57497,6 +57499,7 @@ MonoBehaviour:
   purgeDisabled: 0
   newPlayerPos: {x: 115.1369, y: 12.110222}
   triggerCooldown: 2
+  additionalScenesToLoad: []
 --- !u!60 &1240616710
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -57651,6 +57654,7 @@ MonoBehaviour:
   purgeDisabled: 0
   newPlayerPos: {x: 105.2, y: 33.39}
   triggerCooldown: 2
+  additionalScenesToLoad: []
 --- !u!1 &1419639739
 GameObject:
   m_ObjectHideFlags: 0
@@ -57756,6 +57760,7 @@ MonoBehaviour:
   purgeDisabled: 0
   newPlayerPos: {x: -221.1, y: 30.5}
   triggerCooldown: 2
+  additionalScenesToLoad: []
 --- !u!1 &1505347615
 GameObject:
   m_ObjectHideFlags: 0
@@ -58371,6 +58376,9 @@ MonoBehaviour:
   purgeDisabled: 0
   newPlayerPos: {x: 19.9, y: 7.4}
   triggerCooldown: 2
+  additionalScenesToLoad:
+  - m_SceneAsset: {fileID: 102900000, guid: 377fbdb565e1d4b4fab4f404373239d4, type: 3}
+    m_SceneName: Underground1_Entrance
 --- !u!1 &1692574738
 GameObject:
   m_ObjectHideFlags: 0
@@ -622239,6 +622247,7 @@ MonoBehaviour:
   purgeDisabled: 0
   newPlayerPos: {x: -134, y: 11.4}
   triggerCooldown: 2
+  additionalScenesToLoad: []
 --- !u!1 &1707655540
 GameObject:
   m_ObjectHideFlags: 0
@@ -623367,8 +623376,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: -104.46579, y: 39.504852, z: 0}
-    m_Extent: {x: 1070.8945, y: 51.89425, z: 0}
+    m_Center: {x: -104.466125, y: 39.50155, z: 0}
+    m_Extent: {x: 1070.8926, y: 51.893753, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0
@@ -623940,6 +623949,7 @@ MonoBehaviour:
   purgeDisabled: 1
   newPlayerPos: {x: 0, y: 0}
   triggerCooldown: 0
+  additionalScenesToLoad: []
 --- !u!1 &2009189579
 GameObject:
   m_ObjectHideFlags: 0
@@ -624187,6 +624197,7 @@ MonoBehaviour:
   purgeDisabled: 0
   newPlayerPos: {x: -156.2, y: 11.4}
   triggerCooldown: 2
+  additionalScenesToLoad: []
 --- !u!1 &2139114425
 GameObject:
   m_ObjectHideFlags: 0
