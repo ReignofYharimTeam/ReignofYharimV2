@@ -3,21 +3,29 @@ using System.Collections.Generic;
 using UnityEngine;
 using Discord;
 
-public class DiscordController : MonoBehaviour {
-
-	public Discord.Discord discord;
-	public string state, details;
+public class DiscordController : MonoBehaviour 
+{
+	public static Discord.Discord discord;
 
 	void OnEnable() 
 	{
-		DontDestroyOnLoad(gameObject);
-		discord = new Discord.Discord(1206833634603044864, (int)Discord.CreateFlags.Default);
+		discord = new Discord.Discord(1206833634603044864, (int)Discord.CreateFlags.NoRequireDiscord);
 		var activityManager = discord.GetActivityManager();
-		var activity = new Discord.Activity
-		{
-			State = state,
-			Details = details
-		};
+		var activity = new Discord.Activity {};
+		if (!EventTrigger.devDebugMode)
+			activity = new Discord.Activity
+			{
+				Details = $"You have been a Calamity to my reign",
+				State = $"In the game",
+				Assets = new Discord.ActivityAssets { LargeImage = "logo" }
+			};
+		else
+			activity = new Discord.Activity
+			{
+				Details = $"Debug mode",
+				State = $"Debugging game",
+				Assets = new Discord.ActivityAssets { LargeImage = "debug", SmallImage = "logocircle" }
+			};
 		activityManager.UpdateActivity(activity, (res) =>
 		{
 			if (res == Discord.Result.Ok)

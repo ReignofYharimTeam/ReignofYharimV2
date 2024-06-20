@@ -162,6 +162,11 @@ public abstract class NPC : MonoBehaviour, IEntity
         maxHealth = health;
     }
 
+    private void OnEnable()
+    {
+        AIStart();
+    }
+
     private void FixedUpdate()
     {
         AI(Time.fixedDeltaTime);

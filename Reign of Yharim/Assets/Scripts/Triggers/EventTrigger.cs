@@ -59,6 +59,8 @@ public class SceneFieldPropertyDrawer : PropertyDrawer
 
 public class EventTrigger : MonoBehaviour
 {
+	public static bool devDebugMode = true; // must be changed in the editor
+
 	public virtual void TriggerEnter() {}
 
 	public virtual void TriggerExit() {}
@@ -94,6 +96,85 @@ public class EventTrigger : MonoBehaviour
 			{
 				SceneManager.UnloadSceneAsync(scenetounload);
 				break;
+			}
+		}
+	}
+
+	public void ToggleScene(string scenetodisable, bool toggle)
+	{
+		Scene scenetotoggle = SceneManager.GetActiveScene(); // temp
+		for (int j = 0; j < SceneManager.sceneCount; j++)
+		{
+			Scene loadedScene = SceneManager.GetSceneAt(j);
+			if (loadedScene.name == scenetodisable)
+			{
+				scenetotoggle = loadedScene;
+				break;
+			}
+		}
+		foreach (GameObject evil in scenetotoggle.GetRootGameObjects())
+		{
+			if (toggle)
+			{
+				if (evil.tag != "Was Disabled")
+				{
+					evil.SetActive(true);
+					evil.tag = "Untagged";
+				}
+				else
+				{
+					evil.tag = "Untagged";
+				}
+			}
+			
+			else
+			{
+				if (!evil.activeSelf)
+				{
+					evil.tag = "Was Disabled";
+				}
+				else
+				{
+					evil.tag = "Disabled Scene";
+					evil.SetActive(false);
+				}
+			}
+		}
+	}
+
+	public bool SceneIsActive(string scenetocheck)
+	{
+		for (int j = 0; j < SceneManager.sceneCount; j++)
+		{
+			Scene loadedScene = SceneManager.GetSceneAt(j);
+			if (loadedScene.name == scenetocheck)
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
+	public bool SceneIsDisabled(Scene scene)
+	{
+		foreach (GameObject evil in scene.GetRootGameObjects())
+		{
+			if ((!evil.activeSelf) && (evil.tag == "Disabled Scene" || evil.tag == "Was Disabled"))
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
+	public void PurgeDisabled()
+	{
+		for (int j = 0; j < SceneManager.sceneCount; j++)
+		{
+			Scene loadedScene = SceneManager.GetSceneAt(j);
+			if (SceneIsDisabled(loadedScene))
+			{
+				Unload(loadedScene.name);
 			}
 		}
 	}
