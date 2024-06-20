@@ -516,7 +516,7 @@ MonoBehaviour:
   Path: ../Reign of Yharim FMOD/Build/Desktop/SFX.bank
   Name: SFX
   StudioPath: bank:/SFX
-  lastModified: 638534479304633695
+  lastModified: 638538657756850863
   FileSizes:
   - Name: Desktop
     Value: 529664
@@ -564,7 +564,7 @@ MonoBehaviour:
   Path: ../Reign of Yharim FMOD/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 638534479137514967
+  lastModified: 638538657417588514
   FileSizes:
   - Name: Desktop
     Value: 1526
@@ -656,7 +656,7 @@ MonoBehaviour:
   Path: ../Reign of Yharim FMOD/Build/Desktop/Music.bank
   Name: Music
   StudioPath: bank:/Music
-  lastModified: 638535382440174577
+  lastModified: 638538657419297798
   FileSizes:
   - Name: Desktop
     Value: 33017088
@@ -710,7 +710,7 @@ MonoBehaviour:
   - {fileID: -1261424783620340877}
   StringsBanks:
   - {fileID: 5144991679547222242}
-  cacheTime: 638535382440174577
+  cacheTime: 638538657756850863
   cacheVersion: 131616
 --- !u!114 &1328073629946520326
 MonoBehaviour:
@@ -1118,7 +1118,7 @@ MonoBehaviour:
   Path: ../Reign of Yharim FMOD/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 638534479137534976
+  lastModified: 638538657417598479
   FileSizes:
   - Name: Desktop
     Value: 2164
