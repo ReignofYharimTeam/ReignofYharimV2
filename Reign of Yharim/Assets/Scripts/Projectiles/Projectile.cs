@@ -12,28 +12,29 @@ public enum ProjectileType
     PlayerProjectile
 }
 
-public class Projectile : MonoBehaviour
+public abstract class Projectile : MonoBehaviour, IEntity
 {
-    [SerializeField] float speed = 1;
-    [SerializeField] bool canCollideWithWalls = true;
-    [SerializeField] bool customTrajectory = false;
-    [SerializeField] ProjectileType type = ProjectileType.EnemyProjectile;
-    [SerializeField] int pierces = 0;
-    [SerializeField] Rigidbody2D RB;
-    [SerializeField] Collider2D col;
-    [SerializeField] int damage;
+    public float speed = 1;
+    public bool canCollideWithWalls = true;
+    public bool customTrajectory = false;
+    public ProjectileType type;
+    public int pierces = 0;
+    public Rigidbody2D RB;
+    public Collider2D col;
+    public SpriteRenderer Renderer;
 
-    [NonSerialized] bool hasTarget;
-    [NonSerialized] NPC target;
+    [NonSerialized] private bool hasTarget;
+    [NonSerialized] private NPC target;
 
-    
-    public static Projectile SpawnProjectile(Projectile proj, Vector2 spawnPos, NPC target)
+    SpriteRenderer IEntity.SpriteRenderer => Renderer;
+
+    public static Projectile SpawnPlayerProjectile(Projectile proj, Vector2 spawnPos, NPC target = null)
     {
         GameObject newProjectile = Instantiate(proj.gameObject);
         newProjectile.transform.parent = null;
         Projectile projClass = newProjectile.GetComponent<Projectile>();
 
-        if (!proj.customTrajectory)
+        if (!proj.customTrajectory && target)
         {
             projClass.hasTarget = true;
             projClass.target = target;
@@ -45,7 +46,7 @@ public class Projectile : MonoBehaviour
         return projClass;
     }
 
-    public static Projectile SpawnProjectile(Projectile proj, Vector2 spawnPos, Vector2 angle)
+    public static Projectile SpawnEnemyProjectile(Projectile proj, Vector2 spawnPos, Vector2 angle)
     {
         GameObject newProjectile = Instantiate(proj.gameObject);
         newProjectile.transform.parent = null;
@@ -57,7 +58,6 @@ public class Projectile : MonoBehaviour
         SceneManager.MoveGameObjectToScene(newProjectile.gameObject, SceneManager.GetSceneByName(BiomeSystem.instance.currentScene.SceneName));
         Debug.Log(angle);
         projClass.RB.velocity = new Vector2(angle.normalized.x * projClass.speed, angle.normalized.y * projClass.speed);
-        projClass.RB.position = spawnPos;
         projClass.transform.rotation = Quaternion.AngleAxis(Mathf.Atan2(angle.normalized.y, angle.normalized.x) * Mathf.Rad2Deg, Vector3.forward);
         projClass.onSpawnIn();
         return projClass;
@@ -72,17 +72,8 @@ public class Projectile : MonoBehaviour
                 this.RB.velocity = ((this.RB.position - target.position).normalized * speed);
                 this.transform.rotation = Quaternion.AngleAxis(Mathf.Atan2(RB.velocity.normalized.y, RB.velocity.normalized.x) * Mathf.Rad2Deg, Vector3.forward);
             }
-            update();
         }
-        else customTrajectoryUpdate();
-
-        switch (type)
-        {
-            case ProjectileType.EnemyProjectile:
-                break;
-            case ProjectileType.PlayerProjectile:
-                break;
-        }
+        else customTrajectoryUpdate(Time.deltaTime);
     }
 
     private void OnDisable()
@@ -90,7 +81,35 @@ public class Projectile : MonoBehaviour
         Destroy(gameObject);
     }
 
-    public virtual void customTrajectoryUpdate() { /*...*/ }
+    private void customTrajectoryUpdate(float time) { AI(time); }
     public virtual void onSpawnIn() { /*...*/ }
-    public virtual void update() { /*...*/ }
+
+
+    public virtual void AI(float DeltaTime) { /*...*/ }
+}
+
+public class PlayerProjectile : Projectile
+{
+    public virtual void onContactWithNPC()
+    {
+        Debug.Log("contact with npc");
+    }
+
+    public override void AI(float DeltaTime)
+    {
+        if (col.IsTouchingLayers(LayerMask.GetMask("Player"))) onContactWithNPC();
+    }
+}
+
+public class EnemyProjectile : Projectile
+{
+    public virtual void onContactWithPlayer()
+    {
+        Debug.Log("contact with player");
+    }
+
+    public override void AI(float DeltaTime)
+    {
+        if (col.IsTouchingLayers(LayerMask.GetMask("Player"))) onContactWithPlayer();
+    }
 }
