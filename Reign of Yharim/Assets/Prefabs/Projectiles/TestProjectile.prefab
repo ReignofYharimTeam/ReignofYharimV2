@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6451925225448882870}
   - component: {fileID: 268472207039734932}
   - component: {fileID: 5984057267573164612}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: TestProjectile
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -47,7 +47,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e4968c5712f05fa4b90721f37d253cad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 1
+  speed: 2
   canCollideWithWalls: 1
   customTrajectory: 0
   type: 1
