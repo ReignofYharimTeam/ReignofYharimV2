@@ -16,43 +16,35 @@ public abstract class Projectile : MonoBehaviour, IEntity
 {
     public float speed = 1;
     public bool canCollideWithWalls = true;
-    public bool customTrajectory = false;
     public int pierces = 0;
     public Rigidbody2D RB;
     public Collider2D col;
     public SpriteRenderer Renderer;
 
-    [NonSerialized] private bool hasTarget; 
-    [NonSerialized] private NPC target;
 
     SpriteRenderer IEntity.SpriteRenderer => Renderer;
 
-    public static Projectile SpawnPlayerProjectile(Projectile proj, Vector2 spawnPos, NPC target = null)
+    public static PlayerProjectile SpawnPlayerProjectile(PlayerProjectile proj, Vector2 spawnPos, Vector2 angle, NPC target = null)
     {
         GameObject newProjectile = Instantiate(proj.gameObject);
         newProjectile.transform.parent = null;
-        Projectile projClass = newProjectile.GetComponent<Projectile>();
-
-        if (!proj.customTrajectory && target)
-        {
-            projClass.hasTarget = true;
-            projClass.target = target;
-        }
+        PlayerProjectile projClass = newProjectile.GetComponent<PlayerProjectile>();
 
         SceneManager.MoveGameObjectToScene(newProjectile.gameObject, SceneManager.GetSceneByName(BiomeSystem.instance.currentScene.SceneName));
+        projClass.target = target;
         projClass.RB.position = spawnPos;
+        projClass.RB.velocity = new Vector2(angle.normalized.x * projClass.speed, angle.normalized.y * projClass.speed);
+        projClass.transform.rotation = Quaternion.AngleAxis(Mathf.Atan2(angle.normalized.y, angle.normalized.x) * Mathf.Rad2Deg, Vector3.forward);
         projClass.onSpawnIn();
         return projClass;
     }
 
-    public static Projectile SpawnEnemyProjectile(Projectile proj, Vector2 spawnPos, Vector2 angle)
+    public static EnemyProjectile SpawnEnemyProjectile(EnemyProjectile proj, Vector2 spawnPos, Vector2 angle, bool trackPlayer = false)
     {
         GameObject newProjectile = Instantiate(proj.gameObject);
         newProjectile.transform.parent = null;
 
-        Projectile projClass = newProjectile.GetComponent<Projectile>();
-
-        projClass.hasTarget = false;
+        EnemyProjectile projClass = newProjectile.GetComponent<EnemyProjectile>();
 
         SceneManager.MoveGameObjectToScene(newProjectile.gameObject, SceneManager.GetSceneByName(BiomeSystem.instance.currentScene.SceneName));
         Debug.Log(angle);
@@ -64,15 +56,7 @@ public abstract class Projectile : MonoBehaviour, IEntity
 
     private void FixedUpdate()
     {
-        if (!customTrajectory)
-        {
-            if (hasTarget)
-            {
-                this.RB.velocity = ((this.RB.position - target.position).normalized * speed);
-                this.transform.rotation = Quaternion.AngleAxis(Mathf.Atan2(RB.velocity.normalized.y, RB.velocity.normalized.x) * Mathf.Rad2Deg, Vector3.forward);
-            }
-        }
-        else customTrajectoryUpdate(Time.deltaTime);
+        trajectoryUpdate(Time.deltaTime);
     }
 
     private void OnDisable()
@@ -80,7 +64,7 @@ public abstract class Projectile : MonoBehaviour, IEntity
         Destroy(gameObject);
     }
 
-    private void customTrajectoryUpdate(float time) { AI(time); }
+    private void trajectoryUpdate(float time) { AI(time); }
     public virtual void onSpawnIn() { /*...*/ }
 
 

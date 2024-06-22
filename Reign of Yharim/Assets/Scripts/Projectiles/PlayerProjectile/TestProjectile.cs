@@ -2,7 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class TestProjectile : Projectile
+public class TestProjectile : PlayerProjectile
 {
-    
 }
