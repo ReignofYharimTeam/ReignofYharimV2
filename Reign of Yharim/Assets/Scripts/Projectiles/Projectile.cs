@@ -17,13 +17,12 @@ public abstract class Projectile : MonoBehaviour, IEntity
     public float speed = 1;
     public bool canCollideWithWalls = true;
     public bool customTrajectory = false;
-    public ProjectileType type;
     public int pierces = 0;
     public Rigidbody2D RB;
     public Collider2D col;
     public SpriteRenderer Renderer;
 
-    [NonSerialized] private bool hasTarget;
+    [NonSerialized] private bool hasTarget; 
     [NonSerialized] private NPC target;
 
     SpriteRenderer IEntity.SpriteRenderer => Renderer;
@@ -86,30 +85,4 @@ public abstract class Projectile : MonoBehaviour, IEntity
 
 
     public virtual void AI(float DeltaTime) { /*...*/ }
-}
-
-public class PlayerProjectile : Projectile
-{
-    public virtual void onContactWithNPC()
-    {
-        Debug.Log("contact with npc");
-    }
-
-    public override void AI(float DeltaTime)
-    {
-        if (col.IsTouchingLayers(LayerMask.GetMask("Player"))) onContactWithNPC();
-    }
-}
-
-public class EnemyProjectile : Projectile
-{
-    public virtual void onContactWithPlayer()
-    {
-        Debug.Log("contact with player");
-    }
-
-    public override void AI(float DeltaTime)
-    {
-        if (col.IsTouchingLayers(LayerMask.GetMask("Player"))) onContactWithPlayer();
-    }
 }

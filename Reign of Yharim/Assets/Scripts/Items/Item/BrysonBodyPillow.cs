@@ -14,7 +14,6 @@ public class BrysonBodyPillow : ItemObject
         {
             
             Camera.main.ScreenToWorldPoint(Input.mousePosition);
-            Projectile.SpawnProjectile(testProj.GetComponent<Projectile>(), PlayerScript.instance.position, ((Vector2)Camera.main.ScreenToWorldPoint(Input.mousePosition) - PlayerScript.instance.position).normalized);
         }
     }
 }
