@@ -182,6 +182,7 @@ MonoBehaviour:
   Collider: {fileID: 7479076621669081001}
   RB: {fileID: -3209775383766672325}
   itemStackValue: 0
+  dropDebounce: 0
 --- !u!50 &-3209775383766672325
 Rigidbody2D:
   serializedVersion: 4
