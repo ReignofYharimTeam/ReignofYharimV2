@@ -8,11 +8,6 @@ public class EnemyProjectile : Projectile
     public ProjectileHurtbox hurtBox;
     public DestructableEnemyProjectileHitBox hitBox;
 
-    public virtual void onContactWithPlayer()
-    {
-        Debug.Log("contact with player");
-    }
-
     public override void AI(float DeltaTime)
     {
         if (targetPlayer)
@@ -20,9 +15,14 @@ public class EnemyProjectile : Projectile
             this.RB.velocity = ((PlayerScript.instance.position - this.RB.position).normalized * speed);
             this.transform.rotation = Quaternion.AngleAxis(Mathf.Atan2(RB.velocity.normalized.y, RB.velocity.normalized.x) * Mathf.Rad2Deg, Vector3.forward);
         }
-        
-        if (col.IsTouchingLayers(1 << LayerMask.NameToLayer("Player"))) onContactWithPlayer();
     }
 
     public virtual void OnDestruction() { /*...*/ }
+    public virtual void OnHit() 
+    { 
+        Debug.Log("contact with player");
+        if (pierces == 0)
+            Destroy(this.gameObject);
+        else pierces--;
+    }
 }

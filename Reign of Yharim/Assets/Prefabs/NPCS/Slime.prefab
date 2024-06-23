@@ -140,6 +140,7 @@ MonoBehaviour:
   JumpStrenght: 20
   JumpStrenghtXAxis: 10
   Alarm: {fileID: 1386532163273088541}
+  proj: {fileID: -1791162288439657557, guid: 4e471dd689f4d1544bfb734d22e6b9f5, type: 3}
 --- !u!95 &2645310841584546874
 Animator:
   serializedVersion: 5

@@ -8,6 +8,7 @@ public class ProjectileHurtbox : MonoBehaviour //box that deals out damage
     public float YKB = 5f;
     public float YKBJumpUp = 15f;
     public float damage = 1f;
+    public EnemyProjectile projectile;
 
     private void OnTriggerStay2D(Collider2D collision)
     {
@@ -15,7 +16,11 @@ public class ProjectileHurtbox : MonoBehaviour //box that deals out damage
             npcHitBox.Damage(npcClass.damageValue); */
 
         if (collision.gameObject.TryGetComponent(out PlayerHitBox playerHitBox))
+        {
             if (npcClass.canDamagePlayer)
                 npcClass.damagePlayer(XKB, YKB, YKBJumpUp, damage);
+
+            projectile.OnHit();
+        }
     }
 }

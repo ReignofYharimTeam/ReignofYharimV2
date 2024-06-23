@@ -65,7 +65,12 @@ public abstract class Projectile : MonoBehaviour, IEntity
         Destroy(gameObject);
     }
 
-    private void trajectoryUpdate(float time) { AI(time); }
+    private void trajectoryUpdate(float time) 
+    {
+        AI(time);
+
+        if (Vector2.Distance(RB.position, PlayerScript.instance.position) > 30) Destroy(this.gameObject);
+    }
     public virtual void onSpawnIn() { /*...*/ }
     public abstract void AI(float DeltaTime);
 }

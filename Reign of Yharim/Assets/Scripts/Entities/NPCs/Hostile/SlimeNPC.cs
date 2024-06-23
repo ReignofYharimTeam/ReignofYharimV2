@@ -11,6 +11,7 @@ public class SlimeNPC : NPC
     [SerializeField] private float JumpStrenght;
     [SerializeField] private float JumpStrenghtXAxis;
     [SerializeField] private GameObject Alarm;
+    [SerializeField] private EnemyProjectile proj;
     private Vector2 SpawnPosition;
     private int Direction;
     private int Slides = 0;
@@ -104,5 +105,6 @@ public class SlimeNPC : NPC
     public void Jump()
     {
         velocity += new Vector2(Direction * JumpStrenghtXAxis, JumpStrenght);
+        Projectile.SpawnEnemyProjectile(proj, this.position, Vector2.zero, this);
     }
 }
