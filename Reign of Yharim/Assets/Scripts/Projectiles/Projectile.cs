@@ -39,15 +39,16 @@ public abstract class Projectile : MonoBehaviour, IEntity
         return projClass;
     }
 
-    public static EnemyProjectile SpawnEnemyProjectile(EnemyProjectile proj, Vector2 spawnPos, Vector2 angle, bool trackPlayer = false)
+    public static EnemyProjectile SpawnEnemyProjectile(EnemyProjectile proj, Vector2 spawnPos, Vector2 angle, NPC parentNPC)
     {
         GameObject newProjectile = Instantiate(proj.gameObject);
         newProjectile.transform.parent = null;
 
         EnemyProjectile projClass = newProjectile.GetComponent<EnemyProjectile>();
+        projClass.hurtBox.npcClass = parentNPC;
 
         SceneManager.MoveGameObjectToScene(newProjectile.gameObject, SceneManager.GetSceneByName(BiomeSystem.instance.currentScene.SceneName));
-        Debug.Log(angle);
+        projClass.RB.position = spawnPos;
         projClass.RB.velocity = new Vector2(angle.normalized.x * projClass.speed, angle.normalized.y * projClass.speed);
         projClass.transform.rotation = Quaternion.AngleAxis(Mathf.Atan2(angle.normalized.y, angle.normalized.x) * Mathf.Rad2Deg, Vector3.forward);
         projClass.onSpawnIn();
@@ -66,7 +67,5 @@ public abstract class Projectile : MonoBehaviour, IEntity
 
     private void trajectoryUpdate(float time) { AI(time); }
     public virtual void onSpawnIn() { /*...*/ }
-
-
-    public virtual void AI(float DeltaTime) { /*...*/ }
+    public abstract void AI(float DeltaTime);
 }

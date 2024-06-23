@@ -1,0 +1,21 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+public class ProjectileHurtbox : MonoBehaviour //box that deals out damage
+{
+    public NPC npcClass;
+    public float XKB = 25f;
+    public float YKB = 5f;
+    public float YKBJumpUp = 15f;
+    public float damage = 1f;
+
+    private void OnTriggerStay2D(Collider2D collision)
+    {
+        /* if (collision.gameObject.TryGetComponent(out NPCHitBox npcHitBox) && transform.parent != collision.transform.parent) //for damaging other NPCs
+            npcHitBox.Damage(npcClass.damageValue); */
+
+        if (collision.gameObject.TryGetComponent(out PlayerHitBox playerHitBox))
+            if (npcClass.canDamagePlayer)
+                npcClass.damagePlayer(XKB, YKB, YKBJumpUp, damage);
+    }
+}

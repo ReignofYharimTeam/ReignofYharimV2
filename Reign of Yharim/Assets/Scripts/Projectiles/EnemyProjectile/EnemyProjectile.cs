@@ -5,6 +5,8 @@ using UnityEngine;
 public class EnemyProjectile : Projectile
 {
     public bool targetPlayer = false;
+    public ProjectileHurtbox hurtBox;
+    public DestructableEnemyProjectileHitBox hitBox;
 
     public virtual void onContactWithPlayer()
     {
@@ -21,4 +23,6 @@ public class EnemyProjectile : Projectile
         
         if (col.IsTouchingLayers(1 << LayerMask.NameToLayer("Player"))) onContactWithPlayer();
     }
+
+    public virtual void OnDestruction() { /*...*/ }
 }
