@@ -745,8 +745,8 @@ SpriteShapeRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 398727283b1549049b25a32b4bd3e759, type: 2}
+  - {fileID: 2100000, guid: 398727283b1549049b25a32b4bd3e759, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -623430,8 +623430,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: -104.46939, y: 39.5028, z: 0}
-    m_Extent: {x: 1070.8927, y: 51.892197, z: 0}
+    m_Center: {x: -104.46463, y: 39.50095, z: 0}
+    m_Extent: {x: 1070.8909, y: 51.89175, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0
