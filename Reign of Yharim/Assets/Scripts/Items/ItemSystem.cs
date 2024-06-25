@@ -13,6 +13,7 @@ public class ItemSystem : MonoBehaviour
     [SerializeField] public GameObject testItem;
     [SerializeField] public GameObject testItem2;
     [SerializeField] public GameObject wulfrumScrap;
+    [SerializeField] public GameObject windBlade;
 
     public float pickupDebounceTime;
     public float ySpeedForDroppingItem;
@@ -22,7 +23,7 @@ public class ItemSystem : MonoBehaviour
     {
         Instance = this;
 
-        ItemStack.createItemStack(testItem, 1, new Vector2(-50, 30), Vector2.zero);
+        ItemStack.createItemStack(windBlade, 1, new Vector2(-50, 30), Vector2.zero);
         ItemStack.createItemStack(testItem, 1, new Vector2(-49, 30), Vector2.zero);
         ItemStack.createItemStack(testItem, 1, new Vector2(-48, 30), Vector2.zero);
         ItemStack.createItemStack(testItem2, 1, new Vector2(-47, 30), Vector2.zero);

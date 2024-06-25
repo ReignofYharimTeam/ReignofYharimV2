@@ -9,14 +9,14 @@ public class WMaidBodyPillow : ItemObject
 
     [SerializeField] public GameObject testProj;
 
-    static PlayerProjectile proj;
+    static FriendlyProjectile proj;
 
     public override void onUse(ItemStack stack, MouseButton button)
     {
         if (button == MouseButton.Left)
         {
-            proj = Projectile.SpawnPlayerProjectile(testProj.GetComponent<PlayerProjectile>(), PlayerScript.instance.position,
-                ((Vector2)Camera.main.ScreenToWorldPoint(Input.mousePosition) - PlayerScript.instance.position).normalized);
+            proj = Projectile.SpawnFriendlyProjectile(testProj.GetComponent<FriendlyProjectile>(), PlayerScript.instance.position,
+                ((Vector2)Camera.main.ScreenToWorldPoint(Input.mousePosition) - PlayerScript.instance.position).normalized, 5f);
         }
     }
 

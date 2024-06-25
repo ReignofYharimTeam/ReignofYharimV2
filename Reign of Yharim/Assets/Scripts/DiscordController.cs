@@ -37,7 +37,7 @@ public class DiscordController : MonoBehaviour
 
 	void Update() 
 	{
-		discord.RunCallbacks();
+		//discord.RunCallbacks();
 	}
 
 	void OnDisable()

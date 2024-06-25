@@ -2,11 +2,10 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EnemyProjectile : Projectile
+public class HostileProjectile : Projectile
 {
     public bool targetPlayer = false;
-    public ProjectileHurtbox hurtBox;
-    public DestructableEnemyProjectileHitBox hitBox;
+    public HostileProjHurtbox hurtBox;
 
     public override void AI(float DeltaTime)
     {

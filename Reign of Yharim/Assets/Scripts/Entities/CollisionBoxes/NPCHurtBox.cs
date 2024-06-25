@@ -13,6 +13,8 @@ public class NPCHurtbox : MonoBehaviour //box that deals out damage
         /* if (collision.gameObject.TryGetComponent(out NPCHitBox npcHitBox) && transform.parent != collision.transform.parent) //for damaging other NPCs
             npcHitBox.Damage(npcClass.damageValue); */
 
+
+        //for damaging the player (player damage is handled in NPCs)
         if (collision.gameObject.TryGetComponent(out PlayerHitBox playerHitBox))
             if (npcClass.canDamagePlayer)
                 npcClass.damagePlayer(XKB, YKB, YKBJumpUp);

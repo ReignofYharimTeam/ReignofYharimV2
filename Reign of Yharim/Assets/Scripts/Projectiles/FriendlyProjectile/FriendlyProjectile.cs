@@ -3,9 +3,10 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PlayerProjectile : Projectile
+public class FriendlyProjectile : Projectile
 {
     [NonSerialized] public NPC target = null;
+    public FriendlyProjHurtBox hurtBox;
 
     public virtual void onContactWithNPC()
     {

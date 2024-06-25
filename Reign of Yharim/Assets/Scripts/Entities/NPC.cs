@@ -25,7 +25,6 @@ public abstract class NPC : MonoBehaviour, IEntity
     public float gravityTerminalVelocity = 30;
     public float gravity = 8f;
     public bool canDamagePlayer;
-    public HurtSpawner hurtSpawner;
     public Vector2 position
     {
         get => RB.position;
@@ -103,8 +102,8 @@ public abstract class NPC : MonoBehaviour, IEntity
     {
         if (!playerImmunityToThisNpc)
         {
-            if (damage != null) PlayerScript.instance.damage((float) damage);
-            else PlayerScript.instance.damage(damageValue);
+            if (damage != null) PlayerScript.instance.damage((float) damage); //if a damage value has been set in damageplayer, damage the player by that amount
+            else PlayerScript.instance.damage(damageValue); //if the value is not set, just use the one in the class
             Vector2 knockback = (PlayerScript.instance.position - position).normalized;
             if (knockback.x >= 0) knockback.Set(1, knockback.y);
             else knockback.Set(-1, knockback.y);

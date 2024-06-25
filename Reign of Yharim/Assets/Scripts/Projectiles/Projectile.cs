@@ -24,11 +24,14 @@ public abstract class Projectile : MonoBehaviour, IEntity
 
     SpriteRenderer IEntity.SpriteRenderer => Renderer;
 
-    public static PlayerProjectile SpawnPlayerProjectile(PlayerProjectile proj, Vector2 spawnPos, Vector2 angle, NPC target = null)
+    public static FriendlyProjectile SpawnFriendlyProjectile(FriendlyProjectile proj, Vector2 spawnPos, Vector2 angle, float damage, NPC parentFriendly = null, NPC target = null) //not all friendly projectiles will be shot by the player 
     {
         GameObject newProjectile = Instantiate(proj.gameObject);
         newProjectile.transform.parent = null;
-        PlayerProjectile projClass = newProjectile.GetComponent<PlayerProjectile>();
+
+        FriendlyProjectile projClass = newProjectile.GetComponent<FriendlyProjectile>();
+        projClass.hurtBox.npcClass = parentFriendly;
+        projClass.hurtBox.damage = damage;
 
         SceneManager.MoveGameObjectToScene(newProjectile.gameObject, SceneManager.GetSceneByName(BiomeSystem.instance.currentScene.SceneName));
         projClass.target = target;
@@ -39,13 +42,14 @@ public abstract class Projectile : MonoBehaviour, IEntity
         return projClass;
     }
 
-    public static EnemyProjectile SpawnEnemyProjectile(EnemyProjectile proj, Vector2 spawnPos, Vector2 angle, NPC parentNPC)
+    public static HostileProjectile SpawnHostileProjectile(HostileProjectile proj, Vector2 spawnPos, Vector2 angle, NPC parentNPC, float damage)
     {
         GameObject newProjectile = Instantiate(proj.gameObject);
         newProjectile.transform.parent = null;
 
-        EnemyProjectile projClass = newProjectile.GetComponent<EnemyProjectile>();
+        HostileProjectile projClass = newProjectile.GetComponent<HostileProjectile>();
         projClass.hurtBox.npcClass = parentNPC;
+        projClass.hurtBox.damage = damage;
 
         SceneManager.MoveGameObjectToScene(newProjectile.gameObject, SceneManager.GetSceneByName(BiomeSystem.instance.currentScene.SceneName));
         projClass.RB.position = spawnPos;

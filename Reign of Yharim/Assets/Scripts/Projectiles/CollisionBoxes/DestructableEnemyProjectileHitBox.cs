@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class DestructableEnemyProjectileHitBox : MonoBehaviour
 {
-    EnemyProjectile projectile;
+    HostileProjectile projectile;
 
     private void OnTriggerStay2D(Collider2D collision)
     {

@@ -13,8 +13,8 @@ public class BrysonBodyPillow : ItemObject
     {
         if (button == MouseButton.Left)
         {
-            Projectile.SpawnPlayerProjectile(testProj.GetComponent<PlayerProjectile>(), PlayerScript.instance.position,
-                ((Vector2)Camera.main.ScreenToWorldPoint(Input.mousePosition) - PlayerScript.instance.position).normalized);
+            Projectile.SpawnFriendlyProjectile(testProj.GetComponent<FriendlyProjectile>(), PlayerScript.instance.position,
+                ((Vector2)Camera.main.ScreenToWorldPoint(Input.mousePosition) - PlayerScript.instance.position).normalized, 5f);
         }
     }
 }
