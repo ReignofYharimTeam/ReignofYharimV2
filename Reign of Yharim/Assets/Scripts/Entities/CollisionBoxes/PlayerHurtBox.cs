@@ -14,7 +14,7 @@ public class PlayerHurtBox : MonoBehaviour
 
     private void OnTriggerStay2D(Collider2D collision)
     {
-        if (collision.gameObject.TryGetComponent(out NPCHitBox npcHitbox))
+        if (collision.gameObject.TryGetComponent(out HostileNPCHitBox npcHitbox))
             npcHitbox.Damage(5f, 25f, 5f, 15f); //until the item damage system is implemented, deal 5 damage from every player hurtbox
 
         if (collision.gameObject.TryGetComponent(out HostileProjHitBox projHitBox))

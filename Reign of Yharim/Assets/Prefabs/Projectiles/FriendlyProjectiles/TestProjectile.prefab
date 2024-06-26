@@ -90,6 +90,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 45bacb02f41f2194ba9b38965561ee78, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  npcClass: {fileID: 0}
   XKB: 25
   YKB: 5
   YKBJumpUp: 15
@@ -266,7 +267,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b1b5060421263446b74f8601d3abbae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 1
+  speed: 11
   canCollideWithWalls: 1
   pierces: 0
   RB: {fileID: 6451925225448882870}

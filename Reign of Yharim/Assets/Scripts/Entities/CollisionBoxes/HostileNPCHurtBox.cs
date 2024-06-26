@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class NPCHurtbox : MonoBehaviour //box that deals out damage
+public class HostileNPCHurtbox : MonoBehaviour //box that deals out damage
 {
     public NPC npcClass;
     public float XKB = 25f;

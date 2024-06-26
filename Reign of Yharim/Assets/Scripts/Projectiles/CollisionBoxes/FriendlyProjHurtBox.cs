@@ -14,12 +14,12 @@ public class FriendlyProjHurtBox : MonoBehaviour
     {
         if (npcClass == null)
         {
-            if (collision.gameObject.TryGetComponent(out NPCHitBox npcHitbox))
+            if (collision.gameObject.TryGetComponent(out HostileNPCHitBox npcHitbox))
                 npcHitbox.Damage(damage, 25f, 5f, 15f);
         }
         else //for friendly projectiles fired by an NPC
         {
-            if (collision.gameObject.TryGetComponent(out NPCHitBox npcHitBox) && transform.parent != collision.transform.parent) //for damaging other NPCs
+            if (collision.gameObject.TryGetComponent(out HostileNPCHitBox npcHitBox) && transform.parent != collision.transform.parent) //for damaging other NPCs
                 npcHitBox.Damage(npcClass.damageValue, 25f, 5f, 15f);
         }
     }

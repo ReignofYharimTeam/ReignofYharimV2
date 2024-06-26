@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class NPCHitBox : MonoBehaviour //box that recieves damage
+public class HostileNPCHitBox : MonoBehaviour //box that recieves damage
 {
     public NPC npcClass;
 
