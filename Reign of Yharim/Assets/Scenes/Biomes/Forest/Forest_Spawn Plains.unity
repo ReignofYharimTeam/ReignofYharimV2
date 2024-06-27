@@ -623509,8 +623509,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: -104.46298, y: 39.503, z: 0}
-    m_Extent: {x: 1070.8956, y: 51.8935, z: 0}
+    m_Center: {x: -104.47095, y: 39.5033, z: 0}
+    m_Extent: {x: 1070.8914, y: 51.8905, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0

@@ -23,7 +23,7 @@ public class DronNPC : NPC
             ActionFlag = true;
             doAfterSeconds(1f, () =>
             {
-                Projectile.SpawnFriendlyProjectile(proj, position, ((Vector2)Camera.main.ScreenToWorldPoint(Input.mousePosition) - PlayerScript.instance.position).normalized, 5f, this);
+                Projectile.SpawnFriendlyProjectile(proj, position, ((Vector2)Camera.main.ScreenToWorldPoint(Input.mousePosition) - (Vector2)transform.position).normalized, 5f, this);
                 ActionFlag = false;
             });
         }
