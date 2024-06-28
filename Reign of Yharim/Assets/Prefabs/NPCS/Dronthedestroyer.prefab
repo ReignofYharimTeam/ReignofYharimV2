@@ -327,7 +327,7 @@ MonoBehaviour:
   gravityTerminalVelocity: 30
   gravity: 8
   canDamagePlayer: 0
-  proj: {fileID: 1311437643346911415, guid: af1a8806f73e1114c928a5d801d31377, type: 3}
+  proj: {fileID: 8423710231928268904, guid: af1a8806f73e1114c928a5d801d31377, type: 3}
 --- !u!1 &6084934658181006811
 GameObject:
   m_ObjectHideFlags: 0
