@@ -10,10 +10,10 @@ public class ItemSystem : MonoBehaviour
     [SerializeField] public GameObject hand;
     [SerializeField] public GameObject InventoryObject;
     [SerializeField] public GameObject WorldItems;
-    [SerializeField] public GameObject testItem;
-    [SerializeField] public GameObject testItem2;
-    [SerializeField] public GameObject wulfrumScrap;
-    [SerializeField] public GameObject windBlade;
+    [SerializeField] public BrysonBodyPillow testItem;
+    [SerializeField] public WMaidBodyPillow testItem2;
+    [SerializeField] public WulfrumScrap wulfrumScrap;
+    [SerializeField] public WindBlade windBlade;
 
     public float pickupDebounceTime;
     public float ySpeedForDroppingItem;

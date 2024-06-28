@@ -23,9 +23,12 @@ public abstract class ItemObject : MonoBehaviour
     public virtual void onDespawn(ItemStack stack) { }
     public virtual void OnUpdate(ItemStack stack) { }
     public virtual void onUse(ItemStack stack, MouseButton button) { }
+    public virtual void onMouseDown(ItemStack stack, MouseButton button) { }
+    public virtual void onMouseUp(ItemStack stack, MouseButton button) { }
     public virtual void UpdateInInventory(ItemStack stack) { }
     public virtual void UpdateInHand(ItemStack stack) { }
     public virtual void UpdateOnGround(ItemStack stack) { }
     public virtual void onStateChanged(ItemStack stack, State newState) { }
     public virtual void onCreation(ItemStack stack) { }
+    public virtual void onAbsorbIntoAnotherStack(ItemStack stack, ItemStack stackAbsorbing) { }
 }

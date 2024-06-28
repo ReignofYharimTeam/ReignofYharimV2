@@ -30,8 +30,8 @@ public class ItemSlot : MonoBehaviour, IPointerClickHandler, IPointerEnterHandle
                 if (!PlayerUIManager.Instance.inPlayerCursorItemObject.EmptyItemStack)
                 {
                     PlayerUIManager.Instance.ItemInfoScreen.SetActive(true);
-                    PlayerUIManager.Instance.ItemInfoTitle.text = PlayerUIManager.Instance.inPlayerCursorItemObject.ItemObject.itemName;
-                    PlayerUIManager.Instance.ItemInfoDescription.text = PlayerUIManager.Instance.inPlayerCursorItemObject.ItemObject.itemDesc;
+                    PlayerUIManager.Instance.ItemInfoTitle.text = PlayerUIManager.Instance.inPlayerCursorItemObject.itemObject.itemName;
+                    PlayerUIManager.Instance.ItemInfoDescription.text = PlayerUIManager.Instance.inPlayerCursorItemObject.itemObject.itemDesc;
                 }
             }
         } else if (eventData.button == PointerEventData.InputButton.Right)
@@ -43,8 +43,8 @@ public class ItemSlot : MonoBehaviour, IPointerClickHandler, IPointerEnterHandle
             } else
             {
                 PlayerUIManager.Instance.ItemInfoScreen.SetActive(true);
-                PlayerUIManager.Instance.ItemInfoTitle.text = itemStack.GetComponent<ItemStack>().ItemObject.itemName;
-                PlayerUIManager.Instance.ItemInfoDescription.text = itemStack.GetComponent<ItemStack>().ItemObject.itemDesc;
+                PlayerUIManager.Instance.ItemInfoTitle.text = itemStack.GetComponent<ItemStack>().itemObject.itemName;
+                PlayerUIManager.Instance.ItemInfoDescription.text = itemStack.GetComponent<ItemStack>().itemObject.itemDesc;
             }
         }
     }
@@ -56,8 +56,8 @@ public class ItemSlot : MonoBehaviour, IPointerClickHandler, IPointerEnterHandle
             if (!itemStack.GetComponent<ItemStack>().EmptyItemStack)
             {
                 PlayerUIManager.Instance.ItemInfoScreen.SetActive(true);
-                PlayerUIManager.Instance.ItemInfoTitle.text = itemStack.GetComponent<ItemStack>().ItemObject.itemName;
-                PlayerUIManager.Instance.ItemInfoDescription.text = itemStack.GetComponent<ItemStack>().ItemObject.itemDesc;
+                PlayerUIManager.Instance.ItemInfoTitle.text = itemStack.GetComponent<ItemStack>().itemObject.itemName;
+                PlayerUIManager.Instance.ItemInfoDescription.text = itemStack.GetComponent<ItemStack>().itemObject.itemDesc;
             }
             else
             {

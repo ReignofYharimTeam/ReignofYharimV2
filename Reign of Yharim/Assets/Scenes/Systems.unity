@@ -2971,10 +2971,10 @@ MonoBehaviour:
   hand: {fileID: 1724094499}
   InventoryObject: {fileID: 1209020963}
   WorldItems: {fileID: 1773185009}
-  testItem: {fileID: 4335260374994404588, guid: 7869c7924e948134eb3801653fd0518d, type: 3}
-  testItem2: {fileID: 4335260374994404588, guid: f6e3183ff8fa16740b89ce67a1f0a8b3, type: 3}
-  wulfrumScrap: {fileID: 2084156317201357832, guid: ffc8b14e993e92f4897b0f2eca5f4594, type: 3}
-  windBlade: {fileID: 2084156317201357832, guid: d9c6adf663b73f64c9a5d055c4246f6f, type: 3}
+  testItem: {fileID: 7517702884836356426, guid: 7869c7924e948134eb3801653fd0518d, type: 3}
+  testItem2: {fileID: -6069919068335248187, guid: f6e3183ff8fa16740b89ce67a1f0a8b3, type: 3}
+  wulfrumScrap: {fileID: 2919399050553986300, guid: ffc8b14e993e92f4897b0f2eca5f4594, type: 3}
+  windBlade: {fileID: 7395691080015804300, guid: d9c6adf663b73f64c9a5d055c4246f6f, type: 3}
   pickupDebounceTime: 3
   ySpeedForDroppingItem: 1
   xSpeedForDroppingItem: 7.5

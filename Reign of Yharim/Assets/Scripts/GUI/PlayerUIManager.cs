@@ -84,7 +84,7 @@ public class PlayerUIManager : MonoBehaviour
                     if (!inPlayerCursorItemObject.GetComponent<ItemStack>().changeStateToInventory())
                     {
                         inPlayerCursorItemObject.GetComponent<ItemStack>().dropDebounce = true;
-                        inPlayerCursorItemObject.GetComponent<ItemStack>().ItemObject.onDropped(inPlayerCursorItemObject.GetComponent<ItemStack>());
+                        inPlayerCursorItemObject.GetComponent<ItemStack>().itemObject.onDropped(inPlayerCursorItemObject.GetComponent<ItemStack>());
                         inPlayerCursorItemObject.GetComponent<ItemStack>().changeStateToGround(PlayerScript.instance.transform.position, PlayerScript.instance.flipped ?
                             new Vector2(-ItemSystem.Instance.xSpeedForDroppingItem, 1) : new Vector2(ItemSystem.Instance.xSpeedForDroppingItem, ItemSystem.Instance.ySpeedForDroppingItem));
                         ItemInfoScreen.SetActive(false);
@@ -101,7 +101,7 @@ public class PlayerUIManager : MonoBehaviour
             if (Input.GetMouseButtonDown(1) && !inPlayerCursorItemObject.GetComponent<ItemStack>().EmptyItemStack)
             {
                 inPlayerCursorItemObject.GetComponent<ItemStack>().dropDebounce = true;
-                inPlayerCursorItemObject.GetComponent<ItemStack>().ItemObject.onDropped(inPlayerCursorItemObject.GetComponent<ItemStack>());
+                inPlayerCursorItemObject.GetComponent<ItemStack>().itemObject.onDropped(inPlayerCursorItemObject.GetComponent<ItemStack>());
                 inPlayerCursorItemObject.GetComponent<ItemStack>().changeStateToGround(PlayerScript.instance.transform.position, PlayerScript.instance.flipped ? 
                     new Vector2(-ItemSystem.Instance.xSpeedForDroppingItem, 1) : new Vector2(ItemSystem.Instance.xSpeedForDroppingItem, ItemSystem.Instance.ySpeedForDroppingItem));
                 inPlayerCursorItemObject = ItemSystem.Instance.emptyItemStack.GetComponent<ItemStack>();
@@ -111,7 +111,7 @@ public class PlayerUIManager : MonoBehaviour
             if (!inPlayerCursorItemObject.EmptyItemStack)
             {
                 itemCursor.color = Color.white;
-                itemCursor.sprite = inPlayerCursorItemObject.GetComponent<ItemStack>().ItemObject.ItemRenderer.sprite;
+                itemCursor.sprite = inPlayerCursorItemObject.GetComponent<ItemStack>().itemObject.ItemRenderer.sprite;
                 itemCursor.rectTransform.position = (Vector2)Camera.main.ScreenToWorldPoint(Input.mousePosition);
             }
             else
@@ -124,13 +124,23 @@ public class PlayerUIManager : MonoBehaviour
         {
             if (Input.GetMouseButtonDown(0) && itemObjectInHand != null)
             {
+                itemObjectInHand.GetComponent<ItemObject>().onMouseDown(Slots[selectedHand].itemStack.GetComponent<ItemStack>(), MouseButton.Left);
                 itemObjectInHand.GetComponent<ItemObject>().onUse(Slots[selectedHand].itemStack.GetComponent<ItemStack>(), MouseButton.Left);
             }
-
             if (Input.GetMouseButtonDown(1) && itemObjectInHand != null)
             {
+                itemObjectInHand.GetComponent<ItemObject>().onMouseDown(Slots[selectedHand].itemStack.GetComponent<ItemStack>(), MouseButton.Right);
                 itemObjectInHand.GetComponent<ItemObject>().onUse(Slots[selectedHand].itemStack.GetComponent<ItemStack>(),MouseButton.Right);
             }
+            if (Input.GetMouseButtonUp(0) && itemObjectInHand != null)
+            {
+                itemObjectInHand.GetComponent<ItemObject>().onMouseUp(Slots[selectedHand].itemStack.GetComponent<ItemStack>(), MouseButton.Left);
+            }
+            if (Input.GetMouseButtonUp(1) && itemObjectInHand != null)
+            {
+                itemObjectInHand.GetComponent<ItemObject>().onMouseUp(Slots[selectedHand].itemStack.GetComponent<ItemStack>(), MouseButton.Right);
+            }
+
         }
 
         for (int i = 0; i < numberKeyCodes.Length; i++)
