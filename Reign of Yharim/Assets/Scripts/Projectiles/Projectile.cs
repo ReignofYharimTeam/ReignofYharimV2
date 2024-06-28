@@ -24,37 +24,33 @@ public abstract class Projectile : MonoBehaviour, IEntity
 
     SpriteRenderer IEntity.SpriteRenderer => Renderer;
 
-    public static FriendlyProjectile SpawnFriendlyProjectile(FriendlyProjectile proj, Vector2 spawnPos, Vector2 angle, float damage, NPC parentFriendly = null, NPC target = null) //not all friendly projectiles will be shot by the player 
+    public static T SpawnFriendlyProjectile<T>(T proj, Vector2 spawnPos, Vector2 angle, float damage, NPC parentFriendly = null, NPC target = null) where T : FriendlyProjectile //not all friendly projectiles will be shot by the player 
     {
-        GameObject newProjectile = Instantiate(proj.gameObject);
+        GameObject newProjectile = Instantiate(proj.gameObject, spawnPos, Quaternion.AngleAxis(Mathf.Atan2(angle.normalized.y, angle.normalized.x) * Mathf.Rad2Deg, Vector3.forward));
         newProjectile.transform.parent = null;
 
-        FriendlyProjectile projClass = newProjectile.GetComponent<FriendlyProjectile>();
+        T projClass = newProjectile.GetComponent<T>();
         projClass.hurtBox.npcClass = parentFriendly;
         projClass.hurtBox.damage = damage;
 
         SceneManager.MoveGameObjectToScene(newProjectile.gameObject, SceneManager.GetSceneByName(BiomeSystem.instance.currentScene.SceneName));
         projClass.target = target;
-        projClass.RB.position = spawnPos;
         projClass.RB.velocity = new Vector2(angle.normalized.x * projClass.speed, angle.normalized.y * projClass.speed);
-        projClass.transform.rotation = Quaternion.AngleAxis(Mathf.Atan2(angle.normalized.y, angle.normalized.x) * Mathf.Rad2Deg, Vector3.forward);
         projClass.onSpawnIn();
         return projClass;
     }
 
-    public static HostileProjectile SpawnHostileProjectile(HostileProjectile proj, Vector2 spawnPos, Vector2 angle, NPC parentNPC, float damage)
+    public static T SpawnHostileProjectile<T>(T proj, Vector2 spawnPos, Vector2 angle, NPC parentNPC, float damage) where T : HostileProjectile
     {
-        GameObject newProjectile = Instantiate(proj.gameObject);
+        GameObject newProjectile = Instantiate(proj.gameObject, spawnPos, Quaternion.AngleAxis(Mathf.Atan2(angle.normalized.y, angle.normalized.x) * Mathf.Rad2Deg, Vector3.forward));
         newProjectile.transform.parent = null;
 
-        HostileProjectile projClass = newProjectile.GetComponent<HostileProjectile>();
+        T projClass = newProjectile.GetComponent<T>();
         projClass.hurtBox.npcClass = parentNPC;
         projClass.hurtBox.damage = damage;
 
         SceneManager.MoveGameObjectToScene(newProjectile.gameObject, SceneManager.GetSceneByName(BiomeSystem.instance.currentScene.SceneName));
-        projClass.RB.position = spawnPos;
         projClass.RB.velocity = new Vector2(angle.normalized.x * projClass.speed, angle.normalized.y * projClass.speed);
-        projClass.transform.rotation = Quaternion.AngleAxis(Mathf.Atan2(angle.normalized.y, angle.normalized.x) * Mathf.Rad2Deg, Vector3.forward);
         projClass.onSpawnIn();
         return projClass;
     }
