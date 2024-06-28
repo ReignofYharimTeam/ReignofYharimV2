@@ -190,8 +190,8 @@ GameObject:
   - component: {fileID: 6668646770975533581}
   - component: {fileID: 3708389112336202692}
   - component: {fileID: 7034571075623330163}
-  - component: {fileID: 1311437643346911415}
   - component: {fileID: 9118709332370827073}
+  - component: {fileID: 8423710231928268904}
   m_Layer: 10
   m_Name: AresPlasmaFireball
   m_TagString: Untagged
@@ -288,25 +288,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1.325676, y: 3.6101456}
   m_EdgeRadius: 0
---- !u!114 &1311437643346911415
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2701395867466367229}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2b1b5060421263446b74f8601d3abbae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  speed: 20
-  canCollideWithWalls: 1
-  pierces: 0
-  RB: {fileID: 3708389112336202692}
-  col: {fileID: 7034571075623330163}
-  Renderer: {fileID: 8439289192894503373}
-  hurtBox: {fileID: 479491642863931998}
 --- !u!95 &9118709332370827073
 Animator:
   serializedVersion: 5
@@ -328,3 +309,22 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &8423710231928268904
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2701395867466367229}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c19fa6a3b7f9e02438fa64da989c1d8e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  speed: 1
+  canCollideWithWalls: 1
+  pierces: 0
+  RB: {fileID: 3708389112336202692}
+  col: {fileID: 7034571075623330163}
+  Renderer: {fileID: 8439289192894503373}
+  hurtBox: {fileID: 479491642863931998}

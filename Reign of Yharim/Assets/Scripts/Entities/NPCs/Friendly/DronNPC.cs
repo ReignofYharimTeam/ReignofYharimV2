@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class DronNPC : NPC
 {
-    [SerializeField] private FriendlyProjectile proj;
+    [SerializeField] private TestProjectile proj;
     private bool ActionFlag = false;
 
     public override void AIStart()
