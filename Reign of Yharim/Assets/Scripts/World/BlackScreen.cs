@@ -6,7 +6,6 @@ using UnityEngine.Serialization;
 using UnityEngine.SceneManagement;
 using FMODUnity;
 using FMOD.Studio;
-using Discord;
 
 public class BlackScreen : MonoBehaviour 
 {

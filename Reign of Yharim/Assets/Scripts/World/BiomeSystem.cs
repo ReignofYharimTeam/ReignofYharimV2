@@ -6,7 +6,6 @@ using UnityEngine.Serialization;
 using UnityEngine.SceneManagement;
 using FMODUnity;
 using FMOD.Studio;
-using Discord;
 
 [System.Serializable]
 public class BiomeData
@@ -58,29 +57,6 @@ public class BiomeSystem : MonoBehaviour
 		{
 			prevBiome = currentBiome;
 			currentBiomeData = GetData(currentBiome);
-			var activityManager = DiscordController.discord.GetActivityManager();
-			var activity = new Discord.Activity {};
-			if (!EventTrigger.devDebugMode)
-				activity = new Discord.Activity
-				{
-					Details = $"You have been a Calamity to my reign",
-					State = $"In the {currentBiomeData.biomeDisplayName}",
-					Assets = new Discord.ActivityAssets { LargeImage = "logo" }
-				};
-			else
-				activity = new Discord.Activity
-				{
-					Details = $"Debug mode",
-					State = $"Debugging {currentBiome}",
-					Assets = new Discord.ActivityAssets { LargeImage = "debug", SmallImage = "logocircle" }
-				};
-			activityManager.UpdateActivity(activity, (res) =>
-			{
-				if (res == Discord.Result.Ok)
-				{
-					Debug.Log($"Discord Status Updated, Debug mode {EventTrigger.devDebugMode}");
-				}
-			});
 		}
 		float count = WorldTime.instance.count;
 		bool day = WorldTime.instance.day;

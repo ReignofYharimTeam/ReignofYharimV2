@@ -23,6 +23,5 @@ public class GameSettings : MonoBehaviour
 			Debug.LogError($"Found more than one {this.name} script loaded");
 		}
 		instance = this;
-		gameObject.AddComponent<DiscordController>();
 	}
 }
