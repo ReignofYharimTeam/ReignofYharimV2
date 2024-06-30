@@ -130,8 +130,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ItemRenderer: {fileID: 8258784976757393111}
-  itemAffectedByWorldGravity: 0
   itemName: 
   itemDesc: 
   canDespawn: 0
   canBeHeld: 0
+  itemAffectedByWorldGravity: 0

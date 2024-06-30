@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 3893653095322541110}
   - component: {fileID: 6176269945858245232}
   - component: {fileID: 2413083588584946632}
-  m_Layer: 8
+  m_Layer: 9
   m_Name: WindBlade
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -149,7 +149,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8093415584500408717}
   - component: {fileID: 384659938636211047}
-  m_Layer: 8
+  m_Layer: 9
   m_Name: Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}

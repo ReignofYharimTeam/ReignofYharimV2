@@ -99,12 +99,15 @@ public abstract class NPC : MonoBehaviour, IEntity
         }
     }
 
-    public void damagePlayer(float XKnockback, float YKnockback, float YKnockbackJumpUp)
+    public void damagePlayer(float XKnockback, float YKnockback, float YKnockbackJumpUp, float? damage = null)
     {
         if (!playerImmunityToThisNpc)
         {
-            PlayerScript.instance.damage(damageValue);
+            if (damage != null) PlayerScript.instance.damage((float) damage);
+            else PlayerScript.instance.damage(damageValue);
             Vector2 knockback = (PlayerScript.instance.position - position).normalized;
+            if (knockback.x >= 0) knockback.Set(1, knockback.y);
+            else knockback.Set(-1, knockback.y);
             //Debug.Log(knockback);
             PlayerScript.instance.currentSpeed = knockback.x * XKnockback;
             PlayerScript.instance.velocity = new Vector2(knockback.x * XKnockback, knockback.y * YKnockback + YKnockbackJumpUp);
