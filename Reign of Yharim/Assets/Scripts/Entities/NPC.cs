@@ -106,11 +106,10 @@ public abstract class NPC : MonoBehaviour, IEntity
             if (damage != null) PlayerScript.instance.damage((float) damage); //if a damage value has been set in damageplayer, damage the player by that amount
             else PlayerScript.instance.damage(damageValue); //if the value is not set, just use the one in the class
             Vector2 knockback = (PlayerScript.instance.position - position).normalized;
-            if (knockback.x >= 0) knockback.Set(1, knockback.y);
-            else knockback.Set(-1, knockback.y);
+            if (knockback.x >= 0) knockback.x = 1;
+            else knockback.x = - 1;
             //Debug.Log(knockback);
-            PlayerScript.instance.currentSpeed = knockback.x * XKnockback;
-            PlayerScript.instance.velocity = new Vector2(knockback.x * XKnockback, knockback.y * YKnockback + YKnockbackJumpUp);
+            PlayerScript.instance.playerMovement.Knockback(new Vector2(knockback.x * XKnockback, knockback.y * YKnockback + YKnockbackJumpUp));
             playerImmunityToThisNpc = true;
             doAfterSeconds(iFrames, () =>
             {
