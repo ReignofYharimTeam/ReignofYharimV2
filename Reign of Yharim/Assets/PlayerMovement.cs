@@ -1,0 +1,413 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEditor.Tilemaps;
+using UnityEngine;
+using UnityEngine.Rendering.Universal.Internal;
+using UnityEngine.Timeline;
+
+public class PlayerMovement : MonoBehaviour {
+
+    public PlayerScript playerScript;
+
+    public int move = 0;
+    public bool canMove = true;
+    public bool isJumpPressed = false;
+    public float verticalAxes = 0;
+
+    public float moveSpeed = 5;
+    public float accelerationCoefficient = 15;
+
+    public float gravityf = 8;
+    public float terminalVel = 8;
+
+    public float jumpVel = 16;
+    public int jumpTime = 50;
+    public bool isJumping = false;
+
+    public bool isFlying = false;
+    public int flightTime = 5;
+    public float maxFlightSpeed;
+    public float flightAcceleration;
+    public bool hasWings = false;
+
+    public float slamSpeed = 15f;
+    public float slamAcceleration = 1.5f;
+    private bool isSlamming = false;
+
+    public float coyoteTime = 1;
+    public bool isCoyoteTime = false;
+    public bool isCoyoteJump = false;
+
+    [SerializeField]private bool _isGrounded = false;
+    private float lastGroundedY;
+    public float preFallDmgMulti = 10f;
+    public bool fallImmune = false;
+	public float safeFallDistance = 25f;
+    public bool isGrounded
+    {
+        get => _isGrounded;
+        set{
+            if(_isGrounded == true)
+            {
+                if(value == false)
+                {
+                    lastGroundedY = hitBox.bounds.center.y;
+                }
+            }
+            else
+            {
+                if(value == true) FallDamage(lastGroundedY);
+            }
+
+            _isGrounded = value;
+        }
+    }
+
+    public float minSlopeAngle;
+    public float maxSlopeAngle;
+    public Rigidbody2D rb;
+    public Vector2 velocity;
+    [SerializeField]private float desiredSpeed;
+    public LayerMask groundMask;
+    public BoxCollider2D hitBox;
+    public SpriteRenderer mainSprite;
+    public int maxDepth = 10;
+    public float skinWidth;
+    private const float precision = 0.001f;
+
+
+
+    private void Awake()
+    {
+        rb = GetComponent<Rigidbody2D>();
+        hitBox = GetComponent<BoxCollider2D>();
+        playerScript = GetComponent<PlayerScript>();
+    }
+
+	
+	void Update () {
+        
+        move = (int)Input.GetAxisRaw("Horizontal") * (canMove ? 1:0);
+
+        isJumpPressed = Input.GetButton("Jump") && canMove;
+
+        verticalAxes = Input.GetAxis("Vertical") * (canMove ? 1:0);
+
+        if (move>0)
+        {
+            playerScript.flipped = false;
+            float actualSpeed = isGrounded ? Mathf.Sign(velocity.x)*velocity.magnitude : velocity.x;
+            desiredSpeed = Mathf.MoveTowards(actualSpeed, moveSpeed, moveSpeed/accelerationCoefficient);
+        }
+        else if (move<0)
+        {
+            playerScript.flipped = true;
+            float actualSpeed = isGrounded ? Mathf.Sign(velocity.x)*velocity.magnitude : velocity.x;
+            desiredSpeed = Mathf.MoveTowards(actualSpeed, -moveSpeed, moveSpeed/accelerationCoefficient);
+        }
+        else
+        {
+            //not 0 to keep the sign of the previous speed
+            desiredSpeed = Mathf.MoveTowards(desiredSpeed, Mathf.Sign(desiredSpeed)*Mathf.Epsilon, moveSpeed/accelerationCoefficient);
+        }
+
+
+
+
+        if (isJumpPressed && (isGrounded || isCoyoteTime))
+        {
+            isCoyoteJump = isCoyoteTime;
+            isGrounded = false;
+            isCoyoteTime = false;
+            isJumping = true;
+            StartCoroutine(Jump(jumpTime, jumpVel));
+        }
+
+
+
+
+        if(hasWings && verticalAxes > 0 && !(isJumping || isSlamming || isGrounded || !isFlying))
+        {
+            isFlying = true;
+            StartCoroutine(Flight(flightTime, maxFlightSpeed, flightAcceleration));
+        }
+        else if(verticalAxes < 0 && !(isJumping || isSlamming || isGrounded || isFlying))
+        {
+            isSlamming = true;
+            StartCoroutine(Slam(-slamSpeed, slamAcceleration));
+        }
+    }
+
+    private void FixedUpdate()
+    {   
+        if(isGrounded) 
+        {
+            RaycastHit2D collision = Physics2D.BoxCast(hitBox.bounds.center, hitBox.size, 0, Vector2.down, 0.9f, groundMask);
+            if(collision.collider)
+            {
+                //Debug.DrawLine(hitBox.bounds.center, collision.point, Color.blue);
+
+
+                float maxDistance = Mathf.Max(velocity.magnitude, Mathf.Abs(desiredSpeed)) * Time.fixedDeltaTime;
+                int direction = (int)Mathf.Sign(desiredSpeed);
+                List<Vector2> points = GetPath(collision.point, maxDistance, collision.collider.GetComponent<CompositeCollider2D>(), direction);
+                rb.MovePosition(CollideAndSlide(collision.centroid + skinWidth*Vector2.up/2, maxDistance, points) - hitBox.offset);
+            }
+            else 
+            {
+                isGrounded = false;
+
+                StartCoroutine(CoyoteTimer(coyoteTime));
+            }
+            
+        }
+        else
+        {
+            if(!isJumping && !isSlamming && !isFlying) velocity.y = Mathf.MoveTowards(velocity.y, -terminalVel, gravityf*Time.fixedDeltaTime/2);
+
+            float maxDistance = Mathf.Max(velocity.magnitude, Mathf.Abs(desiredSpeed)) * Time.fixedDeltaTime;
+
+            rb.MovePosition(CollideAndSlide(hitBox.bounds.center, maxDistance, new()) - hitBox.offset);
+        }
+    }
+
+
+    private IEnumerator CoyoteTimer(float time)
+    {
+        isCoyoteTime = true;
+        yield return new WaitForSeconds(time);
+        isCoyoteTime = false;
+    }
+
+    private IEnumerator Jump(float time, float speed)
+    {
+        velocity.y = Mathf.Max(speed, velocity.y);
+        while(time >= 0 && Input.GetButton("Jump") && isJumping && !areSimilar(velocity.y, 0))
+        {
+            time--;
+            velocity.y = Mathf.Max(speed, velocity.y);
+            yield return new WaitForFixedUpdate();
+        }
+        isJumping = false;
+    }
+
+    private IEnumerator Flight(int time, float speed, float accel)
+    {
+        while(time >= 0 && Input.GetAxis("Vertical") > 0 && isFlying)
+        {
+            time--; 
+            velocity.y = Mathf.MoveTowards(velocity.y, speed, accel);
+            yield return new WaitForFixedUpdate();
+        }
+        isFlying = false;
+    }
+
+    private IEnumerator Slam(float speed, float accel)
+    {
+        while(Input.GetAxis("Vertical")<0 && isSlamming && !isGrounded)
+        {
+            velocity.y = Mathf.MoveTowards(velocity.y, speed, accel);
+            yield return new WaitForFixedUpdate();
+        }
+        isSlamming = false;
+    }
+
+    private void FallDamage(float lastGroundedY)
+    {
+        if (lastGroundedY > gameObject.transform.position.y)
+		{
+			float falldmgmulti = 1f;
+			if (isSlamming)
+				falldmgmulti = slamSpeed/10;
+			if (hasWings || fallImmune)
+				falldmgmulti = 0f;
+			float falldmg = (preFallDmgMulti*((lastGroundedY-gameObject.transform.position.y)-safeFallDistance))*falldmgmulti;
+			if (falldmg >= 1)
+			{
+				playerScript.damage(falldmg);
+			}
+		}
+    }
+
+    public void Knockback(Vector2 knockbackVector)
+    {
+        isGrounded = false;
+        velocity = knockbackVector;
+    }
+
+
+
+
+
+
+
+
+
+    //Desine sperare qui hic intras
+    private Vector2 CollideAndSlide(Vector2 pos, float maxDistance, List<Vector2> keyPoints, int depth = 0)
+    {
+        
+        //print(string.Join(", ", keyPoints));
+
+        if(depth>maxDepth || (areSimilar(maxDistance, 0) || (areSimilar(velocity.x, 0) && areSimilar(velocity.y, 0))) && depth!=0)
+        {
+            return pos;
+        }
+        
+        float distance;
+        Vector2 direction;
+        if(depth<keyPoints.Count-1)
+        {
+            Debug.DrawLine(keyPoints[depth], keyPoints[depth+1]);
+            isGrounded = true;
+
+            //determine the side collider shifts to when on the edge
+            int sign;
+            if(keyPoints[depth].y - keyPoints[depth+1].y<=-precision) sign = -(int)Mathf.Sign(desiredSpeed);
+            else if(keyPoints[depth].y - keyPoints[depth+1].y>=precision) sign = (int)Mathf.Sign(desiredSpeed);
+            else if(depth+1<keyPoints.Count-1) sign = (int)(Mathf.Sign(keyPoints[depth+1].y-keyPoints[depth+2].y)*Mathf.Sign(desiredSpeed));
+            else sign = (int)Mathf.Sign(desiredSpeed);
+
+            Vector2 closestVertexCentroid = keyPoints[depth+1] + new Vector2(sign, 1) * (hitBox.size + Vector2.one*skinWidth)/2 + hitBox.offset;
+            Debug.DrawLine(pos, closestVertexCentroid, Color.green); 
+
+
+            direction = (keyPoints[depth+1] - keyPoints[depth]).normalized;
+            if(direction == Vector2.zero) {direction = (closestVertexCentroid - pos).normalized;  }
+            if(direction == Vector2.zero) {direction = velocity.normalized;}
+            
+
+
+            distance = Mathf.Min((closestVertexCentroid - pos).magnitude, maxDistance);
+            Debug.DrawRay(closestVertexCentroid, Vector2.up);
+            
+        }
+        else 
+        {
+            distance = maxDistance;
+            velocity.x = desiredSpeed;
+            direction = velocity.normalized;
+
+        }
+        
+        RaycastHit2D collision = Physics2D.BoxCast(pos, hitBox.size, transform.rotation.eulerAngles.z, direction, distance, groundMask);
+
+        if(collision.collider)
+        {
+            maxDistance -= (pos - collision.centroid).magnitude;
+
+
+            float angle = Vector2.Angle(collision.normal, Vector2.up);
+
+            if(angle<maxSlopeAngle && angle>minSlopeAngle)
+            {
+                velocity = desiredSpeed * -Vector2.Perpendicular(collision.normal);
+            }
+            else
+            {
+                velocity -= collision.normal*Vector2.Dot(velocity, collision.normal);
+            }
+
+
+
+            if(collision.collider && angle < maxSlopeAngle) 
+            {
+                if(!isGrounded)
+                {
+                    float maxDist = Mathf.Max(velocity.magnitude, Mathf.Abs(desiredSpeed)) * Time.fixedDeltaTime;
+                    int dir = (int)Mathf.Sign(desiredSpeed);
+                    keyPoints = GetPath(collision.point, maxDist, collision.collider.GetComponent<CompositeCollider2D>(), dir);
+                    keyPoints.InsertRange(0, new Vector2[depth+1]);
+                }
+                isGrounded = true;
+            }
+
+
+
+            return CollideAndSlide(collision.centroid + collision.normal*skinWidth/2, maxDistance, keyPoints, depth+1);
+        }
+        else 
+        {
+            if(depth<keyPoints.Count-1)
+            {
+
+                velocity = Mathf.Abs(desiredSpeed) * direction;
+
+                return CollideAndSlide(pos + direction * distance, maxDistance - distance, keyPoints, depth+1);
+            }
+            else {return pos + direction*distance;}
+        }
+        
+
+    }
+
+
+    private List<Vector2> GetPath(Vector2 point, float maxDistance, CompositeCollider2D composite, int direction, int path = 0)
+    {
+        List<Vector2> points = new();
+        if(!composite) return points;
+        
+
+        if(path<composite.pathCount) composite.GetPath(path, points);
+        else return points;
+
+        //finding edge that point belongs to
+        List<Vector2[]> checkX = new();
+        for(int i = 0; i<points.Count-1; i++)
+        {
+            if((points[i].x-point.x)*(points[i+1].x-point.x)<precision) checkX.Add(new Vector2[]{points[i], points[i+1]});
+        }
+        List<Vector2[]> checkY = new();
+        foreach(Vector2[] i in checkX)
+        {
+            if((i[0].y-point.y)*(i[1].y-point.y)<precision) checkY.Add(i);
+        }
+        List<Vector2> edge = null;
+        foreach(Vector2[] i in checkY)
+        {
+            if(Vector2.Distance(i[0], point)+Vector2.Distance(i[1], point) - Vector2.Distance(i[0], i[1])<precision) {edge = i.ToList<Vector2>(); break;}
+        }
+        
+
+
+        if(edge is null) return GetPath(point, maxDistance, composite, direction, path+1);
+
+        if(direction*(edge[0].x - edge[1].x)>0) edge.Reverse();
+
+        if(Vector2.Angle(Vector2.Perpendicular((edge[1] - edge[0])*direction), Vector2.up)>=maxSlopeAngle) return new List<Vector2>();
+        
+        int index = points.IndexOf(edge[1]);
+        int delta = index - points.IndexOf(edge[0]);
+
+        
+        maxDistance -= Vector2.Distance(point, edge[^1]);
+        while(maxDistance>0)
+        {
+            
+            index = nextIndex(index, delta, points.Count);
+
+            if(Vector2.Angle(Vector2.Perpendicular((points[index] - edge[^1])*direction), Vector2.up)<maxSlopeAngle) edge.Add(points[index]);
+            else {index -= delta; break;}
+
+            float edgeLength = Vector2.Distance(edge[^2], edge[^1]);
+            maxDistance -= edgeLength;
+            
+        }
+        index = nextIndex(index, delta, points.Count);
+        if(Vector2.Angle(Vector2.Perpendicular((points[index] - edge[^1])*direction), Vector2.up)<maxSlopeAngle) edge.Add(points[index]);
+        return edge;
+    }
+    private int nextIndex(int index, int delta, int length)
+    {
+        index += delta;
+        if(index == -1) index = length - 1;
+        else if(index == length) index = 0;
+        return index;
+    }
+
+    private bool areSimilar(float x1, float x2)
+    {
+        return Mathf.Abs(x1 - x2) < precision;
+    }
+}

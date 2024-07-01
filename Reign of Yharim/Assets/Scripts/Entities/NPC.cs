@@ -106,11 +106,10 @@ public abstract class NPC : MonoBehaviour, IEntity
             if (damage != null) PlayerScript.instance.damage((float) damage);
             else PlayerScript.instance.damage(damageValue);
             Vector2 knockback = (PlayerScript.instance.position - position).normalized;
-            if (knockback.x >= 0) knockback.Set(1, knockback.y);
-            else knockback.Set(-1, knockback.y);
+            if (knockback.x >= 0) knockback.x = 1;
+            else knockback.x = - 1;
             //Debug.Log(knockback);
-            PlayerScript.instance.currentSpeed = knockback.x * XKnockback;
-            PlayerScript.instance.velocity = new Vector2(knockback.x * XKnockback, knockback.y * YKnockback + YKnockbackJumpUp);
+            PlayerScript.instance.playerMovement.Knockback(new Vector2(knockback.x * XKnockback, knockback.y * YKnockback + YKnockbackJumpUp));
             playerImmunityToThisNpc = true;
             doAfterSeconds(iFrames, () =>
             {
