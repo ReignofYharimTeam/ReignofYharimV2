@@ -134,6 +134,7 @@ GameObject:
   - component: {fileID: 52258550}
   - component: {fileID: 52258549}
   - component: {fileID: 52258548}
+  - component: {fileID: 52258551}
   m_Layer: 12
   m_Name: BG1
   m_TagString: Untagged
@@ -799,6 +800,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2088286926}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &52258551
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 52258547}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a606d4a85f171fb40984505a705595dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rend: {fileID: 0}
+  leftbound: -181.5
+  rightbound: 213
 --- !u!1 &140703186
 GameObject:
   m_ObjectHideFlags: 0
@@ -24482,6 +24498,7 @@ GameObject:
   - component: {fileID: 417895418}
   - component: {fileID: 417895417}
   - component: {fileID: 417895416}
+  - component: {fileID: 417895419}
   m_Layer: 12
   m_Name: BG1
   m_TagString: Untagged
@@ -24955,6 +24972,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2026577679}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &417895419
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 417895415}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a606d4a85f171fb40984505a705595dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rend: {fileID: 417895417}
+  leftbound: -158
+  rightbound: 180
 --- !u!1 &662462998
 GameObject:
   m_ObjectHideFlags: 0
@@ -25179,6 +25211,7 @@ GameObject:
   - component: {fileID: 900835834}
   - component: {fileID: 900835833}
   - component: {fileID: 900835836}
+  - component: {fileID: 900835837}
   m_Layer: 15
   m_Name: Layer cool
   m_TagString: Untagged
@@ -25570,6 +25603,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   parallax: {x: -0.05, y: -0.05}
   firstObject: {fileID: 900835832}
+--- !u!114 &900835837
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 900835832}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a606d4a85f171fb40984505a705595dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rend: {fileID: 0}
+  leftbound: -147
+  rightbound: 165.5
 --- !u!1001 &925104991
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -25581,6 +25629,10 @@ PrefabInstance:
     - target: {fileID: 550205342314453814, guid: 94110cd1d3953a449ad3b6045a441873, type: 3}
       propertyPath: m_Name
       value: Slime
+      objectReference: {fileID: 0}
+    - target: {fileID: 550205342314453814, guid: 94110cd1d3953a449ad3b6045a441873, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3596236516420150648, guid: 94110cd1d3953a449ad3b6045a441873, type: 3}
       propertyPath: m_LocalPosition.x
@@ -57855,6 +57907,7 @@ GameObject:
   - component: {fileID: 1505347616}
   - component: {fileID: 1505347618}
   - component: {fileID: 1505347617}
+  - component: {fileID: 1505347619}
   m_Layer: 0
   m_Name: BG2
   m_TagString: Untagged
@@ -58008,6 +58061,21 @@ SpriteShapeRenderer:
     m_Center: {x: 16.419228, y: -3.1541953, z: 0}
     m_Extent: {x: 17.143732, y: 6.8039975, z: 0}
   m_SpriteSortPoint: 0
+--- !u!114 &1505347619
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1505347615}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a606d4a85f171fb40984505a705595dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rend: {fileID: 1505347618}
+  leftbound: 246
+  rightbound: 411
 --- !u!1 &1549673807
 GameObject:
   m_ObjectHideFlags: 0
@@ -58019,6 +58087,7 @@ GameObject:
   - component: {fileID: 1549673810}
   - component: {fileID: 1549673809}
   - component: {fileID: 1549673808}
+  - component: {fileID: 1549673811}
   m_Layer: 12
   m_Name: BG1
   m_TagString: Untagged
@@ -58396,6 +58465,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 351405538}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1549673811
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1549673807}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a606d4a85f171fb40984505a705595dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rend: {fileID: 1549673809}
+  leftbound: -201
+  rightbound: 249
 --- !u!1 &1605048064
 GameObject:
   m_ObjectHideFlags: 0
@@ -622392,6 +622476,7 @@ GameObject:
   - component: {fileID: 1707655543}
   - component: {fileID: 1707655542}
   - component: {fileID: 1707655541}
+  - component: {fileID: 1707655544}
   m_Layer: 12
   m_Name: BG1
   m_TagString: Untagged
@@ -623457,6 +623542,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1138137060}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1707655544
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1707655540}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a606d4a85f171fb40984505a705595dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rend: {fileID: 1707655542}
+  leftbound: -181.5
+  rightbound: 203
 --- !u!1 &1728352193
 GameObject:
   m_ObjectHideFlags: 0
@@ -623509,8 +623609,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: -104.47095, y: 39.5033, z: 0}
-    m_Extent: {x: 1070.8914, y: 51.8905, z: 0}
+    m_Center: {x: -104.45981, y: 39.4989, z: 0}
+    m_Extent: {x: 1070.8916, y: 51.892998, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0
@@ -624401,6 +624501,7 @@ GameObject:
   - component: {fileID: 2139114428}
   - component: {fileID: 2139114427}
   - component: {fileID: 2139114426}
+  - component: {fileID: 2139114429}
   m_Layer: 12
   m_Name: BG1
   m_TagString: Untagged
@@ -624762,6 +624863,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1024799816}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2139114429
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2139114425}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a606d4a85f171fb40984505a705595dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rend: {fileID: 2139114427}
+  leftbound: -258.5
+  rightbound: 345.5
 --- !u!60 &4665200576772520021
 PolygonCollider2D:
   m_ObjectHideFlags: 0
