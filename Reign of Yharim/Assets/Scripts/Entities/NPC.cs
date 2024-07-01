@@ -82,7 +82,7 @@ public abstract class NPC : MonoBehaviour, IEntity
         else this.health = Mathf.FloorToInt(health);
     }
 
-    public void damage(float damage, float XKnockback, float YKnockback, float YKnockbackJumpUp)
+    public void damage(float damage, float XKnockback, float YKnockback, float YKnockbackJumpUp, bool crit)
     {
         if (!invulnerable)
         {
@@ -91,6 +91,7 @@ public abstract class NPC : MonoBehaviour, IEntity
                 health = Mathf.FloorToInt(health - damage);
                 Vector2 knockback = (position - PlayerScript.instance.position).normalized;
                 Debug.Log(knockback);
+                DamageNumber.SpawnDamageNumber(position, (int) damage, 1f, crit);
                 velocity = new Vector2(knockback.x * XKnockback, knockback.y * YKnockback + YKnockbackJumpUp);
                 iFrameImmune = true;
                 doAfterSeconds(iFrames, () => { iFrameImmune = false; });

@@ -14,7 +14,6 @@ public class NPCHitBox : MonoBehaviour //box that recieves damage
 
     public void Damage(float damage, float xKB, float yKB, float yKBUp, bool IsCrit = false)
     {
-        DamageNumber.SpawnDamageNumber(npcClass.transform.position, (int)damage, 2f, IsCrit);
-        npcClass.damage(damage, xKB, yKB, yKBUp);
+        npcClass.damage(damage, xKB, yKB, yKBUp, IsCrit);
     }
 }

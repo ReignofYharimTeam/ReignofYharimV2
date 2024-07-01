@@ -12,6 +12,6 @@ public class FriendlyNPCHitBox : MonoBehaviour
 
     public void Damage(float damage, float xKB, float yKB, float yKBUp)
     {
-        npcClass.damage(damage, xKB, yKB, yKBUp);
+        npcClass.damage(damage, xKB, yKB, yKBUp, false);
     }
 }
