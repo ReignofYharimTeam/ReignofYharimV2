@@ -1113,7 +1113,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe6a795fd7ef5044ebb8adfd77c8ecf8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerMovement: {fileID: 0}
+  playerMovement: {fileID: 409229435}
   health: 2000
   maxHealth: 0
   camYOffset: 4
@@ -1224,7 +1224,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4100677587bfcf24486538f629090cbf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerScript: {fileID: 0}
+  playerScript: {fileID: 409229431}
   move: 0
   canMove: 1
   isJumpPressed: 0
@@ -1252,14 +1252,14 @@ MonoBehaviour:
   safeFallDistance: 25
   minSlopeAngle: 0
   maxSlopeAngle: 60
-  rb: {fileID: 0}
+  rb: {fileID: 409229433}
   velocity: {x: 0, y: 0}
   desiredSpeed: 0
   groundMask:
     serializedVersion: 2
     m_Bits: 64
-  hitBox: {fileID: 0}
-  mainSprite: {fileID: 0}
+  hitBox: {fileID: 1434393464}
+  mainSprite: {fileID: 1570988936}
   maxDepth: 10
   skinWidth: 0.05
 --- !u!1001 &416497058
