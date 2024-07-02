@@ -1153,7 +1153,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -0.0027122498, y: 0.24970245}
+  m_Offset: {x: 0, y: 0.25}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -1164,7 +1164,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.9996414, y: 3.249405}
+  m_Size: {x: 1, y: 3.25}
   m_EdgeRadius: 0
 --- !u!50 &409229433
 Rigidbody2D:
@@ -1230,20 +1230,20 @@ MonoBehaviour:
   isJumpPressed: 0
   verticalAxes: 0
   moveSpeed: 10
-  accelerationCoefficient: 15
+  accelerationCoefficient: 10
   gravityf: 100
   terminalVel: 30
-  jumpVel: 16
-  jumpTime: 50
+  jumpVel: 12
+  jumpTime: 15
   isJumping: 0
   isFlying: 0
-  flightTime: 5
+  flightTime: 0
   maxFlightSpeed: 0
   flightAcceleration: 0
   hasWings: 0
-  slamSpeed: 15
-  slamAcceleration: 1.5
-  coyoteTime: 1
+  slamSpeed: 25
+  slamAcceleration: 2.5
+  coyoteTime: 0.25
   isCoyoteTime: 0
   isCoyoteJump: 0
   _isGrounded: 0
@@ -3606,7 +3606,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.056480408, y: 0.2070036}
+  m_Offset: {x: 0, y: 0.2}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -3617,7 +3617,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.99824524, y: 3.0616264}
+  m_Size: {x: 1, y: 3}
   m_EdgeRadius: 0
 --- !u!114 &1434393465
 MonoBehaviour:
