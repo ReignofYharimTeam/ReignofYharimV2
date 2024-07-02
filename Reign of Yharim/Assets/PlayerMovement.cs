@@ -1,49 +1,54 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using UnityEditor.Tilemaps;
 using UnityEngine;
-using UnityEngine.Rendering.Universal.Internal;
-using UnityEngine.Timeline;
 
 public class PlayerMovement : MonoBehaviour {
 
     public PlayerScript playerScript;
 
-    public int move = 0;
-    public bool canMove = true;
-    public bool isJumpPressed = false;
-    public float verticalAxes = 0;
+    private int move = 0;
+    [HideInInspector] public bool canMove = true;
+    private bool isJumpPressed = false;
+    private float verticalAxes = 0;
 
+    [Header("Walking")]
     public float moveSpeed = 5;
     public float accelerationCoefficient = 15;
 
+    [Header("Gravity")]
     public float gravityf = 8;
     public float terminalVel = 8;
 
+    [Header("Jump")]
     public float jumpVel = 16;
     public int jumpTime = 50;
-    public bool isJumping = false;
+    [HideInInspector] public bool isJumping = false;
 
-    public bool isFlying = false;
+    [Header("Flyght")]
+    [HideInInspector] public bool isFlying = false;
     public int flightTime = 5;
     public float maxFlightSpeed;
     public float flightAcceleration;
-    public bool hasWings = false;
+    [HideInInspector] public bool hasWings = false;
 
+    [Header("Slam")]
     public float slamSpeed = 15f;
     public float slamAcceleration = 1.5f;
     private bool isSlamming = false;
 
+    [Header("CoyoteTime")]
     public float coyoteTime = 1;
-    public bool isCoyoteTime = false;
-    public bool isCoyoteJump = false;
+    [HideInInspector] public bool isCoyoteTime = false;
+    [HideInInspector] public bool isCoyoteJump = false;
 
-    [SerializeField]private bool _isGrounded = false;
-    private float lastGroundedY;
+    [Header("Fall Damage")]
     public float preFallDmgMulti = 10f;
     public bool fallImmune = false;
 	public float safeFallDistance = 25f;
+
+    private bool _isGrounded = false;
+    private float lastGroundedY;
     public bool isGrounded
     {
         get => _isGrounded;
@@ -63,15 +68,17 @@ public class PlayerMovement : MonoBehaviour {
             _isGrounded = value;
         }
     }
-
+    
+    [Header("Slope angle")]
     public float minSlopeAngle;
     public float maxSlopeAngle;
+
+    [Header("Physics stuff")]
     public Rigidbody2D rb;
     public Vector2 velocity;
-    [SerializeField]private float desiredSpeed;
+    private float desiredSpeed;
     public LayerMask groundMask;
     public BoxCollider2D hitBox;
-    public SpriteRenderer mainSprite;
     public int maxDepth = 10;
     public float skinWidth;
     private const float precision = 0.001f;
@@ -269,7 +276,7 @@ public class PlayerMovement : MonoBehaviour {
             else if(depth+1<keyPoints.Count-1) sign = (int)(Mathf.Sign(keyPoints[depth+1].y-keyPoints[depth+2].y)*Mathf.Sign(desiredSpeed));
             else sign = (int)Mathf.Sign(desiredSpeed);
 
-            Vector2 closestVertexCentroid = keyPoints[depth+1] + new Vector2(sign, 1) * (hitBox.size + Vector2.one*skinWidth)/2 + hitBox.offset;
+            Vector2 closestVertexCentroid = keyPoints[depth+1] + new Vector2(sign, 1) * (hitBox.size + Vector2.one*skinWidth)/2;
             Debug.DrawLine(pos, closestVertexCentroid, Color.green); 
 
 

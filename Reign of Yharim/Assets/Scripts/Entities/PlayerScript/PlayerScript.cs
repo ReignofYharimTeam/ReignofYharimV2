@@ -15,7 +15,18 @@ public class PlayerScript : MonoBehaviour, IEntity
 	public float camYOffset = 4;
 	public bool camFollowX = true;
 	public bool camFollowY = true;
-    public bool flipped = false;
+    private bool _flipped = false;
+    public bool flipped { 
+        get => _flipped;
+        set
+        {
+            if(value) {spriteRenderer.transform.localScale = new Vector2(-1, 1); print("sex");}
+            else {spriteRenderer.transform.localScale = new Vector2(1, 1); print("sex");}
+
+            _flipped = value;
+        }
+        
+    }
 
 	private bool hasRevive = false;
 	private bool invulnerable = false;
@@ -24,7 +35,9 @@ public class PlayerScript : MonoBehaviour, IEntity
 
 	[SerializeField] private float lastGroundedY;
 
-	public SpriteRenderer SpriteRenderer => GetComponent<SpriteRenderer>();
+
+    private SpriteRenderer spriteRenderer;
+	public SpriteRenderer SpriteRenderer => spriteRenderer;
 
 	private void Start()
 	{
@@ -34,6 +47,7 @@ public class PlayerScript : MonoBehaviour, IEntity
 		}
 		instance = this;
         playerMovement = GetComponent<PlayerMovement>();
+        spriteRenderer = transform.Find("Sprite").GetComponent<SpriteRenderer>();
 		maxHealth = health;
 	}
 
