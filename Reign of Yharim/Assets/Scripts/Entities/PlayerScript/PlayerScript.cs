@@ -20,8 +20,8 @@ public class PlayerScript : MonoBehaviour, IEntity
         get => _flipped;
         set
         {
-            if(value) {spriteRenderer.transform.localScale = new Vector2(-1, 1); print("sex");}
-            else {spriteRenderer.transform.localScale = new Vector2(1, 1); print("sex");}
+            if(value) {gameObject.transform.rotation = Quaternion.Euler(0, 180, 0);}
+            else { gameObject.transform.rotation = Quaternion.Euler(0, 0, 0);}
 
             _flipped = value;
         }
@@ -41,7 +41,7 @@ public class PlayerScript : MonoBehaviour, IEntity
 
 	private void Start()
 	{
-		if (instance != null)
+        if (instance != null)
 		{
 			Debug.LogError($"Found more than one {name} script loaded");
 		}

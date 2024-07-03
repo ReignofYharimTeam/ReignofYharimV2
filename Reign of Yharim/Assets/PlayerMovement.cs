@@ -94,33 +94,32 @@ public class PlayerMovement : MonoBehaviour {
 
 	
 	void Update () {
-        
         move = (int)Input.GetAxisRaw("Horizontal") * (canMove ? 1:0);
 
         isJumpPressed = Input.GetButton("Jump") && canMove;
 
         verticalAxes = Input.GetAxis("Vertical") * (canMove ? 1:0);
+    }
 
-        if (move>0)
+    private void FixedUpdate()
+    {
+        if (move > 0)
         {
             playerScript.flipped = false;
-            float actualSpeed = isGrounded ? Mathf.Sign(velocity.x)*velocity.magnitude : velocity.x;
-            desiredSpeed = Mathf.MoveTowards(actualSpeed, moveSpeed, moveSpeed/accelerationCoefficient);
+            float actualSpeed = isGrounded ? Mathf.Sign(velocity.x) * velocity.magnitude : velocity.x;
+            desiredSpeed = Mathf.MoveTowards(actualSpeed, moveSpeed, moveSpeed / accelerationCoefficient);
         }
-        else if (move<0)
+        else if (move < 0)
         {
             playerScript.flipped = true;
-            float actualSpeed = isGrounded ? Mathf.Sign(velocity.x)*velocity.magnitude : velocity.x;
-            desiredSpeed = Mathf.MoveTowards(actualSpeed, -moveSpeed, moveSpeed/accelerationCoefficient);
+            float actualSpeed = isGrounded ? Mathf.Sign(velocity.x) * velocity.magnitude : velocity.x;
+            desiredSpeed = Mathf.MoveTowards(actualSpeed, -moveSpeed, moveSpeed / accelerationCoefficient);
         }
         else
         {
             //not 0 to keep the sign of the previous speed
-            desiredSpeed = Mathf.MoveTowards(desiredSpeed, Mathf.Sign(desiredSpeed)*Mathf.Epsilon, moveSpeed/accelerationCoefficient);
+            desiredSpeed = Mathf.MoveTowards(desiredSpeed, Mathf.Sign(desiredSpeed) * Mathf.Epsilon, moveSpeed / accelerationCoefficient);
         }
-
-
-
 
         if (isJumpPressed && (isGrounded || isCoyoteTime))
         {
@@ -131,24 +130,19 @@ public class PlayerMovement : MonoBehaviour {
             StartCoroutine(Jump(jumpTime, jumpVel));
         }
 
-
-
-
-        if(hasWings && verticalAxes > 0 && !(isJumping || isSlamming || isGrounded || !isFlying))
+        if (hasWings && verticalAxes > 0 && !(isJumping || isSlamming || isGrounded || !isFlying))
         {
             isFlying = true;
             StartCoroutine(Flight(flightTime, maxFlightSpeed, flightAcceleration));
         }
-        else if(verticalAxes < 0 && !(isJumping || isSlamming || isGrounded || isFlying))
+        else if (verticalAxes < 0 && !(isJumping || isSlamming || isGrounded || isFlying))
         {
             isSlamming = true;
             StartCoroutine(Slam(-slamSpeed, slamAcceleration));
         }
-    }
 
-    private void FixedUpdate()
-    {   
-        if(isGrounded) 
+
+        if (isGrounded) 
         {
             RaycastHit2D collision = Physics2D.BoxCast(hitBox.bounds.center, hitBox.size, 0, Vector2.down, 0.9f, groundMask);
             if(collision.collider)
@@ -167,7 +161,6 @@ public class PlayerMovement : MonoBehaviour {
 
                 StartCoroutine(CoyoteTimer(coyoteTime));
             }
-            
         }
         else
         {
