@@ -45,7 +45,7 @@ public abstract class NPC : MonoBehaviour, IEntity
     private float movingTooSpeed;
     private easingFunction moveStyle = easingFunction.Linear;
     private bool gravityOn = true;
-    private bool invulnerable = false;
+    public bool invulnerable = false;
     private Vector2 smoothDampVel = Vector2.zero;
     private GameObject Player;
     private Rigidbody2D PlayerRB;
@@ -66,11 +66,6 @@ public abstract class NPC : MonoBehaviour, IEntity
     public void Gravity(bool on)
     {
         gravityOn = on;
-    }
-
-    public void invincible(bool on)
-    {
-        invulnerable = on;
     }
 
     public void setHealth(float health)

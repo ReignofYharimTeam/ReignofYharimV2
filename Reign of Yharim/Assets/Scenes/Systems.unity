@@ -1119,7 +1119,6 @@ MonoBehaviour:
   camYOffset: 4
   camFollowX: 1
   camFollowY: 1
-  flipped: 0
   lastGroundedY: 0
 --- !u!61 &409229432
 BoxCollider2D:
@@ -1225,10 +1224,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerScript: {fileID: 409229431}
-  move: 0
   canMove: 1
-  isJumpPressed: 0
-  verticalAxes: 0
   moveSpeed: 10
   accelerationCoefficient: 10
   gravityf: 100
@@ -1246,7 +1242,6 @@ MonoBehaviour:
   coyoteTime: 0.25
   isCoyoteTime: 0
   isCoyoteJump: 0
-  _isGrounded: 0
   preFallDmgMulti: 10
   fallImmune: 0
   safeFallDistance: 25
@@ -1254,14 +1249,43 @@ MonoBehaviour:
   maxSlopeAngle: 60
   rb: {fileID: 409229433}
   velocity: {x: 0, y: 0}
-  desiredSpeed: 0
   groundMask:
     serializedVersion: 2
     m_Bits: 64
   hitBox: {fileID: 1434393464}
-  mainSprite: {fileID: 1570988936}
   maxDepth: 10
   skinWidth: 0.05
+--- !u!1 &414020001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 414020002}
+  m_Layer: 7
+  m_Name: SwingableAngle
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &414020002
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 414020001}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1724094500}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &416497058
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4175,7 +4199,8 @@ Transform:
   m_LocalPosition: {x: -0.6, y: -0.35, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 414020002}
   m_Father: {fileID: 409229434}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1729407603

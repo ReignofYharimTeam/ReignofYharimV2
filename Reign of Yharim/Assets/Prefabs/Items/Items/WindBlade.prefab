@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 4874004607092203354}
   - component: {fileID: 7395691080015804300}
   - component: {fileID: 3893653095322541110}
-  - component: {fileID: 6176269945858245232}
   - component: {fileID: 2413083588584946632}
   m_Layer: 9
   m_Name: WindBlade
@@ -28,7 +27,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2084156317201357832}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -54,6 +53,15 @@ MonoBehaviour:
   canDespawn: 0
   canBeHeld: 1
   itemAffectedByWorldGravity: 1
+  meleeHitBox: {fileID: 2413083588584946632}
+  swinging: 0
+  angleOfSwing: 0
+  itemAnim: {fileID: 3893653095322541110}
+  damage: 20
+  xKB: 20
+  yKB: 5
+  yKBUp: 15
+  critChance: 0.5
 --- !u!95 &3893653095322541110
 Animator:
   serializedVersion: 5
@@ -75,19 +83,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &6176269945858245232
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2084156317201357832}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3a40f3fde836d0d4c97c109167700e7e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  playerScript: {fileID: 0}
 --- !u!60 &2413083588584946632
 PolygonCollider2D:
   m_ObjectHideFlags: 0
