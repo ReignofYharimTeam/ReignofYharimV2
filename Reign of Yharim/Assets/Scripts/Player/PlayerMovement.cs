@@ -9,7 +9,7 @@ public class PlayerMovement : MonoBehaviour {
 
     private int move = 0;
     [HideInInspector] public bool canMove = true;
-    private bool isJumpPressed = false;
+    private bool IsJumpKeyDown = false;
     private float verticalAxes = 0;
 
     [Header("Walking")]
@@ -24,6 +24,7 @@ public class PlayerMovement : MonoBehaviour {
     public float jumpVel = 16;
     public int jumpTime = 50;
     [HideInInspector] public bool isJumping = false;
+    [HideInInspector] public bool jumped = false;
 
     [Header("Flyght")]
     [HideInInspector] public bool isFlying = false;
@@ -38,9 +39,11 @@ public class PlayerMovement : MonoBehaviour {
     private bool isSlamming = false;
 
     [Header("CoyoteTime")]
-    public float coyoteTime = 1;
-    [HideInInspector] public bool isCoyoteTime = false;
-    [HideInInspector] public bool isCoyoteJump = false;
+    public float coyoteTimeDuration = 1;
+    [HideInInspector] public float tickerTime = 1;
+    [HideInInspector] public bool CoyoteTickerOn = false;
+    [HideInInspector] public bool CoyoteTime = false;
+    [HideInInspector] public bool CoyoteJump = false;
 
     [Header("Fall Damage")]
     public float preFallDmgMulti = 10f;
@@ -96,7 +99,16 @@ public class PlayerMovement : MonoBehaviour {
 	void Update () {
         move = (int)Input.GetAxisRaw("Horizontal") * (canMove ? 1:0);
 
-        isJumpPressed = Input.GetButton("Jump") && canMove;
+        IsJumpKeyDown = Input.GetButton("Jump") && canMove;
+
+        if (Input.GetButtonDown("Jump") && isGrounded && canMove)
+        {
+            jumped = true;
+        }
+        if (Input.GetButtonDown("Jump") && !isGrounded && canMove && !CoyoteTickerOn)
+        {
+            CoyoteTickerOn = true;
+        }
 
         verticalAxes = Input.GetAxis("Vertical") * (canMove ? 1:0);
     }
@@ -121,13 +133,33 @@ public class PlayerMovement : MonoBehaviour {
             desiredSpeed = Mathf.MoveTowards(desiredSpeed, Mathf.Sign(desiredSpeed) * Mathf.Epsilon, moveSpeed / accelerationCoefficient);
         }
 
-        if (isJumpPressed && (isGrounded || isCoyoteTime))
+        if ((jumped || CoyoteJump) && isGrounded)
         {
-            isCoyoteJump = isCoyoteTime;
+            CoyoteTickerOn = false;
+            CoyoteJump = false;
+            CoyoteTime = false;
             isGrounded = false;
-            isCoyoteTime = false;
             isJumping = true;
             StartCoroutine(Jump(jumpTime, jumpVel));
+        }
+
+        if (CoyoteTickerOn && !CoyoteTime)
+        {
+            CoyoteJump = true;
+            CoyoteTime = true;
+
+            tickerTime = coyoteTimeDuration;
+        }
+
+        if (tickerTime >= 0)
+        {
+            tickerTime -= Time.fixedDeltaTime;
+            if (tickerTime < 0)
+            {
+                CoyoteTickerOn = false;
+                CoyoteJump = false;
+                CoyoteTime = false;
+            }
         }
 
         if (hasWings && verticalAxes > 0 && !(isJumping || isSlamming || isGrounded || !isFlying))
@@ -144,6 +176,10 @@ public class PlayerMovement : MonoBehaviour {
 
         if (isGrounded) 
         {
+            CoyoteTickerOn = false;
+            CoyoteJump = false;
+            CoyoteTime = false;
+
             RaycastHit2D collision = Physics2D.BoxCast(hitBox.bounds.center, hitBox.size, 0, Vector2.down, 0.9f, groundMask);
             if(collision.collider)
             {
@@ -154,12 +190,11 @@ public class PlayerMovement : MonoBehaviour {
                 int direction = (int)Mathf.Sign(desiredSpeed);
                 List<Vector2> points = GetPath(collision.point, maxDistance, collision.collider.GetComponent<CompositeCollider2D>(), direction);
                 rb.MovePosition(CollideAndSlide(collision.centroid + skinWidth*Vector2.up/2, maxDistance, points) - hitBox.offset);
+                
             }
             else 
             {
                 isGrounded = false;
-
-                StartCoroutine(CoyoteTimer(coyoteTime));
             }
         }
         else
@@ -172,24 +207,17 @@ public class PlayerMovement : MonoBehaviour {
         }
     }
 
-
-    private IEnumerator CoyoteTimer(float time)
-    {
-        isCoyoteTime = true;
-        yield return new WaitForSeconds(time);
-        isCoyoteTime = false;
-    }
-
     private IEnumerator Jump(float time, float speed)
     {
         velocity.y = Mathf.Max(speed, velocity.y);
-        while(time >= 0 && Input.GetButton("Jump") && isJumping && !areSimilar(velocity.y, 0))
+        while(time >= 0 && IsJumpKeyDown && isJumping && !areSimilar(velocity.y, 0))
         {
             time--;
             velocity.y = Mathf.Max(speed, velocity.y);
             yield return new WaitForFixedUpdate();
         }
         isJumping = false;
+        jumped = false;
     }
 
     private IEnumerator Flight(int time, float speed, float accel)

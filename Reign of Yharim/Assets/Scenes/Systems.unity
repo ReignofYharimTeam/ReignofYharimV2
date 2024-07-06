@@ -1232,6 +1232,7 @@ MonoBehaviour:
   jumpVel: 12
   jumpTime: 15
   isJumping: 0
+  jumped: 0
   isFlying: 0
   flightTime: 0
   maxFlightSpeed: 0
@@ -1239,9 +1240,11 @@ MonoBehaviour:
   hasWings: 0
   slamSpeed: 25
   slamAcceleration: 2.5
-  coyoteTime: 0.25
-  isCoyoteTime: 0
-  isCoyoteJump: 0
+  coyoteTimeDuration: 0.15
+  tickerTime: 1
+  CoyoteTickerOn: 0
+  CoyoteTime: 0
+  CoyoteJump: 0
   preFallDmgMulti: 10
   fallImmune: 0
   safeFallDistance: 25
