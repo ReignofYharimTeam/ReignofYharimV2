@@ -19,6 +19,7 @@ public class PlayerUIManager : MonoBehaviour
 
     public static PlayerUIManager Instance;
 
+    public static bool canSwitchItem = true;
     public static int selectedHand { get; private set; } = 0;
     public static List<ItemSlot> Slots = new List<ItemSlot>();
     private KeyCode[] numberKeyCodes = {
@@ -56,12 +57,12 @@ public class PlayerUIManager : MonoBehaviour
 
     public static bool setHand(GameObject itemObject)
     {
-        if (itemObjectInHand != null) 
+        if (itemObjectInHand != null)
         {
             Destroy(itemObjectInHand);
             itemObjectInHand = null;
         }
-        
+
         itemObjectInHand = itemObject;
         itemObjectInHand.transform.SetParent(ItemSystem.Instance.hand.transform, false);
 
@@ -73,7 +74,7 @@ public class PlayerUIManager : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetButtonDown("OpenInventory"))
+        if (Input.GetButtonDown("OpenInventory") && canSwitchItem)
         {
             inventoryOpened = !inventoryOpened;
             inventoryObject.SetActive(inventoryOpened);
@@ -102,7 +103,7 @@ public class PlayerUIManager : MonoBehaviour
             {
                 inPlayerCursorItemObject.GetComponent<ItemStack>().dropDebounce = true;
                 inPlayerCursorItemObject.GetComponent<ItemStack>().itemObject.onDropped(inPlayerCursorItemObject.GetComponent<ItemStack>());
-                inPlayerCursorItemObject.GetComponent<ItemStack>().changeStateToGround(PlayerScript.instance.transform.position, PlayerScript.instance.flipped ? 
+                inPlayerCursorItemObject.GetComponent<ItemStack>().changeStateToGround(PlayerScript.instance.transform.position, PlayerScript.instance.flipped ?
                     new Vector2(-ItemSystem.Instance.xSpeedForDroppingItem, 1) : new Vector2(ItemSystem.Instance.xSpeedForDroppingItem, ItemSystem.Instance.ySpeedForDroppingItem));
                 inPlayerCursorItemObject = ItemSystem.Instance.emptyItemStack.GetComponent<ItemStack>();
                 ItemInfoScreen.SetActive(false);
@@ -130,7 +131,7 @@ public class PlayerUIManager : MonoBehaviour
             if (Input.GetMouseButtonDown(1) && itemObjectInHand != null)
             {
                 itemObjectInHand.GetComponent<ItemObject>().onMouseDown(Slots[selectedHand].itemStack.GetComponent<ItemStack>(), MouseButton.Right);
-                itemObjectInHand.GetComponent<ItemObject>().onUse(Slots[selectedHand].itemStack.GetComponent<ItemStack>(),MouseButton.Right);
+                itemObjectInHand.GetComponent<ItemObject>().onUse(Slots[selectedHand].itemStack.GetComponent<ItemStack>(), MouseButton.Right);
             }
             if (Input.GetMouseButtonUp(0) && itemObjectInHand != null)
             {
@@ -143,21 +144,22 @@ public class PlayerUIManager : MonoBehaviour
 
         }
 
-        for (int i = 0; i < numberKeyCodes.Length; i++)
-        {
-            if (Input.GetKeyDown(numberKeyCodes[i]))
+        if (canSwitchItem)
+            for (int i = 0; i < numberKeyCodes.Length; i++)
             {
-                if (selectedHand != i && !Slots[selectedHand].itemStack.GetComponent<ItemStack>().EmptyItemStack)
-                    Slots[selectedHand].itemStack.GetComponent<ItemStack>().changeStateToInventoryFromHand();
+                if (Input.GetKeyDown(numberKeyCodes[i]))
+                {
+                    if (selectedHand != i && !Slots[selectedHand].itemStack.GetComponent<ItemStack>().EmptyItemStack)
+                        Slots[selectedHand].itemStack.GetComponent<ItemStack>().changeStateToInventoryFromHand();
 
-                Slots[selectedHand].GetComponent<Image>().sprite = RegularHotbar;
-                selectedHand = i;
-                Slots[selectedHand].GetComponent<Image>().sprite = SelectedHotbar;
+                    Slots[selectedHand].GetComponent<Image>().sprite = RegularHotbar;
+                    selectedHand = i;
+                    Slots[selectedHand].GetComponent<Image>().sprite = SelectedHotbar;
 
-                setHand();
-                break;
+                    setHand();
+                    break;
+                }
             }
-        }
     }
 
     public void setHand()

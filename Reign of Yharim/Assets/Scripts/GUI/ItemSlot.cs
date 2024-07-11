@@ -17,7 +17,7 @@ public class ItemSlot : MonoBehaviour, IPointerClickHandler, IPointerEnterHandle
     {
         if (eventData.button == PointerEventData.InputButton.Left)
         {
-            if (PlayerUIManager.inventoryOpened)
+            if (PlayerUIManager.inventoryOpened && PlayerUIManager.canSwitchItem)
             {
                 if (PlayerUIManager.selectedHand == InventorySlotNum && !itemStack.GetComponent<ItemStack>().EmptyItemStack)
                 {
@@ -76,10 +76,6 @@ public class ItemSlot : MonoBehaviour, IPointerClickHandler, IPointerEnterHandle
             PlayerUIManager.Instance.ItemInfoTitle.text = string.Empty;
             PlayerUIManager.Instance.ItemInfoDescription.text = string.Empty;
         }
-    }
-
-    void Start()
-    {
     }
 
     void Update()
