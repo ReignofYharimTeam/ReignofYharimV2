@@ -16,10 +16,12 @@ public abstract class MeleeItem : ItemObject
     [Range(0, 1)] public float critChance = 0.5f;
 
     public virtual void onMeleeHit(HostileNPCHitBox npc) { /*...*/ }
-    public virtual void onSwing() { /*...*/ }
+    public virtual void onSwing(ItemStack stack) { /*...*/ }
     public virtual void onSwingFinish() { /*...*/ }
-    public virtual void onAltInteraction() { /*...*/ }
-    public virtual void altInteraction() { /*...*/ }
+    public virtual void altInteractionClick(ItemStack stack) { /*...*/ }
+    public virtual void altInteractionButtonDown(ItemStack stack) { /*...*/ }
+    public virtual void altInteractionButtonUp(ItemStack stack) { /*...*/ }
+
 
     public override void onUse(ItemStack stack, MouseButton button)
     {
@@ -27,15 +29,16 @@ public abstract class MeleeItem : ItemObject
         {
             if (!swinging && !holdToSwing)
             {
+                PlayerUIManager.canSwitchItem = false;
                 swinging = true;
                 itemAnim.SetBool("Swing", true);
-                onSwing();
+                onSwing(stack);
             }
         } else if (button.Equals(MouseButton.Right))
         {
             if (hasAltInteraction)
             {
-                altInteraction();
+                altInteractionClick(stack);
             }
         }
     }
@@ -46,8 +49,16 @@ public abstract class MeleeItem : ItemObject
         {
             if (holdToSwing)
             {
+                PlayerUIManager.canSwitchItem = false;
                 swinging = true;
                 itemAnim.SetBool("Swing", true);
+            }
+            else if (button.Equals(MouseButton.Right))
+            {
+                if (hasAltInteraction)
+                {
+                    altInteractionButtonDown(stack);
+                }
             }
         }
     }
@@ -60,6 +71,13 @@ public abstract class MeleeItem : ItemObject
             {
                 swinging = false;
                 itemAnim.SetBool("Swing", false);
+            }
+            else if (button.Equals(MouseButton.Right))
+            {
+                if (hasAltInteraction)
+                {
+                    altInteractionButtonUp(stack);
+                }
             }
         }
     }
@@ -77,6 +95,11 @@ public abstract class MeleeItem : ItemObject
         {
             swinging = false;
             itemAnim.SetBool("Swing", false);
+        }
+        
+        if (!swinging)
+        {
+            PlayerUIManager.canSwitchItem = true;
         }
     }
 }
