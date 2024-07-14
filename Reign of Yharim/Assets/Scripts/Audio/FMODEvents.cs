@@ -13,8 +13,6 @@ public class FMODEvents : MonoBehaviour
 	public EventReference PlayerHit1;
 	public EventReference PlayerHit2;
 	public EventReference PlayerHit3;
-	public EventReference WaterAmbience;
-	public EventReference LavaAmbience;
 
 	[Header("Menu SFX")]
 	public EventReference _055Roar;
@@ -42,6 +40,10 @@ public class FMODEvents : MonoBehaviour
 	public EventReference Title;
 	public EventReference Credits;
 	public EventReference FullDay;
+
+	[Header("Liquid Ambience")]
+	public EventReference WaterAmbience;
+	public EventReference LavaAmbience;
 	public static FMODEvents instance;
 
 	private void Awake()
