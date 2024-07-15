@@ -25626,6 +25626,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 7616021161875449, guid: 94110cd1d3953a449ad3b6045a441873, type: 3}
+      propertyPath: graySlime
+      value: 
+      objectReference: {fileID: 1861222003, guid: 3b019fd29628a9a4ea8a40988f5d7f28, type: 3}
     - target: {fileID: 550205342314453814, guid: 94110cd1d3953a449ad3b6045a441873, type: 3}
       propertyPath: m_Name
       value: Slime
@@ -25684,7 +25688,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8328607781106515715, guid: 94110cd1d3953a449ad3b6045a441873, type: 3}
       propertyPath: m_Color.r
-      value: 0.065295935
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -623609,8 +623613,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: -104.466125, y: 39.5042, z: 0}
-    m_Extent: {x: 1070.8931, y: 51.893497, z: 0}
+    m_Center: {x: -104.46228, y: 39.501602, z: 0}
+    m_Extent: {x: 1070.8931, y: 51.8966, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0

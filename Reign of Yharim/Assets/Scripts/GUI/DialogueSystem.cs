@@ -15,12 +15,15 @@ using TMPro;
 
 public class DialogueSystem : MonoBehaviour
 {
+	public static DialogueSystem instance;
+
 	public TextMeshProUGUI majorBox, minorBox;
 	public List<DialogueItem> minorQueue = new List<DialogueItem>(), majorQueue = new List<DialogueItem>();
 	public DialogueItem currentMajor, currentMinor;
 	public float minorTimer, majorTimer;
 	public GameObject minorObj, majorObj;
 	public SpriteRenderer minorRenderer, majorRenderer;
+	public bool minorActive, majorActive;
 
 	public void CreateDialogue(string text, Sprite sprite, Color colour, float duration, bool major)
 	{
@@ -32,6 +35,7 @@ public class DialogueSystem : MonoBehaviour
 				minorObj.SetActive(true);
 				currentMinor = minorQueue[0];
 				minorQueue.Remove(currentMinor);
+				minorActive = true;
 			}
 		}
 		else
@@ -42,12 +46,14 @@ public class DialogueSystem : MonoBehaviour
 				majorObj.SetActive(true);
 				currentMajor = majorQueue[0];
 				majorQueue.Remove(currentMajor);
+				majorActive = true;
 			}
 		}
 	}
 
 	IEnumerator Start()
 	{
+		instance = this;
 		minorObj.SetActive(false);
 		majorObj.SetActive(false);
 		while (true)
@@ -67,6 +73,7 @@ public class DialogueSystem : MonoBehaviour
 					else
 					{
 						minorObj.SetActive(false);
+						minorActive = false;
 					}
 				}
 			}
@@ -84,6 +91,7 @@ public class DialogueSystem : MonoBehaviour
 					else
 					{
 						majorObj.SetActive(false);
+						majorActive = false;
 					}
 				}
 			}
