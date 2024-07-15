@@ -24,7 +24,6 @@ public class FMODEvents : MonoBehaviour
 	public EventReference WaterExit;
 
 	[Header ("Boss Music")]
-	public EventReference WulfrumMother;
 
 	[Header("Biome Music")]
 	public EventReference Day1;
