@@ -20,7 +20,7 @@ public class DialogueSystem : MonoBehaviour
 	public TextMeshProUGUI majorBox, minorBox;
 	public List<DialogueItem> minorQueue = new List<DialogueItem>(), majorQueue = new List<DialogueItem>();
 	public DialogueItem currentMajor, currentMinor;
-	public float minorTimer, majorTimer;
+	public float timer;
 	public GameObject minorObj, majorObj;
 	public SpriteRenderer minorRenderer, majorRenderer;
 	public bool minorActive, majorActive;
@@ -61,10 +61,10 @@ public class DialogueSystem : MonoBehaviour
 			yield return new WaitForSeconds(.1f);
 			if (minorObj.activeSelf)
 			{
-				minorTimer += .1f;
-				if (minorTimer >= currentMinor.duration)
+				timer += .1f;
+				if (timer >= currentMinor.duration)
 				{
-					minorTimer = 0;
+					timer = 0;
 					if (minorQueue.Count > 0)
 					{
 						currentMinor = minorQueue[0];
@@ -77,12 +77,12 @@ public class DialogueSystem : MonoBehaviour
 					}
 				}
 			}
-			if (majorObj.activeSelf)
+			/*if (majorObj.activeSelf)
 			{
-				majorTimer += .1f;
-				if (majorTimer >= currentMajor.duration)
+				timer += .1f;
+				if (timer >= currentMajor.duration)
 				{
-					majorTimer = 0;
+					timer = 0;
 					if (majorQueue.Count > 0)
 					{
 						currentMajor = majorQueue[0];
@@ -94,7 +94,7 @@ public class DialogueSystem : MonoBehaviour
 						majorActive = false;
 					}
 				}
-			}
+			}*/
 		}
 	}
 
