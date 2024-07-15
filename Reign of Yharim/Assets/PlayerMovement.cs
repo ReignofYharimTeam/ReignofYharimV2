@@ -48,7 +48,7 @@ public class PlayerMovement : MonoBehaviour {
 	public float safeFallDistance = 25f;
 
     private bool _isGrounded = false;
-    private float lastGroundedY;
+    [SerializeField] private float lastGroundedY;
     public bool isGrounded
     {
         get => _isGrounded;

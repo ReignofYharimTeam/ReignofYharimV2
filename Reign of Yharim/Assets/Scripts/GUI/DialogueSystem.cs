@@ -40,6 +40,7 @@ public class DialogueSystem : MonoBehaviour
 		}
 		else
 		{
+			PlayerScript.instance.playerMovement.canMove = false;
 			majorQueue.Add(new DialogueItem { sprite = sprite, text = text, colour = colour, duration = duration });
 			if (!majorObj.activeSelf)
 			{
@@ -77,24 +78,6 @@ public class DialogueSystem : MonoBehaviour
 					}
 				}
 			}
-			/*if (majorObj.activeSelf)
-			{
-				timer += .1f;
-				if (timer >= currentMajor.duration)
-				{
-					timer = 0;
-					if (majorQueue.Count > 0)
-					{
-						currentMajor = majorQueue[0];
-						majorQueue.Remove(currentMajor);
-					}
-					else
-					{
-						majorObj.SetActive(false);
-						majorActive = false;
-					}
-				}
-			}*/
 		}
 	}
 
@@ -106,5 +89,22 @@ public class DialogueSystem : MonoBehaviour
 		minorBox.text = currentMinor.text;
 		minorRenderer.sprite = currentMinor.sprite;
 		minorRenderer.color = currentMinor.colour;
+	}
+	void Update()
+	{
+		if (majorObj.activeSelf && Input.GetButtonDown("Submit"))
+		{
+			if (majorQueue.Count > 0)
+			{
+				currentMajor = majorQueue[0];
+				majorQueue.Remove(currentMajor);
+			}
+			else
+			{
+				majorObj.SetActive(false);
+				majorActive = false;
+				PlayerScript.instance.playerMovement.canMove = true;
+			}
+		}
 	}
 }
