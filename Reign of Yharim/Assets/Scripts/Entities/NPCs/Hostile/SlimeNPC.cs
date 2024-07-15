@@ -39,6 +39,8 @@ public class SlimeNPC : NPC
 
     public override void AI(float DeltaTime)
     {
+        if (!DialogueSystem.instance.majorActive && !Calm)
+            Destroy(gameObject);
         //Checking if Slime is on the ground
         RaycastHit2D hit = Physics2D.Raycast(Collider.bounds.center - new Vector3(1, 0, 0), RayDir, 0.85f, groundLayer);
         RaycastHit2D hit2 = Physics2D.Raycast(Collider.bounds.center + new Vector3(1, 0, 0), RayDir, 0.85f, groundLayer);
@@ -83,14 +85,20 @@ public class SlimeNPC : NPC
             }
         }
 
+    
         //If Player close enough, angrying
         if(Vector2.Distance(getPlayerPosition(), position) <= SightDistance && Calm)
         {
             Calm = false;
+            bool majorrrr = true;
             Alarm.SetActive(true);
+            DialogueSystem.instance.CreateDialogue("No way", graySlime, new Color(0,1,0,1), 2, majorrrr); // (string text, Sprite sprite, Color colour, float duration, bool major)
+            DialogueSystem.instance.CreateDialogue("It's you", graySlime, new Color(0,1,0,1), 2, majorrrr);
+            DialogueSystem.instance.CreateDialogue("I think you should...", graySlime, new Color(0,1,0,1), 2, majorrrr);
+            DialogueSystem.instance.CreateDialogue("Keep yourself safe tonight Jacob Bryson", graySlime, new Color(1,1,1,1), 2, majorrrr);
         }
     }
-
+    public Sprite graySlime;
     public void Slide()
     {
         if (Slides > 0 && Calm && Grounded)

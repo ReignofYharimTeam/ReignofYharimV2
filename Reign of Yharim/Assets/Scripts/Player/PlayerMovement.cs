@@ -51,7 +51,7 @@ public class PlayerMovement : MonoBehaviour {
 	public float safeFallDistance = 25f;
 
     private bool _isGrounded = false;
-    private float lastGroundedY;
+    [SerializeField] private float lastGroundedY;
     public bool isGrounded
     {
         get => _isGrounded;
@@ -213,6 +213,7 @@ public class PlayerMovement : MonoBehaviour {
         while(time >= 0 && IsJumpKeyDown && isJumping && !areSimilar(velocity.y, 0))
         {
             time--;
+            lastGroundedY = hitBox.bounds.center.y;
             velocity.y = Mathf.Max(speed, velocity.y);
             yield return new WaitForFixedUpdate();
         }
@@ -225,6 +226,7 @@ public class PlayerMovement : MonoBehaviour {
         while(time >= 0 && Input.GetAxis("Vertical") > 0 && isFlying)
         {
             time--; 
+            lastGroundedY = hitBox.bounds.center.y;
             velocity.y = Mathf.MoveTowards(velocity.y, speed, accel);
             yield return new WaitForFixedUpdate();
         }
