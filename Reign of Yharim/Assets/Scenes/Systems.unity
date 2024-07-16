@@ -1152,7 +1152,6 @@ MonoBehaviour:
   camYOffset: 4
   camFollowX: 1
   camFollowY: 1
-  lastGroundedY: 0
 --- !u!61 &409229432
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1281,6 +1280,7 @@ MonoBehaviour:
   preFallDmgMulti: 10
   fallImmune: 0
   safeFallDistance: 25
+  lastGroundedY: 0
   minSlopeAngle: 0
   maxSlopeAngle: 60
   rb: {fileID: 409229433}
@@ -1567,7 +1567,7 @@ Transform:
   m_GameObject: {fileID: 438844859}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -4.51, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2828,12 +2828,13 @@ MonoBehaviour:
     text: 
     colour: {r: 0, g: 0, b: 0, a: 0}
     duration: 0
-  minorTimer: 0
-  majorTimer: 0
+  timer: 0
   minorObj: {fileID: 233508798}
   majorObj: {fileID: 438844859}
   minorRenderer: {fileID: 1555450421}
   majorRenderer: {fileID: 451239506}
+  minorActive: 0
+  majorActive: 0
 --- !u!1001 &991519538
 PrefabInstance:
   m_ObjectHideFlags: 0
