@@ -1152,7 +1152,6 @@ MonoBehaviour:
   camYOffset: 4
   camFollowX: 1
   camFollowY: 1
-  lastGroundedY: 0
 --- !u!61 &409229432
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1281,6 +1280,7 @@ MonoBehaviour:
   preFallDmgMulti: 10
   fallImmune: 0
   safeFallDistance: 25
+  lastGroundedY: 0
   minSlopeAngle: 0
   maxSlopeAngle: 60
   rb: {fileID: 409229433}
@@ -2823,17 +2823,20 @@ MonoBehaviour:
     text: 
     colour: {r: 0, g: 0, b: 0, a: 0}
     duration: 0
+    actionCompleted: 0
   currentMinor:
     sprite: {fileID: 0}
     text: 
     colour: {r: 0, g: 0, b: 0, a: 0}
     duration: 0
-  minorTimer: 0
-  majorTimer: 0
+    actionCompleted: 0
+  timer: 0
   minorObj: {fileID: 233508798}
   majorObj: {fileID: 438844859}
   minorRenderer: {fileID: 1555450421}
   majorRenderer: {fileID: 451239506}
+  minorActive: 0
+  majorActive: 0
 --- !u!1001 &991519538
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3037,15 +3040,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 083c387ad6b54a44591b7d7b0fd3b36c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  inventoryObject: {fileID: 1974827876}
   Hotbar: {fileID: 1025021117}
   SelectedHotbar: {fileID: 21300000, guid: d959b1c9426dea9449d6c29b01ecdafb, type: 3}
   RegularHotbar: {fileID: 21300000, guid: d5fa73dcaf7174148aa65e42fa7621d0, type: 3}
+  inventoryObject: {fileID: 1974827876}
   itemCursor: {fileID: 1210922687}
   ItemInfoScreen: {fileID: 1962677528}
   ItemInfoDescription: {fileID: 2036448227}
   ItemInfoTitle: {fileID: 1648063384}
   inPlayerCursorItemObject: {fileID: 1921675649}
+  dialogue: {fileID: 977100382}
   lastClickedInventorySlot: -1
 --- !u!114 &1031343649
 MonoBehaviour:

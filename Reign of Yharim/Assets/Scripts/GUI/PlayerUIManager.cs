@@ -5,15 +5,16 @@ using UnityEngine.UI;
 
 public class PlayerUIManager : MonoBehaviour
 {
-    [SerializeField] private GameObject inventoryObject;
     [SerializeField] private GameObject Hotbar;
     [SerializeField] private Sprite SelectedHotbar;
     [SerializeField] private Sprite RegularHotbar;
-    [SerializeField] private Image itemCursor;
+    [SerializeField] public GameObject inventoryObject;
+    [SerializeField] public Image itemCursor;
     [SerializeField] public GameObject ItemInfoScreen;
     [SerializeField] public TextMeshProUGUI ItemInfoDescription;
     [SerializeField] public TextMeshProUGUI ItemInfoTitle;
     [SerializeField] public ItemStack inPlayerCursorItemObject;
+    [SerializeField] public DialogueSystem dialogue;
     public int lastClickedInventorySlot = -1;
     public static bool inventoryOpened = false;
 
@@ -74,7 +75,7 @@ public class PlayerUIManager : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetButtonDown("OpenInventory") && canSwitchItem)
+        if (Input.GetButtonDown("OpenInventory") && canSwitchItem && !dialogue.majorActive)
         {
             inventoryOpened = !inventoryOpened;
             inventoryObject.SetActive(inventoryOpened);
@@ -87,9 +88,10 @@ public class PlayerUIManager : MonoBehaviour
                         inPlayerCursorItemObject.GetComponent<ItemStack>().dropDebounce = true;
                         inPlayerCursorItemObject.GetComponent<ItemStack>().itemObject.onDropped(inPlayerCursorItemObject.GetComponent<ItemStack>());
                         inPlayerCursorItemObject.GetComponent<ItemStack>().changeStateToGround(PlayerScript.instance.transform.position, PlayerScript.instance.flipped ?
-                            new Vector2(-ItemSystem.Instance.xSpeedForDroppingItem, 1) : new Vector2(ItemSystem.Instance.xSpeedForDroppingItem, ItemSystem.Instance.ySpeedForDroppingItem));
-                        ItemInfoScreen.SetActive(false);
+                            new Vector2(-ItemSystem.Instance.xSpeedForDroppingItem, ItemSystem.Instance.ySpeedForDroppingItem) :
+                            new Vector2(ItemSystem.Instance.xSpeedForDroppingItem, ItemSystem.Instance.ySpeedForDroppingItem));                        
                     }
+                    ItemInfoScreen.SetActive(false);
                 }
                 inPlayerCursorItemObject = ItemSystem.Instance.emptyItemStack.GetComponent<ItemStack>();
                 itemCursor.color = Color.clear;
@@ -104,7 +106,9 @@ public class PlayerUIManager : MonoBehaviour
                 inPlayerCursorItemObject.GetComponent<ItemStack>().dropDebounce = true;
                 inPlayerCursorItemObject.GetComponent<ItemStack>().itemObject.onDropped(inPlayerCursorItemObject.GetComponent<ItemStack>());
                 inPlayerCursorItemObject.GetComponent<ItemStack>().changeStateToGround(PlayerScript.instance.transform.position, PlayerScript.instance.flipped ?
-                    new Vector2(-ItemSystem.Instance.xSpeedForDroppingItem, 1) : new Vector2(ItemSystem.Instance.xSpeedForDroppingItem, ItemSystem.Instance.ySpeedForDroppingItem));
+                    new Vector2(-ItemSystem.Instance.xSpeedForDroppingItem, ItemSystem.Instance.ySpeedForDroppingItem) :
+                    new Vector2(ItemSystem.Instance.xSpeedForDroppingItem, ItemSystem.Instance.ySpeedForDroppingItem));
+                
                 inPlayerCursorItemObject = ItemSystem.Instance.emptyItemStack.GetComponent<ItemStack>();
                 ItemInfoScreen.SetActive(false);
             }
