@@ -220,8 +220,8 @@ GameObject:
   - component: {fileID: 8393919295600400175}
   - component: {fileID: 2396401935655448060}
   - component: {fileID: 4369877936345817600}
-  - component: {fileID: 4003265733711895865}
   - component: {fileID: 7223101235433211752}
+  - component: {fileID: 2433842971054859416}
   m_Layer: 5
   m_Name: HotbarSlot
   m_TagString: Untagged
@@ -288,23 +288,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &4003265733711895865
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6900709338809155462}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f82c1f86184753a4da04b538dd12463d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  itemStack: {fileID: 0}
-  itemRenderer: {fileID: 6343846842536610156}
-  button: {fileID: 7223101235433211752}
-  InventorySlotNum: 0
-  text: {fileID: 3899300567873721584}
 --- !u!114 &7223101235433211752
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -349,3 +332,20 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2433842971054859416
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6900709338809155462}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27edd80de2f4a334cbcd5e8fa8cbd16e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemRenderer: {fileID: 6343846842536610156}
+  button: {fileID: 7223101235433211752}
+  SlotNum: 0
+  item: {fileID: 0}
+  text: {fileID: 3899300567873721584}
