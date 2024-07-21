@@ -6,12 +6,12 @@ using UnityEngine.EventSystems;
 
 public class InventorySwitcher : MonoBehaviour, IPointerClickHandler
 {
-    public ObjectType switcherType;
+    public ItemType switcherType;
     public ItemStack[] itemList = new ItemStack[9];
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        if (PlayerUIManager.inventoryOpened && PlayerUIManager.canSwitchItem && PlayerUIManager.Instance.inPlayerCursorItemObject.EmptyItemStack)
+        if (PlayerUIManager.inventoryOpened && PlayerUIManager.canSwitchItem)
         {
             foreach (var tab in PlayerUIManager.Instance.inventoryTabs)
             {

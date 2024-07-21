@@ -8,7 +8,7 @@ using UnityEngine.UI;
 public class InventoryTab
 {
     public InventorySwitcher Tab;
-    public ObjectType type;
+    public ItemType type;
 }
 
 public class PlayerUIManager : MonoBehaviour
