@@ -51,6 +51,7 @@ MonoBehaviour:
   canDespawn: 0
   canBeHeld: 0
   itemAffectedByWorldGravity: 1
+  type: 2
 --- !u!1 &6455694579913677731
 GameObject:
   m_ObjectHideFlags: 0
