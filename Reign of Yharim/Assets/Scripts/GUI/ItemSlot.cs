@@ -1,13 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class ItemSlot : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, IPointerExitHandler
 {
-    public GameObject itemStack;
     public Image itemRenderer;
     public Button button;
     public int InventorySlotNum;
@@ -17,15 +17,33 @@ public class ItemSlot : MonoBehaviour, IPointerClickHandler, IPointerEnterHandle
     {
         if (eventData.button == PointerEventData.InputButton.Left)
         {
-            if (PlayerUIManager.inventoryOpened)
+            if (PlayerUIManager.inventoryOpened && PlayerUIManager.canSwitchItem)
             {
-                if (PlayerUIManager.selectedHand == InventorySlotNum && !itemStack.GetComponent<ItemStack>().EmptyItemStack)
+                if (PlayerUIManager.selectedHand == InventorySlotNum && !PlayerUIManager.Instance.currentInventoryTab.Tab.itemList[InventorySlotNum].EmptyItemStack)
                 {
-                    itemStack.GetComponent<ItemStack>().changeStateToInventoryFromHand();
+                    PlayerUIManager.Instance.currentInventoryTab.Tab.itemList[InventorySlotNum].changeStateToInventoryFromHand();
                 }
-                (PlayerUIManager.Instance.inPlayerCursorItemObject, itemStack) = (itemStack.GetComponent<ItemStack>(), PlayerUIManager.Instance.inPlayerCursorItemObject.gameObject);
 
-                PlayerUIManager.Instance.setHand();
+                if (!PlayerUIManager.Instance.inPlayerCursorItemObject.EmptyItemStack && PlayerUIManager.Instance.currentInventoryTab.Tab.itemList[InventorySlotNum].EmptyItemStack)
+                {
+                    if (PlayerUIManager.Instance.currentInventoryTab.type.Equals(PlayerUIManager.Instance.inPlayerCursorItemObject.itemObject.type))
+                    {
+                        PlayerUIManager.Instance.currentInventoryTab.Tab.itemList[InventorySlotNum] = PlayerUIManager.Instance.inPlayerCursorItemObject;
+                        PlayerUIManager.Instance.inPlayerCursorItemObject = ItemSystem.Instance.emptyItemStack;
+
+                        PlayerUIManager.Instance.setHand();
+                    }
+                }
+                else
+                {
+                    (PlayerUIManager.Instance.inPlayerCursorItemObject, PlayerUIManager.Instance.currentInventoryTab.Tab.itemList[InventorySlotNum]) =
+                        (PlayerUIManager.Instance.currentInventoryTab.Tab.itemList[InventorySlotNum], PlayerUIManager.Instance.inPlayerCursorItemObject);
+                    
+                    PlayerUIManager.Instance.setHand();
+                }
+
+                Debug.Log("ITEM IN CURSOR: " + PlayerUIManager.Instance.inPlayerCursorItemObject);
+                Debug.Log("ITEM SWAPPED WITH CURSOR: " + PlayerUIManager.Instance.currentInventoryTab.Tab.itemList[InventorySlotNum]);
 
                 if (!PlayerUIManager.Instance.inPlayerCursorItemObject.EmptyItemStack)
                 {
@@ -34,17 +52,20 @@ public class ItemSlot : MonoBehaviour, IPointerClickHandler, IPointerEnterHandle
                     PlayerUIManager.Instance.ItemInfoDescription.text = PlayerUIManager.Instance.inPlayerCursorItemObject.itemObject.itemDesc;
                 }
             }
-        } else if (eventData.button == PointerEventData.InputButton.Right)
+        }
+        else if (eventData.button == PointerEventData.InputButton.Right)
         {
-            if (itemStack.GetComponent<ItemStack>().EmptyItemStack) {
+            if (PlayerUIManager.Instance.currentInventoryTab.Tab.itemList[InventorySlotNum].EmptyItemStack)
+            {
                 PlayerUIManager.Instance.ItemInfoScreen.SetActive(false);
                 PlayerUIManager.Instance.ItemInfoTitle.text = string.Empty;
                 PlayerUIManager.Instance.ItemInfoDescription.text = string.Empty;
-            } else
+            }
+            else
             {
                 PlayerUIManager.Instance.ItemInfoScreen.SetActive(true);
-                PlayerUIManager.Instance.ItemInfoTitle.text = itemStack.GetComponent<ItemStack>().itemObject.itemName;
-                PlayerUIManager.Instance.ItemInfoDescription.text = itemStack.GetComponent<ItemStack>().itemObject.itemDesc;
+                PlayerUIManager.Instance.ItemInfoTitle.text = PlayerUIManager.Instance.currentInventoryTab.Tab.itemList[InventorySlotNum].itemObject.itemName;
+                PlayerUIManager.Instance.ItemInfoDescription.text = PlayerUIManager.Instance.currentInventoryTab.Tab.itemList[InventorySlotNum].itemObject.itemDesc;
             }
         }
     }
@@ -53,11 +74,11 @@ public class ItemSlot : MonoBehaviour, IPointerClickHandler, IPointerEnterHandle
     {
         if (PlayerUIManager.Instance.inPlayerCursorItemObject.EmptyItemStack)
         {
-            if (!itemStack.GetComponent<ItemStack>().EmptyItemStack)
+            if (!PlayerUIManager.Instance.currentInventoryTab.Tab.itemList[InventorySlotNum].EmptyItemStack)
             {
                 PlayerUIManager.Instance.ItemInfoScreen.SetActive(true);
-                PlayerUIManager.Instance.ItemInfoTitle.text = itemStack.GetComponent<ItemStack>().itemObject.itemName;
-                PlayerUIManager.Instance.ItemInfoDescription.text = itemStack.GetComponent<ItemStack>().itemObject.itemDesc;
+                PlayerUIManager.Instance.ItemInfoTitle.text = PlayerUIManager.Instance.currentInventoryTab.Tab.itemList[InventorySlotNum].itemObject.itemName;
+                PlayerUIManager.Instance.ItemInfoDescription.text = PlayerUIManager.Instance.currentInventoryTab.Tab.itemList[InventorySlotNum].itemObject.itemDesc;
             }
             else
             {
@@ -78,22 +99,19 @@ public class ItemSlot : MonoBehaviour, IPointerClickHandler, IPointerEnterHandle
         }
     }
 
-    void Start()
-    {
-    }
-
     void Update()
     {
         button.enabled = PlayerUIManager.inventoryOpened;
-        if (itemStack.GetComponent<ItemStack>().EmptyItemStack)
+        if (PlayerUIManager.Instance.currentInventoryTab.Tab.itemList[InventorySlotNum].EmptyItemStack)
         {
             itemRenderer.color = Color.clear;
             text.text = string.Empty;
-        } else
+        }
+        else
         {
-            itemRenderer.sprite = itemStack.GetComponent<ItemStack>().Renderer.sprite;
+            itemRenderer.sprite = PlayerUIManager.Instance.currentInventoryTab.Tab.itemList[InventorySlotNum].Renderer.sprite;
             itemRenderer.color = Color.white;
-            int val = (int) itemStack.GetComponent<ItemStack>().itemStackValue;
+            int val = (int)PlayerUIManager.Instance.currentInventoryTab.Tab.itemList[InventorySlotNum].itemStackValue;
             if (val > 1)
                 text.text = val.ToString();
             else

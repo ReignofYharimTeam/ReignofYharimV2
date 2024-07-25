@@ -33,8 +33,6 @@ public class PlayerScript : MonoBehaviour, IEntity
 	//private bool iFrameImmune = false;
 	//private float iFramesPerSecond = 1f;
 
-	[SerializeField] private float lastGroundedY;
-
 
     private SpriteRenderer spriteRenderer;
 	public SpriteRenderer SpriteRenderer => spriteRenderer;

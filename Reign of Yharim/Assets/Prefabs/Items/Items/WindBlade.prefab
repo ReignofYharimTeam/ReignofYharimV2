@@ -54,8 +54,8 @@ MonoBehaviour:
   canBeHeld: 1
   itemAffectedByWorldGravity: 1
   meleeHitBox: {fileID: 2413083588584946632}
-  swinging: 0
-  angleOfSwing: 0
+  hasAltInteraction: 0
+  holdToSwing: 0
   itemAnim: {fileID: 3893653095322541110}
   damage: 20
   xKB: 20

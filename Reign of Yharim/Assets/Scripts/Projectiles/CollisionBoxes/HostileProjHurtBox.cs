@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class HostileProjHurtbox : MonoBehaviour //box that deals out damage
 {
@@ -17,8 +18,15 @@ public class HostileProjHurtbox : MonoBehaviour //box that deals out damage
 
         if (collision.gameObject.TryGetComponent(out PlayerHitBox playerHitBox))
         {
-            if (npcClass.canDamagePlayer)
-                npcClass.damagePlayer(XKB, YKB, YKBJumpUp, damage);
+            if (npcClass)
+            {
+                if (npcClass.canDamagePlayer)
+                    npcClass.damagePlayer(XKB, YKB, YKBJumpUp, damage);
+            } else
+            {
+                PlayerScript.instance.playerMovement.Knockback(new Vector2(XKB, YKB + YKBJumpUp));
+                PlayerScript.instance.damage((float)damage);
+            }
 
             projectile.OnHit();
         }

@@ -3,24 +3,38 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+
+[System.Serializable]
+public class InventoryTab
+{
+    public InventorySwitcher Tab;
+    public ItemType type;
+}
+
 public class PlayerUIManager : MonoBehaviour
 {
-    [SerializeField] private GameObject inventoryObject;
     [SerializeField] private GameObject Hotbar;
+    [SerializeField] private GameObject Inventory;
     [SerializeField] private Sprite SelectedHotbar;
     [SerializeField] private Sprite RegularHotbar;
-    [SerializeField] private Image itemCursor;
+    [SerializeField] public GameObject inventoryObject;
+    [SerializeField] public Image itemCursor;
     [SerializeField] public GameObject ItemInfoScreen;
     [SerializeField] public TextMeshProUGUI ItemInfoDescription;
     [SerializeField] public TextMeshProUGUI ItemInfoTitle;
     [SerializeField] public ItemStack inPlayerCursorItemObject;
+    [SerializeField] public DialogueSystem dialogue;
+    public InventoryTab[] inventoryTabs;
+    public InventoryTab currentInventoryTab;
     public int lastClickedInventorySlot = -1;
     public static bool inventoryOpened = false;
 
     public static PlayerUIManager Instance;
 
+    public static bool canSwitchItem = true;
     public static int selectedHand { get; private set; } = 0;
-    public static List<ItemSlot> Slots = new List<ItemSlot>();
+    public static List<ItemSlot> inventorySlots = new List<ItemSlot>();
+    public static List<HotBarSlot> hotbarSlots = new List<HotBarSlot>();
     private KeyCode[] numberKeyCodes = {
         KeyCode.Alpha1,
         KeyCode.Alpha2,
@@ -33,35 +47,39 @@ public class PlayerUIManager : MonoBehaviour
 
     private void Start()
     {
-        Slots.Clear();
+        inventorySlots.Clear();
+        hotbarSlots.Clear();
         inventoryObject.SetActive(false);
         ItemInfoScreen.SetActive(false);
 
+        currentInventoryTab = inventoryTabs[0];
+
         foreach (Transform child in Hotbar.transform)
         {
-            ItemSlot slot = child.GetComponent<ItemSlot>();
-            slot.InventorySlotNum = Slots.Count;
-            Slots.Add(slot);
-        }
-        foreach (Transform child in inventoryObject.transform)
-        {
-            ItemSlot slot = child.GetComponent<ItemSlot>();
-            slot.InventorySlotNum = Slots.Count;
-            Slots.Add(slot);
+            HotBarSlot slot = child.GetComponent<HotBarSlot>();
+            slot.SlotNum = hotbarSlots.Count;
+            hotbarSlots.Add(slot);
         }
 
-        Slots[selectedHand].GetComponent<Image>().sprite = SelectedHotbar;
+        foreach (Transform child in Inventory.transform)
+        {
+            ItemSlot slot = child.GetComponent<ItemSlot>();
+            slot.InventorySlotNum = inventorySlots.Count;
+            inventorySlots.Add(slot);
+        }
+
+        hotbarSlots[selectedHand].gameObject.GetComponent<Image>().sprite = SelectedHotbar;
         Instance = this;
     }
 
     public static bool setHand(GameObject itemObject)
     {
-        if (itemObjectInHand != null) 
+        if (itemObjectInHand != null)
         {
             Destroy(itemObjectInHand);
             itemObjectInHand = null;
         }
-        
+
         itemObjectInHand = itemObject;
         itemObjectInHand.transform.SetParent(ItemSystem.Instance.hand.transform, false);
 
@@ -73,7 +91,7 @@ public class PlayerUIManager : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetButtonDown("OpenInventory"))
+        if (Input.GetButtonDown("OpenInventory") && canSwitchItem && !dialogue.majorActive)
         {
             inventoryOpened = !inventoryOpened;
             inventoryObject.SetActive(inventoryOpened);
@@ -81,14 +99,15 @@ public class PlayerUIManager : MonoBehaviour
             {
                 if (!inPlayerCursorItemObject.EmptyItemStack)
                 {
-                    if (!inPlayerCursorItemObject.GetComponent<ItemStack>().changeStateToInventory())
+                    if (!inPlayerCursorItemObject.changeStateToInventory())
                     {
-                        inPlayerCursorItemObject.GetComponent<ItemStack>().dropDebounce = true;
-                        inPlayerCursorItemObject.GetComponent<ItemStack>().itemObject.onDropped(inPlayerCursorItemObject.GetComponent<ItemStack>());
-                        inPlayerCursorItemObject.GetComponent<ItemStack>().changeStateToGround(PlayerScript.instance.transform.position, PlayerScript.instance.flipped ?
-                            new Vector2(-ItemSystem.Instance.xSpeedForDroppingItem, 1) : new Vector2(ItemSystem.Instance.xSpeedForDroppingItem, ItemSystem.Instance.ySpeedForDroppingItem));
-                        ItemInfoScreen.SetActive(false);
+                        inPlayerCursorItemObject.dropDebounce = true;
+                        inPlayerCursorItemObject.itemObject.onDropped(inPlayerCursorItemObject);
+                        inPlayerCursorItemObject.changeStateToGround(PlayerScript.instance.transform.position, PlayerScript.instance.flipped ?
+                            new Vector2(-ItemSystem.Instance.xSpeedForDroppingItem, ItemSystem.Instance.ySpeedForDroppingItem) :
+                            new Vector2(ItemSystem.Instance.xSpeedForDroppingItem, ItemSystem.Instance.ySpeedForDroppingItem));                        
                     }
+                    ItemInfoScreen.SetActive(false);
                 }
                 inPlayerCursorItemObject = ItemSystem.Instance.emptyItemStack.GetComponent<ItemStack>();
                 itemCursor.color = Color.clear;
@@ -98,12 +117,14 @@ public class PlayerUIManager : MonoBehaviour
 
         if (inventoryOpened)
         {
-            if (Input.GetMouseButtonDown(1) && !inPlayerCursorItemObject.GetComponent<ItemStack>().EmptyItemStack)
+            if (Input.GetMouseButtonDown(1) && !inPlayerCursorItemObject.EmptyItemStack)
             {
-                inPlayerCursorItemObject.GetComponent<ItemStack>().dropDebounce = true;
-                inPlayerCursorItemObject.GetComponent<ItemStack>().itemObject.onDropped(inPlayerCursorItemObject.GetComponent<ItemStack>());
-                inPlayerCursorItemObject.GetComponent<ItemStack>().changeStateToGround(PlayerScript.instance.transform.position, PlayerScript.instance.flipped ? 
-                    new Vector2(-ItemSystem.Instance.xSpeedForDroppingItem, 1) : new Vector2(ItemSystem.Instance.xSpeedForDroppingItem, ItemSystem.Instance.ySpeedForDroppingItem));
+                inPlayerCursorItemObject.dropDebounce = true;
+                inPlayerCursorItemObject.itemObject.onDropped(inPlayerCursorItemObject);
+                inPlayerCursorItemObject.changeStateToGround(PlayerScript.instance.transform.position, PlayerScript.instance.flipped ?
+                    new Vector2(-ItemSystem.Instance.xSpeedForDroppingItem, ItemSystem.Instance.ySpeedForDroppingItem) :
+                    new Vector2(ItemSystem.Instance.xSpeedForDroppingItem, ItemSystem.Instance.ySpeedForDroppingItem));
+                
                 inPlayerCursorItemObject = ItemSystem.Instance.emptyItemStack.GetComponent<ItemStack>();
                 ItemInfoScreen.SetActive(false);
             }
@@ -111,7 +132,7 @@ public class PlayerUIManager : MonoBehaviour
             if (!inPlayerCursorItemObject.EmptyItemStack)
             {
                 itemCursor.color = Color.white;
-                itemCursor.sprite = inPlayerCursorItemObject.GetComponent<ItemStack>().itemObject.ItemRenderer.sprite;
+                itemCursor.sprite = inPlayerCursorItemObject.itemObject.ItemRenderer.sprite;
                 itemCursor.rectTransform.position = (Vector2)Camera.main.ScreenToWorldPoint(Input.mousePosition);
             }
             else
@@ -124,52 +145,53 @@ public class PlayerUIManager : MonoBehaviour
         {
             if (Input.GetMouseButtonDown(0) && itemObjectInHand != null)
             {
-                itemObjectInHand.GetComponent<ItemObject>().onMouseDown(Slots[selectedHand].itemStack.GetComponent<ItemStack>(), MouseButton.Left);
-                itemObjectInHand.GetComponent<ItemObject>().onUse(Slots[selectedHand].itemStack.GetComponent<ItemStack>(), MouseButton.Left);
+                itemObjectInHand.GetComponent<ItemObject>().onMouseDown(hotbarSlots[selectedHand].item, MouseButton.Left);
+                itemObjectInHand.GetComponent<ItemObject>().onUse(hotbarSlots[selectedHand].item, MouseButton.Left);
             }
             if (Input.GetMouseButtonDown(1) && itemObjectInHand != null)
             {
-                itemObjectInHand.GetComponent<ItemObject>().onMouseDown(Slots[selectedHand].itemStack.GetComponent<ItemStack>(), MouseButton.Right);
-                itemObjectInHand.GetComponent<ItemObject>().onUse(Slots[selectedHand].itemStack.GetComponent<ItemStack>(),MouseButton.Right);
+                itemObjectInHand.GetComponent<ItemObject>().onMouseDown(hotbarSlots[selectedHand].item, MouseButton.Right);
+                itemObjectInHand.GetComponent<ItemObject>().onUse(hotbarSlots[selectedHand].item, MouseButton.Right);
             }
             if (Input.GetMouseButtonUp(0) && itemObjectInHand != null)
             {
-                itemObjectInHand.GetComponent<ItemObject>().onMouseUp(Slots[selectedHand].itemStack.GetComponent<ItemStack>(), MouseButton.Left);
+                itemObjectInHand.GetComponent<ItemObject>().onMouseUp(hotbarSlots[selectedHand].item, MouseButton.Left);
             }
             if (Input.GetMouseButtonUp(1) && itemObjectInHand != null)
             {
-                itemObjectInHand.GetComponent<ItemObject>().onMouseUp(Slots[selectedHand].itemStack.GetComponent<ItemStack>(), MouseButton.Right);
+                itemObjectInHand.GetComponent<ItemObject>().onMouseUp(hotbarSlots[selectedHand].item, MouseButton.Right);
             }
 
         }
 
-        for (int i = 0; i < numberKeyCodes.Length; i++)
-        {
-            if (Input.GetKeyDown(numberKeyCodes[i]))
+        if (canSwitchItem)
+            for (int i = 0; i < numberKeyCodes.Length; i++)
             {
-                if (selectedHand != i && !Slots[selectedHand].itemStack.GetComponent<ItemStack>().EmptyItemStack)
-                    Slots[selectedHand].itemStack.GetComponent<ItemStack>().changeStateToInventoryFromHand();
+                if (Input.GetKeyDown(numberKeyCodes[i]))
+                {
+                    if (selectedHand != i && !hotbarSlots[selectedHand].item.EmptyItemStack)
+                        hotbarSlots[selectedHand].item.changeStateToInventoryFromHand();
 
-                Slots[selectedHand].GetComponent<Image>().sprite = RegularHotbar;
-                selectedHand = i;
-                Slots[selectedHand].GetComponent<Image>().sprite = SelectedHotbar;
+                    hotbarSlots[selectedHand].gameObject.GetComponent<Image>().sprite = RegularHotbar;
+                    selectedHand = i;
+                    hotbarSlots[selectedHand].gameObject.GetComponent<Image>().sprite = SelectedHotbar;
 
-                setHand();
-                break;
+                    setHand();
+                    break;
+                }
             }
-        }
     }
 
     public void setHand()
     {
-        if (Slots[selectedHand].itemStack.GetComponent<ItemStack>().EmptyItemStack)
+        if (hotbarSlots[selectedHand].item.EmptyItemStack)
         {
             Destroy(itemObjectInHand);
             itemObjectInHand = null;
         }
         else
         {
-            Slots[selectedHand].itemStack.GetComponent<ItemStack>().changeStateToHand();
+            hotbarSlots[selectedHand].item.changeStateToHand();
         }
     }
 }

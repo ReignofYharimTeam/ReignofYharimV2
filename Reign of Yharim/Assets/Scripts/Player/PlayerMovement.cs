@@ -51,7 +51,7 @@ public class PlayerMovement : MonoBehaviour {
 	public float safeFallDistance = 25f;
 
     private bool _isGrounded = false;
-    private float lastGroundedY;
+    [SerializeField] private float lastGroundedY;
     public bool isGrounded
     {
         get => _isGrounded;
@@ -73,8 +73,9 @@ public class PlayerMovement : MonoBehaviour {
     }
     
     [Header("Slope angle")]
-    public float minSlopeAngle;
+    private bool isOnSteepSlope;
     public float maxSlopeAngle;
+    public float wallAngle;
 
     [Header("Physics stuff")]
     public Rigidbody2D rb;
@@ -118,19 +119,20 @@ public class PlayerMovement : MonoBehaviour {
         if (move > 0)
         {
             playerScript.flipped = false;
-            float actualSpeed = isGrounded ? Mathf.Sign(velocity.x) * velocity.magnitude : velocity.x;
+            float actualSpeed = (isGrounded || isOnSteepSlope) ? Mathf.Sign(velocity.x) * velocity.magnitude : velocity.x;
             desiredSpeed = Mathf.MoveTowards(actualSpeed, moveSpeed, moveSpeed / accelerationCoefficient);
         }
         else if (move < 0)
         {
             playerScript.flipped = true;
-            float actualSpeed = isGrounded ? Mathf.Sign(velocity.x) * velocity.magnitude : velocity.x;
+            float actualSpeed = (isGrounded || isOnSteepSlope) ? Mathf.Sign(velocity.x) * velocity.magnitude : velocity.x;
             desiredSpeed = Mathf.MoveTowards(actualSpeed, -moveSpeed, moveSpeed / accelerationCoefficient);
         }
         else
         {
             //not 0 to keep the sign of the previous speed
-            desiredSpeed = Mathf.MoveTowards(desiredSpeed, Mathf.Sign(desiredSpeed) * Mathf.Epsilon, moveSpeed / accelerationCoefficient);
+            float actualSpeed = (isGrounded || isOnSteepSlope) ? Mathf.Sign(velocity.x) * velocity.magnitude : velocity.x;
+            desiredSpeed = Mathf.MoveTowards(actualSpeed, Mathf.Sign(desiredSpeed) * Mathf.Epsilon, moveSpeed / accelerationCoefficient);
         }
 
         if ((jumped || CoyoteJump) && isGrounded)
@@ -174,7 +176,7 @@ public class PlayerMovement : MonoBehaviour {
         }
 
 
-        if (isGrounded) 
+        if (isGrounded || isOnSteepSlope) 
         {
             CoyoteTickerOn = false;
             CoyoteJump = false;
@@ -213,6 +215,7 @@ public class PlayerMovement : MonoBehaviour {
         while(time >= 0 && IsJumpKeyDown && isJumping && !areSimilar(velocity.y, 0))
         {
             time--;
+            lastGroundedY = hitBox.bounds.center.y;
             velocity.y = Mathf.Max(speed, velocity.y);
             yield return new WaitForFixedUpdate();
         }
@@ -225,6 +228,7 @@ public class PlayerMovement : MonoBehaviour {
         while(time >= 0 && Input.GetAxis("Vertical") > 0 && isFlying)
         {
             time--; 
+            lastGroundedY = hitBox.bounds.center.y;
             velocity.y = Mathf.MoveTowards(velocity.y, speed, accel);
             yield return new WaitForFixedUpdate();
         }
@@ -288,7 +292,6 @@ public class PlayerMovement : MonoBehaviour {
         if(depth<keyPoints.Count-1)
         {
             Debug.DrawLine(keyPoints[depth], keyPoints[depth+1]);
-            isGrounded = true;
 
             //determine the side collider shifts to when on the edge
             int sign;
@@ -297,7 +300,7 @@ public class PlayerMovement : MonoBehaviour {
             else if(depth+1<keyPoints.Count-1) sign = (int)(Mathf.Sign(keyPoints[depth+1].y-keyPoints[depth+2].y)*Mathf.Sign(desiredSpeed));
             else sign = (int)Mathf.Sign(desiredSpeed);
 
-            Vector2 closestVertexCentroid = keyPoints[depth+1] + new Vector2(sign, 1) * (hitBox.size + Vector2.one*skinWidth)/2;
+            Vector2 closestVertexCentroid = keyPoints[depth+1] + new Vector2(sign, 1) * (hitBox.size/2 + Vector2.one*skinWidth);
             Debug.DrawLine(pos, closestVertexCentroid, Color.green); 
 
 
@@ -314,33 +317,29 @@ public class PlayerMovement : MonoBehaviour {
         else 
         {
             distance = maxDistance;
-            velocity.x = desiredSpeed;
+            if(!isOnSteepSlope) velocity.x = desiredSpeed;
             direction = velocity.normalized;
 
         }
         
         RaycastHit2D collision = Physics2D.BoxCast(pos, hitBox.size, transform.rotation.eulerAngles.z, direction, distance, groundMask);
 
+        isOnSteepSlope = false;
+        
         if(collision.collider)
         {
+            
+            
             maxDistance -= (pos - collision.centroid).magnitude;
 
 
             float angle = Vector2.Angle(collision.normal, Vector2.up);
 
-            if(angle<maxSlopeAngle && angle>minSlopeAngle)
+            if(angle <= maxSlopeAngle)
             {
                 velocity = desiredSpeed * -Vector2.Perpendicular(collision.normal);
-            }
-            else
-            {
-                velocity -= collision.normal*Vector2.Dot(velocity, collision.normal);
-            }
 
-
-
-            if(collision.collider && angle < maxSlopeAngle) 
-            {
+                
                 if(!isGrounded)
                 {
                     float maxDist = Mathf.Max(velocity.magnitude, Mathf.Abs(desiredSpeed)) * Time.fixedDeltaTime;
@@ -348,19 +347,26 @@ public class PlayerMovement : MonoBehaviour {
                     keyPoints = GetPath(collision.point, maxDist, collision.collider.GetComponent<CompositeCollider2D>(), dir);
                     keyPoints.InsertRange(0, new Vector2[depth+1]);
                 }
+
                 isGrounded = true;
             }
+            else if(angle <= wallAngle)
+            {
+                isGrounded = false;
+                isOnSteepSlope = true;
+                velocity = Mathf.Sign(collision.normal.x) * Mathf.Sign(velocity.y) * velocity.magnitude * Vector2.Perpendicular(collision.normal);
+                velocity -= velocity.normalized * moveSpeed/accelerationCoefficient;
+            }
+            else velocity -= collision.normal.x * Vector2.Dot(velocity, Vector2.right * collision.normal.x) * Vector2.right;
 
-
-
-            return CollideAndSlide(collision.centroid + collision.normal*skinWidth/2, maxDistance, keyPoints, depth+1);
+            return CollideAndSlide(collision.centroid + collision.normal*skinWidth, maxDistance, keyPoints, depth+1);
         }
         else 
         {
             if(depth<keyPoints.Count-1)
             {
 
-                velocity = Mathf.Abs(desiredSpeed) * direction;
+                if(depth == 0) velocity = Mathf.Abs(desiredSpeed) * direction;
 
                 return CollideAndSlide(pos + direction * distance, maxDistance - distance, keyPoints, depth+1);
             }

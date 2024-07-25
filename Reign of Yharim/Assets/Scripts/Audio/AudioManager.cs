@@ -16,9 +16,12 @@ public class AudioManager : MonoBehaviour
 	public float musicVolume = 1; // the volume of music
 	[Range(0, 1)]
 	public float SFXVolume = 1; // the volume of sfx
+	[Range(0, 1)]
+	public float ambienceVolume = 1; // i think you can guess
 
 	private Bus musicBus; // the music group set in the mixer
 	private Bus SFXBus; // the sfx group set in the mixer
+	private Bus ambientBus; // you get the idea
 	public EventInstance mainTheme, forestTheme;
 	public string currentTheme, cloudedForestTheme;
 
@@ -46,9 +49,11 @@ public class AudioManager : MonoBehaviour
 
 		musicBus = RuntimeManager.GetBus("bus:/Music");
 		SFXBus = RuntimeManager.GetBus("bus:/SFX");
+		ambientBus = RuntimeManager.GetBus("bus:/Ambience");
 
 		musicVolume = GameSettings.instance.musicVolume;
 		SFXVolume = GameSettings.instance.SFXVolume;
+		ambienceVolume = GameSettings.instance.ambienceVolume;
 	}
 
 	void Update()
@@ -57,6 +62,7 @@ public class AudioManager : MonoBehaviour
 		SFXVolume = GameSettings.instance.SFXVolume;
 		musicBus.setVolume(musicVolume);
 		SFXBus.setVolume(SFXVolume);
+		FMODUnity.RuntimeManager.PauseAllEvents(soundPaused);
 	}
 
 	public void PlayOneShot(EventReference sound, Vector3 worldPos = new Vector3())
@@ -130,7 +136,6 @@ public class AudioManager : MonoBehaviour
 	public bool soundPaused = false;
 	public void PauseAll(bool pauseStatus = true) // false is playing, true is paused
 	{
-		FMODUnity.RuntimeManager.PauseAllEvents(pauseStatus);
 		soundPaused = pauseStatus;
 	}
 }

@@ -27,7 +27,7 @@ public class ItemStack : MonoBehaviour
 
     public static ItemStack createItemStack<T>(T itemObject, uint stackValue, Vector2 pos, Vector2 vel) where T : ItemObject
     {
-        GameObject newStack = Instantiate(ItemSystem.Instance.emptyItemStack);
+        GameObject newStack = Instantiate(ItemSystem.Instance.emptyItemStack.gameObject);
         ItemStack itemStack = newStack.GetComponent<ItemStack>();
 
         itemStack.EmptyItemStack = false;
@@ -148,9 +148,9 @@ public class ItemStack : MonoBehaviour
     {
         if (inventoryPos == -1)
         {
-            foreach (var slot in PlayerUIManager.Slots)
+            foreach (var slot in PlayerUIManager.hotbarSlots)
             {
-                ItemStack stack = slot.itemStack.GetComponent<ItemStack>();
+                ItemStack stack = slot.item;
 
                 if (stack.EmptyItemStack) continue;
 
@@ -174,27 +174,78 @@ public class ItemStack : MonoBehaviour
                 }
             }
 
-            foreach (var slot in PlayerUIManager.Slots)
+            foreach (var slot in PlayerUIManager.hotbarSlots)
             {
-                ItemSlot itemSlot = slot.GetComponent<ItemSlot>();
-                if (itemSlot.itemStack.GetComponent<ItemStack>().EmptyItemStack)
+                
+                if (slot.item.EmptyItemStack)
                 {
                     state = ItemStackState.Inventory;
-                    slot.GetComponent<ItemSlot>().itemStack = this.gameObject;
+                    slot.item = this;
                     Collider.enabled = false;
                     Renderer.enabled = false;
                     this.gameObject.transform.SetParent(ItemSystem.Instance.InventoryObject.transform);
                     itemObject.onStateChanged(this, State.InInventory);
 
-                    if (slot.InventorySlotNum == PlayerUIManager.selectedHand) changeStateToHand();
+                    if (slot.SlotNum == PlayerUIManager.selectedHand) changeStateToHand();
                     return true;
                 }
             }
-            return false;
-        } else if (inventoryPos > PlayerUIManager.Slots.Count-1) return false;
+
+            // Place's stuff in inventory depending on what type of item it is
+            int tabNumber = 0;
+            for (int i = 0; i < PlayerUIManager.Instance.inventoryTabs.Length; i++)
+            {
+                if (itemObject.type.Equals(PlayerUIManager.Instance.inventoryTabs[i].type))
+                {
+                    tabNumber = i;
+                    break;
+                }
+            }
+
+            foreach (var slot in PlayerUIManager.Instance.inventoryTabs[tabNumber].Tab.itemList)
+            {
+                if (slot.EmptyItemStack) continue;
+
+                if (slot.itemObject.ID == itemObject.ID && slot.itemStackValue < itemObject.maxStack)
+                {
+                    do
+                    {
+                        slot.itemStackValue++;
+                        itemStackValue--;
+                    }
+                    while (slot.itemStackValue < itemObject.maxStack && itemStackValue > 0);
+
+                    slot.itemObject.onStateChanged(this, State.InInventory);
+
+                    if (itemStackValue == 0)
+                    {
+                        this.itemObject.onAbsorbIntoAnotherStack(this, slot);
+                        Destroy(this.gameObject);
+                        return true;
+                    }
+                }
+            }
+
+            for (int i = 0; i < PlayerUIManager.Instance.inventoryTabs[tabNumber].Tab.itemList.Length; i++)
+            {
+                if (PlayerUIManager.Instance.inventoryTabs[tabNumber].Tab.itemList[i].EmptyItemStack)
+                {
+                    state = ItemStackState.Inventory;
+                    PlayerUIManager.Instance.inventoryTabs[tabNumber].Tab.itemList[i] = this;
+                    Collider.enabled = false;
+                    Renderer.enabled = false;
+                    this.gameObject.transform.SetParent(ItemSystem.Instance.InventoryObject.transform);
+                    itemObject.onStateChanged(this, State.InInventory);
+                    return true;
+                }
+            }
+        }
+        return false;
+        /*
+        else if (inventoryPos > PlayerUIManager.inventorySlots.Count-1) return false;
         else
         {
-            ItemSlot slot = PlayerUIManager.Slots[inventoryPos].GetComponent<ItemSlot>();
+            ItemSlot slot = PlayerUIManager.inventorySlots[inventoryPos].GetComponent<ItemSlot>();
             ItemStack stack = slot.GetComponent<ItemStack>();
             if (stack.EmptyItemStack)
             {
@@ -218,5 +269,6 @@ public class ItemStack : MonoBehaviour
 
             return false;
         }
+        */
     }
 }

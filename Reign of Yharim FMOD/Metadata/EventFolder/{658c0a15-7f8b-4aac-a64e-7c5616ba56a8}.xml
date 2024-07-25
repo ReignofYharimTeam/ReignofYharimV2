@@ -5,7 +5,7 @@
 			<value>Ambience</value>
 		</property>
 		<relationship name="folder">
-			<destination>{9e202f49-2fd6-47ae-95e8-e87cee5714db}</destination>
+			<destination>{f0134af7-0199-4e87-8d7c-f88a3aadd8aa}</destination>
 		</relationship>
 	</object>
 </objects>
