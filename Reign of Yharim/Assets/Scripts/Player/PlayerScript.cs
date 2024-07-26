@@ -3,6 +3,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEditor;
+using System.Collections.Generic;
 
 public class PlayerScript : MonoBehaviour, IEntity
 {
@@ -25,14 +26,13 @@ public class PlayerScript : MonoBehaviour, IEntity
 
             _flipped = value;
         }
-        
     }
+
+	public List<BuffClass> activeBuffs = new List<BuffClass>();
+	[SerializeField] public genericBuffFields currentBuffValue;
 
 	private bool hasRevive = false;
 	private bool invulnerable = false;
-	//private bool iFrameImmune = false;
-	//private float iFramesPerSecond = 1f;
-
 
     private SpriteRenderer spriteRenderer;
 	public SpriteRenderer SpriteRenderer => spriteRenderer;
@@ -82,6 +82,16 @@ public class PlayerScript : MonoBehaviour, IEntity
 				Jerma();
 			else{}
 		}
+	}
+
+	public T addBuff<T>(T buff) where T : BuffClass
+	{
+		if (buff.generic)
+		{
+			activeBuffs.Add(buff);
+		}
+
+		return buff;
 	}
 	
 	public void Jerma()
