@@ -20,6 +20,6 @@ public class ToolTipResizer : MonoBehaviour
 
         layoutElement.enabled = (headerLength > characterWrapLimit || contentLength > characterWrapLimit);
         
-        this.transform.position = (Vector2) Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        this.transform.position = (Vector2)Input.mousePosition;
     }
 }
