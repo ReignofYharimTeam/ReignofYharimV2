@@ -3,13 +3,13 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [System.Serializable]
-public class genericBuffFields
+public class GenericBuffFields
 {
-    float speedMultiplierPercentage;
-    float maxHealthMultiplierPercentage;
-    float accelerationMultiplierPercentage;
-    float damageMultiplierPercentage;
-    float jumpTimeMultiplierPercentage;
+    public float speedMultiplierPercentage;
+    public float maxHealthMultiplierPercentage;
+    public float accelerationMultiplierPercentage;
+    public float damageMultiplierPercentage;
+    public float jumpTimeMultiplierPercentage;
 }
 
 public abstract class BuffClass : MonoBehaviour
@@ -20,8 +20,7 @@ public abstract class BuffClass : MonoBehaviour
     [TextAreaAttribute] public string BuffDescription;
     [SerializeField] public int durationInSeconds = 30;
 
-    public bool generic = true;
-    [SerializeField] genericBuffFields field;
+    [SerializeField] public GenericBuffFields field;
 
     public virtual void buffActionOnUpdate() { /*...*/ }
 }

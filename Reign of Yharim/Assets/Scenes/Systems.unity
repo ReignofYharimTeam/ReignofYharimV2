@@ -1524,6 +1524,13 @@ MonoBehaviour:
   camYOffset: 4
   camFollowX: 1
   camFollowY: 1
+  activeBuffs: []
+  buffField:
+    speedMultiplierPercentage: 1
+    maxHealthMultiplierPercentage: 1
+    accelerationMultiplierPercentage: 1
+    damageMultiplierPercentage: 1
+    jumpTimeMultiplierPercentage: 1
 --- !u!61 &409229432
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3479,7 +3486,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 1
-  m_AdditionalShaderChannelsFlag: 7
+  m_AdditionalShaderChannelsFlag: 31
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 50

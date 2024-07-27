@@ -13,7 +13,9 @@ public class PlayerMovement : MonoBehaviour {
     private float verticalAxes = 0;
 
     [Header("Walking")]
+    public float baseMoveSpeed = 5;
     public float moveSpeed = 5;
+    public float baseAccelerationCoefficient = 15;
     public float accelerationCoefficient = 15;
 
     [Header("Gravity")]
@@ -22,6 +24,7 @@ public class PlayerMovement : MonoBehaviour {
 
     [Header("Jump")]
     public float jumpVel = 16;
+    public int baseJumpTime = 50;
     public int jumpTime = 50;
     [HideInInspector] public bool isJumping = false;
     [HideInInspector] public bool jumped = false;
