@@ -47,3 +47,6 @@ TagManager:
   - name: Terrain
     uniqueID: 902414275
     locked: 0
+  - name: Player
+    uniqueID: 3224209813
+    locked: 0
