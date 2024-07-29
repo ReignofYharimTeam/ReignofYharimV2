@@ -31,6 +31,8 @@ Material:
     m_Floats:
     - _Blur: 3
     - _Depth: 1.87
+    - _MaxOpacity: 0.95
+    - _MinOpacity: 0.8
     - _Opacity: 0.871
     - _PosY: 0
     - _QueueControl: 0
