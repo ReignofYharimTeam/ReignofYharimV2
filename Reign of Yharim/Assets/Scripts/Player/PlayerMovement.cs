@@ -435,7 +435,7 @@ public class PlayerMovement : MonoBehaviour {
             }
             
             else if(angle >= wallAngle) 
-                velocity = Vector2.Dot(velocity, Vector2.Perpendicular(collision.normal)) * collision.normal;
+                velocity = Vector2.Dot(velocity, Vector2.Perpendicular(collision.normal)) * Vector2.Perpendicular(collision.normal);
 
             return CollideAndSlide(collision.centroid + collision.normal*skinWidth, maxDistance, keyPoints, depth+1);
         }

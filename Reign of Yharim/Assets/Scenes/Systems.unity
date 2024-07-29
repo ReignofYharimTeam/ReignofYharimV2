@@ -1628,7 +1628,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerScript: {fileID: 409229431}
-  timeScale: 1
   canMove: 1
   moveSpeed: 10
   accelerationCoefficient: 10
