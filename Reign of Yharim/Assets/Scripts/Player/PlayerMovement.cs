@@ -89,7 +89,7 @@ public class PlayerMovement : MonoBehaviour {
             }
             else
             {
-                if(value == true) FallDamage(lastGroundedY);
+                if(value == true && !inWater) FallDamage(lastGroundedY);
             }
 
             _isGrounded = value;
@@ -141,10 +141,8 @@ public class PlayerMovement : MonoBehaviour {
     private void FixedUpdate()
     {
         float actualSpeed = (isGrounded || isOnSteepSlope) ? Mathf.Sign(velocity.x) * velocity.magnitude : velocity.x;
-        print(isGrounded || isOnSteepSlope);
-        print(actualSpeed);
-        float accelChange = isSwimming ? accelerationCoefficient/waterAcelerationCoefficient : 1;
-        float moveSpeedChange = isSwimming ? waterMoveSpeed/moveSpeed : 1;
+        float accelChange = inWater ? accelerationCoefficient/waterAcelerationCoefficient : 1;
+        float moveSpeedChange = inWater ? waterMoveSpeed/moveSpeed : 1;
         if (move > 0)
         {
             playerScript.flipped = false;
@@ -226,7 +224,7 @@ public class PlayerMovement : MonoBehaviour {
         {
             if(!isJumping && !isSlamming && !isFlying) 
             { 
-                if(!isSwimming) velocity.y = Mathf.MoveTowards(velocity.y, -terminalVel, gravityf*Time.fixedDeltaTime/2);
+                if(!inWater) velocity.y = Mathf.MoveTowards(velocity.y, -terminalVel, gravityf*Time.fixedDeltaTime/2);
                 else 
                 {
                     if(velocity.y > -waterTerminalVel) velocity.y = Mathf.MoveTowards(velocity.y, -waterTerminalVel, waterGravity*Time.fixedDeltaTime/2);
