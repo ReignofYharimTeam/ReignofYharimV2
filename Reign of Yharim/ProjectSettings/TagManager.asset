@@ -7,6 +7,7 @@ TagManager:
   - Was Disabled
   - Disabled Scene
   - DamageNumber
+  - Water
   layers:
   - Default
   - TransparentFX
@@ -41,6 +42,12 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: Background
+    uniqueID: 2511949285
+    locked: 0
+  - name: Player
+    uniqueID: 3224209813
+    locked: 0
   - name: Default
     uniqueID: 0
     locked: 0
