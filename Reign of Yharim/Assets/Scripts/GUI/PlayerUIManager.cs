@@ -133,7 +133,7 @@ public class PlayerUIManager : MonoBehaviour
             {
                 itemCursor.color = Color.white;
                 itemCursor.sprite = inPlayerCursorItemObject.itemObject.ItemRenderer.sprite;
-                itemCursor.rectTransform.position = (Vector2)Camera.main.ScreenToWorldPoint(Input.mousePosition);
+                itemCursor.rectTransform.position = (Vector2)Input.mousePosition;
             }
             else
             {
