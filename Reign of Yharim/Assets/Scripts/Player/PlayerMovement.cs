@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.InteropServices;
+using FMODUnity;
 using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour {
@@ -19,6 +21,29 @@ public class PlayerMovement : MonoBehaviour {
     [Header("Gravity")]
     public float gravityf = 8;
     public float terminalVel = 8;
+
+    [Header("Water")]
+    public float breathDepth = 0.5f;
+    [HideInInspector] public bool canBreath = true;
+    public float swimmingDepth = 0.6f;
+    [HideInInspector] public bool isSwimming = false;
+    public bool inWater = false;
+    private float _waterDepth = 0;
+    public float waterDepth
+    {
+        get => _waterDepth;
+        set{
+            _waterDepth = value;
+            canBreath = _waterDepth > breathDepth;
+            isSwimming = _waterDepth > swimmingDepth;
+        }
+    }
+    public float waterMoveSpeed = 10;
+    public float waterAcelerationCoefficient = 20;
+    public float waterTerminalVel = 5;
+    public float waterGravity = 20;
+    public float swimSpeed = 6;
+    public float swimAccel = 10;
 
     [Header("Jump")]
     public float jumpVel = 16;
@@ -40,7 +65,6 @@ public class PlayerMovement : MonoBehaviour {
 
     [Header("CoyoteTime")]
     public float coyoteTimeDuration = 1;
-    [HideInInspector] public float tickerTime = 1;
     [HideInInspector] public bool CoyoteTickerOn = false;
     [HideInInspector] public bool CoyoteTime = false;
     [HideInInspector] public bool CoyoteJump = false;
@@ -116,26 +140,36 @@ public class PlayerMovement : MonoBehaviour {
 
     private void FixedUpdate()
     {
+        float actualSpeed = (isGrounded || isOnSteepSlope) ? Mathf.Sign(velocity.x) * velocity.magnitude : velocity.x;
+        print(isGrounded || isOnSteepSlope);
+        print(actualSpeed);
+        float accelChange = isSwimming ? accelerationCoefficient/waterAcelerationCoefficient : 1;
+        float moveSpeedChange = isSwimming ? waterMoveSpeed/moveSpeed : 1;
         if (move > 0)
         {
             playerScript.flipped = false;
-            float actualSpeed = (isGrounded || isOnSteepSlope) ? Mathf.Sign(velocity.x) * velocity.magnitude : velocity.x;
-            desiredSpeed = Mathf.MoveTowards(actualSpeed, moveSpeed, moveSpeed / accelerationCoefficient);
+            
+            desiredSpeed = Mathf.MoveTowards(actualSpeed, moveSpeed * moveSpeedChange, moveSpeed / accelerationCoefficient * accelChange);
         }
         else if (move < 0)
         {
             playerScript.flipped = true;
-            float actualSpeed = (isGrounded || isOnSteepSlope) ? Mathf.Sign(velocity.x) * velocity.magnitude : velocity.x;
-            desiredSpeed = Mathf.MoveTowards(actualSpeed, -moveSpeed, moveSpeed / accelerationCoefficient);
+            desiredSpeed = Mathf.MoveTowards(actualSpeed, -moveSpeed * moveSpeedChange, moveSpeed / accelerationCoefficient * accelChange);
         }
         else
         {
             //not 0 to keep the sign of the previous speed
-            float actualSpeed = (isGrounded || isOnSteepSlope) ? Mathf.Sign(velocity.x) * velocity.magnitude : velocity.x;
-            desiredSpeed = Mathf.MoveTowards(actualSpeed, Mathf.Sign(desiredSpeed) * Mathf.Epsilon, moveSpeed / accelerationCoefficient);
+            desiredSpeed = Mathf.MoveTowards(actualSpeed, Mathf.Sign(desiredSpeed) * Mathf.Epsilon, moveSpeed / accelerationCoefficient * accelChange);
+        }
+        //print(desiredSpeed);
+
+        if(IsJumpKeyDown && isSwimming)
+        {
+            isGrounded = false;
+            velocity.y = Mathf.MoveTowards(velocity.y, swimSpeed, swimAccel);
         }
 
-        if ((jumped || CoyoteJump) && isGrounded)
+        if ((jumped || CoyoteJump) && isGrounded && !isSwimming)
         {
             CoyoteTickerOn = false;
             CoyoteJump = false;
@@ -150,18 +184,7 @@ public class PlayerMovement : MonoBehaviour {
             CoyoteJump = true;
             CoyoteTime = true;
 
-            tickerTime = coyoteTimeDuration;
-        }
-
-        if (tickerTime >= 0)
-        {
-            tickerTime -= Time.fixedDeltaTime;
-            if (tickerTime < 0)
-            {
-                CoyoteTickerOn = false;
-                CoyoteJump = false;
-                CoyoteTime = false;
-            }
+            StartCoroutine(CoyoteTicker(coyoteTimeDuration));
         }
 
         if (hasWings && verticalAxes > 0 && !(isJumping || isSlamming || isGrounded || !isFlying))
@@ -201,7 +224,15 @@ public class PlayerMovement : MonoBehaviour {
         }
         else
         {
-            if(!isJumping && !isSlamming && !isFlying) velocity.y = Mathf.MoveTowards(velocity.y, -terminalVel, gravityf*Time.fixedDeltaTime/2);
+            if(!isJumping && !isSlamming && !isFlying) 
+            { 
+                if(!isSwimming) velocity.y = Mathf.MoveTowards(velocity.y, -terminalVel, gravityf*Time.fixedDeltaTime/2);
+                else 
+                {
+                    if(velocity.y > -waterTerminalVel) velocity.y = Mathf.MoveTowards(velocity.y, -waterTerminalVel, waterGravity*Time.fixedDeltaTime/2);
+                    else velocity.y = -waterTerminalVel;
+                }
+            }
 
             float maxDistance = Mathf.Max(velocity.magnitude, Mathf.Abs(desiredSpeed)) * Time.fixedDeltaTime;
 
@@ -209,6 +240,17 @@ public class PlayerMovement : MonoBehaviour {
         }
     }
 
+    private IEnumerator CoyoteTicker(float tickerTime)
+    {
+        while (tickerTime >= 0)
+        {
+            tickerTime -= Time.fixedDeltaTime;
+            yield return new WaitForFixedUpdate();
+        }
+        CoyoteTickerOn = false;
+        CoyoteJump = false;
+        CoyoteTime = false;
+    }
     private IEnumerator Jump(float time, float speed)
     {
         velocity.y = Mathf.Max(speed, velocity.y);
@@ -266,6 +308,23 @@ public class PlayerMovement : MonoBehaviour {
     {
         isGrounded = false;
         velocity = knockbackVector;
+    }
+
+    public void OnTriggerStay2D(Collider2D collision)
+    {
+        if(collision.CompareTag("Water"))
+        {
+            inWater = true;
+            waterDepth = collision.bounds.max.y - transform.position.y;
+        }
+    }
+    public void OnTriggerExit2D(Collider2D collision)
+    {
+        if(collision.CompareTag("Water"))
+        {
+            inWater = false;
+            waterDepth = 0;
+        }
     }
 
 
