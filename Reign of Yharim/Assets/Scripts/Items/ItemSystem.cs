@@ -13,6 +13,7 @@ public class ItemSystem : MonoBehaviour
     [SerializeField] public BrysonBodyPillow testItem;
     [SerializeField] public WMaidBodyPillow testItem2;
     [SerializeField] public WulfrumScrap wulfrumScrap;
+    [SerializeField] public ConsumableBuffItem slurpJuice;
     [SerializeField] public WindBlade windBlade;
 
     public float pickupDebounceTime;
@@ -29,5 +30,7 @@ public class ItemSystem : MonoBehaviour
         ItemStack.createItemStack(testItem2, 1, new Vector2(-47, 30), Vector2.zero);
         ItemStack.createItemStack(testItem2, 1, new Vector2(-46, 30), Vector2.zero);
         ItemStack.createItemStack(testItem2, 1, new Vector2(-45, 30), Vector2.zero);
+        ItemStack.createItemStack(slurpJuice, 1, new Vector2(-45, 30), Vector2.zero);
+
     }
 }

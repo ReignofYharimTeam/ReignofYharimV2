@@ -1,6 +1,9 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 [System.Serializable]
 public class GenericBuffFields
@@ -12,15 +15,17 @@ public class GenericBuffFields
     public float jumpTimeMultiplierPercentage;
 }
 
-public abstract class BuffClass : MonoBehaviour
+public class Buff : MonoBehaviour
 {
-    public abstract string BuffID { get; }
+    public string BuffID;
+    public SpriteRenderer BuffImg;
 
     [SerializeField] public string BuffName;
     [TextAreaAttribute] public string BuffDescription;
     [SerializeField] public int durationInSeconds = 30;
 
-    [SerializeField] public GenericBuffFields field;
+    [SerializeField] public GenericBuffFields genericBuffFields;
 
-    public virtual void buffActionOnUpdate() { /*...*/ }
+    public virtual void buffActionOnFixedUpdate() { /*...*/ }
+    public virtual void buffOnStart() { /*...*/ }
 }

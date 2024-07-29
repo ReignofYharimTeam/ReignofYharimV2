@@ -32,7 +32,6 @@ public class PlayerScript : MonoBehaviour, IEntity
         }
     }
 
-    public List<BuffClass> activeBuffs = new List<BuffClass>();
     [SerializeField] public GenericBuffFields buffField;
 
     private bool hasRevive = false;
@@ -90,51 +89,6 @@ public class PlayerScript : MonoBehaviour, IEntity
             }
             else { }
         }
-    }
-
-    public T addBuff<T>(T buff) where T : BuffClass
-    {
-        buffField.speedMultiplierPercentage += buff.field.speedMultiplierPercentage;
-        buffField.jumpTimeMultiplierPercentage += buff.field.jumpTimeMultiplierPercentage;
-        buffField.accelerationMultiplierPercentage -= buff.field.accelerationMultiplierPercentage;
-        buffField.damageMultiplierPercentage += buff.field.damageMultiplierPercentage;
-        buffField.maxHealthMultiplierPercentage += buff.field.maxHealthMultiplierPercentage;
-
-        activeBuffs.Add(buff);
-        updateBuffAttributes();
-        buffCountdown(buff);
-
-        return buff;
-    }
-
-    public void updateBuffAttributes()
-    {
-        maxHealth = (int)(baseMaxHealth * buffField.maxHealthMultiplierPercentage);
-        playerMovement.jumpTime = (int)(playerMovement.baseJumpTime * buffField.jumpTimeMultiplierPercentage);
-        playerMovement.accelerationCoefficient = (int)(playerMovement.baseAccelerationCoefficient * buffField.accelerationMultiplierPercentage);
-        playerMovement.moveSpeed = (int)(playerMovement.baseMoveSpeed * buffField.speedMultiplierPercentage);
-    }
-
-    private IEnumerable buffCountdown(BuffClass buff)
-    {
-        while (!isDead)
-        {
-            buff.durationInSeconds -= 1;
-
-            if (buff.durationInSeconds <= 0) break;
-
-            yield return new WaitForSeconds(1);
-        }
-
-        buffField.maxHealthMultiplierPercentage -= buff.field.maxHealthMultiplierPercentage;
-        buffField.speedMultiplierPercentage -= buff.field.speedMultiplierPercentage;
-        buffField.accelerationMultiplierPercentage += buff.field.accelerationMultiplierPercentage;
-        buffField.jumpTimeMultiplierPercentage -= buff.field.jumpTimeMultiplierPercentage;
-        buffField.damageMultiplierPercentage -= buff.field.damageMultiplierPercentage;
-
-        activeBuffs.Remove(buff);
-
-        updateBuffAttributes();
     }
 
     public void Jerma()

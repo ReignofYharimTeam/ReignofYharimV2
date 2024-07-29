@@ -897,6 +897,82 @@ MonoBehaviour:
   currentScene:
     m_SceneAsset: {fileID: 102900000, guid: a1c26769caf1d264888e4f8af60dd6d2, type: 3}
     m_SceneName: Forest_Spawn Plains
+--- !u!1 &67782520
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 67782521}
+  - component: {fileID: 67782522}
+  - component: {fileID: 67782523}
+  m_Layer: 5
+  m_Name: BuffsUI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &67782521
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 67782520}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1031343652}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 1, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 98, y: 10}
+  m_Pivot: {x: 1, y: 1}
+--- !u!114 &67782522
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 67782520}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a8695521f0d02e499659fee002a26c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Padding:
+    m_Left: 0
+    m_Right: 0
+    m_Top: 0
+    m_Bottom: 0
+  m_ChildAlignment: 2
+  m_StartCorner: 1
+  m_StartAxis: 0
+  m_CellSize: {x: 10, y: 10}
+  m_Spacing: {x: 1, y: 1}
+  m_Constraint: 0
+  m_ConstraintCount: 2
+--- !u!114 &67782523
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 67782520}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0c92b44da5b1c147bf1422df0157205, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  UISlot: {fileID: 667260764928814331, guid: 28d7da19203e16b40b9c1f81581e4ef5, type: 3}
+  UISlots: {fileID: 67782520}
+  activeBuffs: []
 --- !u!1 &68359363
 GameObject:
   m_ObjectHideFlags: 0
@@ -1519,12 +1595,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerMovement: {fileID: 409229435}
-  health: 2000
-  maxHealth: 0
+  health: 100
+  baseMaxHealth: 100
+  maxHealth: 100
+  isDead: 0
   camYOffset: 4
   camFollowX: 1
   camFollowY: 1
-  activeBuffs: []
   buffField:
     speedMultiplierPercentage: 1
     maxHealthMultiplierPercentage: 1
@@ -1636,11 +1713,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerScript: {fileID: 409229431}
   canMove: 1
+  baseMoveSpeed: 10
   moveSpeed: 10
+  baseAccelerationCoefficient: 10
   accelerationCoefficient: 10
   gravityf: 100
   terminalVel: 30
   jumpVel: 12
+  baseJumpTime: 15
   jumpTime: 15
   isJumping: 0
   jumped: 0
@@ -3509,6 +3589,7 @@ RectTransform:
   - {fileID: 1962677529}
   - {fileID: 1210922689}
   - {fileID: 288284259}
+  - {fileID: 67782521}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -3689,6 +3770,7 @@ MonoBehaviour:
   testItem: {fileID: 7517702884836356426, guid: 7869c7924e948134eb3801653fd0518d, type: 3}
   testItem2: {fileID: -6069919068335248187, guid: f6e3183ff8fa16740b89ce67a1f0a8b3, type: 3}
   wulfrumScrap: {fileID: 2919399050553986300, guid: ffc8b14e993e92f4897b0f2eca5f4594, type: 3}
+  slurpJuice: {fileID: 7618206980341867384, guid: 4f0c5dedc3f58dc428b22e3ced368b6f, type: 3}
   windBlade: {fileID: 7395691080015804300, guid: d9c6adf663b73f64c9a5d055c4246f6f, type: 3}
   pickupDebounceTime: 3
   ySpeedForDroppingItem: 1
@@ -4594,7 +4676,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 13.041667
+  orthographic size: 14.125
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
