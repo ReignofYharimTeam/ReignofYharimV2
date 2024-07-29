@@ -1454,7 +1454,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerScript: {fileID: 409229431}
-  move: 0
   canMove: 1
   moveSpeed: 10
   accelerationCoefficient: 10
@@ -1479,6 +1478,7 @@ MonoBehaviour:
   preFallDmgMulti: 10
   fallImmune: 0
   safeFallDistance: 25
+  lastGroundedY: 0
   maxSlopeAngle: 60
   wallAngle: 89
   rb: {fileID: 409229433}
@@ -3503,7 +3503,7 @@ Canvas:
   m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
-  m_SortingLayerID: 0
+  m_SortingLayerID: -1070757483
   m_SortingOrder: 50
   m_TargetDisplay: 0
 --- !u!224 &1031343652
@@ -5000,7 +5000,7 @@ MonoBehaviour:
   m_Intensity: 3.54
   m_LightVolumeIntensity: 1
   m_LightVolumeIntensityEnabled: 0
-  m_ApplyToSortingLayers: c3bfc93595892dc0
+  m_ApplyToSortingLayers: 95892dc0
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
