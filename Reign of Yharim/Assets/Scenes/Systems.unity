@@ -1642,6 +1642,7 @@ MonoBehaviour:
   waterAcelerationCoefficient: 20
   waterTerminalVel: 5
   waterGravity: 20
+  waterFallDeacc: 120
   swimSpeed: 6
   swimAccel: 10
   jumpVel: 12

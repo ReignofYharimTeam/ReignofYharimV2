@@ -42,6 +42,7 @@ public class PlayerMovement : MonoBehaviour {
     public float waterAcelerationCoefficient = 20;
     public float waterTerminalVel = 5;
     public float waterGravity = 20;
+    public float waterFallDeacc = 120;
     public float swimSpeed = 6;
     public float swimAccel = 10;
 
@@ -190,7 +191,7 @@ public class PlayerMovement : MonoBehaviour {
             isFlying = true;
             StartCoroutine(Flight(flightTime, maxFlightSpeed, flightAcceleration));
         }
-        else if (verticalAxes < 0 && !(isJumping || isSlamming || isGrounded || isFlying))
+        else if (verticalAxes < 0 && !(isJumping || isSlamming || isGrounded || isFlying || inWater))
         {
             isSlamming = true;
             StartCoroutine(Slam(-slamSpeed, slamAcceleration));
@@ -228,7 +229,7 @@ public class PlayerMovement : MonoBehaviour {
                 else 
                 {
                     if(velocity.y > -waterTerminalVel) velocity.y = Mathf.MoveTowards(velocity.y, -waterTerminalVel, waterGravity*Time.fixedDeltaTime/2);
-                    else velocity.y = -waterTerminalVel;
+                    else velocity.y = Mathf.MoveTowards(velocity.y, -waterTerminalVel, waterFallDeacc*Time.fixedDeltaTime/2);
                 }
             }
 
