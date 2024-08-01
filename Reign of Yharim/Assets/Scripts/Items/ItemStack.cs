@@ -161,7 +161,7 @@ public class ItemStack : MonoBehaviour
         RB.velocity = vel;
         transform.localPosition = position;
         Debug.Log(BiomeSystem.instance.currentScene.SceneName);
-        if (BiomeSystem.instance.currentScene != null)
+        if (BiomeSystem.instance.currentScene != null && SceneManager.GetSceneByName(BiomeSystem.instance.currentScene.SceneName).isLoaded)
         {
             this.transform.parent = null;
             SceneManager.MoveGameObjectToScene(this.gameObject, SceneManager.GetSceneByName(BiomeSystem.instance.currentScene.SceneName));
