@@ -88,16 +88,7 @@ public class SlimeNPC : NPC
         if(Vector2.Distance(getPlayerPosition(), position) <= SightDistance && Calm)
         {
             Calm = false;
-            bool majorrrr = true;
             Alarm.SetActive(true);
-            PlayerUIManager.Instance.dialogue.CreateDialogue("No way", graySlime, new Color(0,1,0,1), 2, majorrrr); // (string text, Sprite sprite, Color colour, float duration, bool major)
-            PlayerUIManager.Instance.dialogue.CreateDialogue("It's you", graySlime, new Color(0,1,0,1), 2, majorrrr);
-            PlayerUIManager.Instance.dialogue.CreateDialogue("I think you should...", graySlime, new Color(0,1,0,1), 2, majorrrr);
-            PlayerUIManager.Instance.dialogue.CreateDialogue("Keep yourself safe tonight Jacob Bryson", graySlime, new Color(1,1,1,1), 2, majorrrr, null, () =>
-            {
-                Debug.Log("Did you keep yourself save tonight?" + gameObject.name);
-                Destroy(gameObject);
-            });
         }
     }
     public Sprite graySlime;
