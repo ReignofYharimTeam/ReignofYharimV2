@@ -79,13 +79,22 @@ public abstract class LongSword : MeleeItem
 
     public override void onMeleeHit(HostileNPCHitBox npc)
     {
-        if (swinging)
+        if (attacking && !npc.npcClass.invulnerable && !npc.npcClass.iFrameImmune)
+        {
             npc.Damage(damage, xKB, yKB, yKBUp, false);
+            CameraControls.instance.Hitstop(0.04f, false);
+        }
 
-        if (parrying)
+        if (parrying && !npc.npcClass.invulnerable && !npc.npcClass.iFrameImmune)
+        {
             animator.SetBool("parried", true);
+        }
 
-        if (parried)
+        if (parried && !npc.npcClass.invulnerable && !npc.npcClass.iFrameImmune)
+        {
             npc.Damage(damage * 10, xKB * 2, yKB * 2, yKBUp * 2, true);
+            CameraControls.instance.Hitstop(0.5f, true);
+        }
     }
+
 }

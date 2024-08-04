@@ -50,7 +50,7 @@ public abstract class NPC : MonoBehaviour, IEntity
     private GameObject Player;
     private Rigidbody2D PlayerRB;
     private int tick = 0;
-    private bool iFrameImmune = false;
+    public bool iFrameImmune = false;
     private float iFrames = 1f;
     private bool playerImmunityToThisNpc = false;
 
