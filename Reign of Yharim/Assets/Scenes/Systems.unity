@@ -1716,11 +1716,11 @@ MonoBehaviour:
   playerScript: {fileID: 409229431}
   canMove: 1
   baseMoveSpeed: 10
-  moveSpeed: 10
+  moveSpeed: 15
   baseAccelerationCoefficient: 10
-  accelerationCoefficient: 10
-  gravityf: 100
-  terminalVel: 30
+  accelerationCoefficient: 12
+  gravityf: 187
+  terminalVel: 40
   breathDepth: 0.5
   canBreath: 1
   swimmingDepth: 0.6
@@ -1733,9 +1733,9 @@ MonoBehaviour:
   waterFallDeacc: 120
   swimSpeed: 6
   swimAccel: 10
-  jumpVel: 12
+  jumpVel: 17
   baseJumpTime: 15
-  jumpTime: 15
+  jumpTime: 12
   isJumping: 0
   jumped: 0
   isFlying: 0
@@ -1743,8 +1743,8 @@ MonoBehaviour:
   maxFlightSpeed: 0
   flightAcceleration: 0
   hasWings: 0
-  slamSpeed: 25
-  slamAcceleration: 2.5
+  slamSpeed: 50
+  slamAcceleration: 4.63
   coyoteTimeDuration: 0.15
   CoyoteTickerOn: 0
   CoyoteTime: 0
@@ -1752,15 +1752,15 @@ MonoBehaviour:
   preFallDmgMulti: 10
   fallImmune: 0
   safeFallDistance: 25
-  lastGroundedY: 0
+  lastGroundedY: 20.052502
   maxSlopeAngle: 60
   wallAngle: 89
   rb: {fileID: 409229433}
-  velocity: {x: 0, y: 0}
+  velocity: {x: -1e-45, y: 0}
   groundMask:
     serializedVersion: 2
     m_Bits: 64
-  hitBox: {fileID: 1434393464}
+  hitBox: {fileID: 409229432}
   maxDepth: 10
   skinWidth: 0.01
 --- !u!1 &414020001
