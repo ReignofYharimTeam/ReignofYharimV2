@@ -29,15 +29,15 @@ AnimationClip:
       - serializedVersion: 3
         time: 0.083333336
         value: {x: 0, y: 0, z: -70}
-        inSlope: {x: 0, y: 0, z: -143.99998}
-        outSlope: {x: 0, y: 0, z: -143.99998}
+        inSlope: {x: 0, y: 0, z: -159.99998}
+        outSlope: {x: 0, y: 0, z: -159.99998}
         tangentMode: 0
         weightedMode: 0
         inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
         outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
       - serializedVersion: 3
         time: 0.25
-        value: {x: 0, y: 0, z: -79}
+        value: {x: 0, y: 0, z: -80}
         inSlope: {x: 0, y: 0, z: 0}
         outSlope: {x: 0, y: 0, z: 0}
         tangentMode: 0
@@ -227,15 +227,15 @@ AnimationClip:
       - serializedVersion: 3
         time: 0.083333336
         value: -70
-        inSlope: -143.99998
-        outSlope: -143.99998
+        inSlope: -159.99998
+        outSlope: -159.99998
         tangentMode: 136
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 0.25
-        value: -79
+        value: -80
         inSlope: 0
         outSlope: 0
         tangentMode: 136
@@ -414,7 +414,7 @@ AnimationClip:
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
-  - time: 0.083333336
+  - time: 0.16666667
     functionName: interactionAnimationFinish
     data: 
     objectReferenceParameter: {fileID: 0}
