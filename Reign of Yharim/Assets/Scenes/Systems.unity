@@ -1715,9 +1715,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerScript: {fileID: 409229431}
   canMove: 1
-  baseMoveSpeed: 10
+  baseMoveSpeed: 15
   moveSpeed: 15
-  baseAccelerationCoefficient: 10
+  baseAccelerationCoefficient: 12
   accelerationCoefficient: 12
   gravityf: 187
   terminalVel: 40
@@ -1734,7 +1734,7 @@ MonoBehaviour:
   swimSpeed: 6
   swimAccel: 10
   jumpVel: 17
-  baseJumpTime: 15
+  baseJumpTime: 12
   jumpTime: 12
   isJumping: 0
   jumped: 0
