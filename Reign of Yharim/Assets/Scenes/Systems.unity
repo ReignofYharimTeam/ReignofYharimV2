@@ -1602,12 +1602,14 @@ MonoBehaviour:
   camYOffset: 4
   camFollowX: 1
   camFollowY: 1
+  canFlip: 1
   buffField:
     speedMultiplierPercentage: 1
     maxHealthMultiplierPercentage: 1
     accelerationMultiplierPercentage: 1
     damageMultiplierPercentage: 1
     jumpTimeMultiplierPercentage: 1
+    damageReductionMultiplierPercentage: 1
 --- !u!61 &409229432
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3778,11 +3780,8 @@ MonoBehaviour:
   hand: {fileID: 1724094499}
   InventoryObject: {fileID: 1209020963}
   WorldItems: {fileID: 1773185009}
-  testItem: {fileID: 7517702884836356426, guid: 7869c7924e948134eb3801653fd0518d, type: 3}
-  testItem2: {fileID: -6069919068335248187, guid: f6e3183ff8fa16740b89ce67a1f0a8b3, type: 3}
-  wulfrumScrap: {fileID: 2919399050553986300, guid: ffc8b14e993e92f4897b0f2eca5f4594, type: 3}
-  slurpJuice: {fileID: 7618206980341867384, guid: 4f0c5dedc3f58dc428b22e3ced368b6f, type: 3}
-  windBlade: {fileID: 7395691080015804300, guid: d9c6adf663b73f64c9a5d055c4246f6f, type: 3}
+  LongSwordAnimator: {fileID: 9100000, guid: 34205677972e6fe4aa0d1ca0057c5d2f, type: 2}
+  Saber: {fileID: 256733302702903966, guid: 459acb7662dd8cd42a8ba8303b09b6b2, type: 3}
   pickupDebounceTime: 3
   ySpeedForDroppingItem: 1
   xSpeedForDroppingItem: 7.5
@@ -4687,7 +4686,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 14.625
+  orthographic size: 14.25
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -5101,9 +5100,9 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: -1070757483
-  m_SortingLayer: -1
-  m_SortingOrder: 2
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 215c617d471a6f546ae5fa32ee9f4181, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0

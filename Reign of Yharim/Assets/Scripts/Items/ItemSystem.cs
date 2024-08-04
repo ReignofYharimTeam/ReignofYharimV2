@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.Animations;
 using UnityEngine;
 
 public class ItemSystem : MonoBehaviour
@@ -10,11 +11,10 @@ public class ItemSystem : MonoBehaviour
     [SerializeField] public GameObject hand;
     [SerializeField] public GameObject InventoryObject;
     [SerializeField] public GameObject WorldItems;
-    [SerializeField] public BrysonBodyPillow testItem;
-    [SerializeField] public WMaidBodyPillow testItem2;
-    [SerializeField] public WulfrumScrap wulfrumScrap;
-    [SerializeField] public ConsumableBuffItem slurpJuice;
-    [SerializeField] public WindBlade windBlade;
+
+    [SerializeField] public AnimatorController LongSwordAnimator;
+
+    [SerializeField] public SteelSaber Saber;
 
     public float pickupDebounceTime;
     public float ySpeedForDroppingItem;
@@ -24,13 +24,6 @@ public class ItemSystem : MonoBehaviour
     {
         Instance = this;
 
-        ItemStack.createItemStack(windBlade, 1, new Vector2(-50, 30), Vector2.zero);
-        ItemStack.createItemStack(testItem, 1, new Vector2(-49, 30), Vector2.zero);
-        ItemStack.createItemStack(testItem, 1, new Vector2(-48, 30), Vector2.zero);
-        ItemStack.createItemStack(testItem2, 1, new Vector2(-47, 30), Vector2.zero);
-        ItemStack.createItemStack(testItem2, 1, new Vector2(-46, 30), Vector2.zero);
-        ItemStack.createItemStack(testItem2, 1, new Vector2(-45, 30), Vector2.zero);
-        ItemStack.createItemStack(slurpJuice, 1, new Vector2(-45, 30), Vector2.zero);
-
+        ItemStack.createItemStack(Saber, 1, new Vector2(-50, 30), Vector2.zero);
     }
 }
