@@ -58,14 +58,6 @@ public class PlayerScript : MonoBehaviour, IEntity
 
     public void AI(float DeltaTime) { /**/ }
 
-    private void Update()
-    {
-        if (camFollowX)
-            Camera.main.transform.position = new Vector3(transform.position.x, Camera.main.transform.position.y, -10);
-        if (camFollowY)
-            Camera.main.transform.position = new Vector3(Camera.main.transform.position.x, transform.position.y + camYOffset, -10);
-    }
-
     public void setHealth(float health)
     {
         if (health > maxHealth)
