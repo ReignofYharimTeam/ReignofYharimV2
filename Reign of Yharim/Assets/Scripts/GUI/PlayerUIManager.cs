@@ -24,6 +24,7 @@ public class PlayerUIManager : MonoBehaviour
     [SerializeField] public TextMeshProUGUI ItemInfoTitle;
     [SerializeField] public ItemStack inPlayerCursorItemObject;
     [SerializeField] public DialogueSystem dialogue;
+    [SerializeField] public GameObject parryOverlay;
     public InventoryTab[] inventoryTabs;
     public InventoryTab currentInventoryTab;
     public int lastClickedInventorySlot = -1;
