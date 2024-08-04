@@ -49,6 +49,7 @@ public class BuffSystem : MonoBehaviour
         PlayerScript.instance.buffField.maxHealthMultiplierPercentage = 1f;
         PlayerScript.instance.buffField.accelerationMultiplierPercentage = 1f;
         PlayerScript.instance.buffField.damageMultiplierPercentage = 1f;
+        PlayerScript.instance.buffField.damageReductionMultiplierPercentage = 1f;
 
         foreach (var buff in activeBuffs)
         {
@@ -56,8 +57,13 @@ public class BuffSystem : MonoBehaviour
             PlayerScript.instance.buffField.jumpTimeMultiplierPercentage += buff.genericBuffFields.jumpTimeMultiplierPercentage;
             PlayerScript.instance.buffField.damageMultiplierPercentage += buff.genericBuffFields.damageMultiplierPercentage;
             PlayerScript.instance.buffField.maxHealthMultiplierPercentage += buff.genericBuffFields.maxHealthMultiplierPercentage;
+            
             if (PlayerScript.instance.buffField.accelerationMultiplierPercentage - buff.genericBuffFields.accelerationMultiplierPercentage >= 1)
                 PlayerScript.instance.buffField.accelerationMultiplierPercentage -= buff.genericBuffFields.accelerationMultiplierPercentage;
+
+
+            if (PlayerScript.instance.buffField.damageReductionMultiplierPercentage - buff.genericBuffFields.damageReductionMultiplierPercentage >= 0)
+                PlayerScript.instance.buffField.damageReductionMultiplierPercentage -= buff.genericBuffFields.damageReductionMultiplierPercentage;
         }
 
         PlayerScript.instance.maxHealth = (int)(PlayerScript.instance.baseMaxHealth * PlayerScript.instance.buffField.maxHealthMultiplierPercentage);

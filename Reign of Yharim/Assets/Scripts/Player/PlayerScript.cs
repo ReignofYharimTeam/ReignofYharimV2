@@ -19,16 +19,20 @@ public class PlayerScript : MonoBehaviour, IEntity
     public float camYOffset = 4;
     public bool camFollowX = true;
     public bool camFollowY = true;
+    public bool canFlip = true;
     private bool _flipped = false;
     public bool flipped
     {
         get => _flipped;
         set
         {
-            if (value) { gameObject.transform.rotation = Quaternion.Euler(0, 180, 0); }
-            else { gameObject.transform.rotation = Quaternion.Euler(0, 0, 0); }
+            if (canFlip)
+            {
+                if (value) { gameObject.transform.rotation = Quaternion.Euler(0, 180, 0); }
+                else { gameObject.transform.rotation = Quaternion.Euler(0, 0, 0); }
 
-            _flipped = value;
+                _flipped = value;
+            }
         }
     }
 
@@ -80,7 +84,7 @@ public class PlayerScript : MonoBehaviour, IEntity
                 FMODEvents.instance.PlayerHit2,
                 FMODEvents.instance.PlayerHit3};
             AudioManager.instance.PlayOneShot(hitEvents[(new System.Random()).Next(hitEvents.Length)]);
-            health = Mathf.FloorToInt(health - damage);
+            health = Mathf.FloorToInt(health - (damage * buffField.damageReductionMultiplierPercentage));
             if (health <= 0 && !hasRevive)
             {
                 isDead = true;

@@ -13,6 +13,7 @@ public class GenericBuffFields
     public float accelerationMultiplierPercentage;
     public float damageMultiplierPercentage;
     public float jumpTimeMultiplierPercentage;
+    public float damageReductionMultiplierPercentage;
 }
 
 public class Buff : MonoBehaviour
