@@ -4823,7 +4823,7 @@ MonoBehaviour:
   CamOffSet: {x: 0, y: 4}
   JaggedOffset: {x: 0, y: 0}
   hitstopped: 0
-  MaxJaggedMovement: 0.1
+  MaxJaggedMovement: 0.25
 --- !u!1 &1434393462
 GameObject:
   m_ObjectHideFlags: 0
@@ -5365,6 +5365,7 @@ GameObject:
   - component: {fileID: 1664727759}
   - component: {fileID: 1664727758}
   - component: {fileID: 1664727757}
+  - component: {fileID: 1664727760}
   m_Layer: 5
   m_Name: ParryHitStopOverlay
   m_TagString: Untagged
@@ -5429,6 +5430,27 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 375, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!95 &1664727760
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1664727756}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: e97bcf0837f872a49a8523696dd6ffc2, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1670368873
 GameObject:
   m_ObjectHideFlags: 0
