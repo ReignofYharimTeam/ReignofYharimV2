@@ -70,7 +70,7 @@ public class CameraControls : MonoBehaviour
             else
             {
                 Time.timeScale = 0;
-                yield return new WaitForSecondsRealtime(0.1f);
+                yield return new WaitForSecondsRealtime(0.02f);
             }
         }
 
