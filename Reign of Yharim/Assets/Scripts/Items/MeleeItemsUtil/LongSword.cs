@@ -82,7 +82,7 @@ public abstract class LongSword : MeleeItem
         if (attacking && !npc.npcClass.invulnerable && !npc.npcClass.iFrameImmune)
         {
             npc.Damage(damage, xKB, yKB, yKBUp, false);
-            CameraControls.instance.Hitstop(0.04f, false);
+            CameraControls.instance.Hitstop(0.1f, false);
         }
 
         if (parrying && !npc.npcClass.invulnerable && !npc.npcClass.iFrameImmune)
@@ -93,7 +93,7 @@ public abstract class LongSword : MeleeItem
         if (parried && !npc.npcClass.invulnerable && !npc.npcClass.iFrameImmune)
         {
             npc.Damage(damage * 10, xKB * 2, yKB * 2, yKBUp * 2, true);
-            CameraControls.instance.Hitstop(0.5f, true);
+            CameraControls.instance.Hitstop(0.3f, true);
         }
     }
 
