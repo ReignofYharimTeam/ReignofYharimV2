@@ -11,15 +11,15 @@ public abstract class LongSword : MeleeItem
 
     public override void onInteractionAnimation(ItemStack stack)
     {
-        attacking = true;
+        if (!holdToSwing)
+            attacking = true;
     }
 
     public override void onInteractionAnimationFinish(ItemStack stack)
     {
-        attacking = false;
-
         if (!holdToSwing)
         {
+            attacking = false;
             swinging = false;
             animator.SetBool("MouseDown", false);
         }
@@ -40,6 +40,7 @@ public abstract class LongSword : MeleeItem
         {
             swinging = true;
             animator.SetBool("MouseDown", true);
+            attacking = true;
         }
     }
 
@@ -49,6 +50,7 @@ public abstract class LongSword : MeleeItem
         {
             swinging = false;
             animator.SetBool("MouseDown", false);
+            attacking = false;
         }
     }
 
@@ -92,7 +94,7 @@ public abstract class LongSword : MeleeItem
 
         if (parried && !npc.npcClass.invulnerable && !npc.npcClass.iFrameImmune)
         {
-            npc.Damage(damage * 10, xKB * 2, yKB * 2, yKBUp * 2, true);
+            npc.Damage(damage * 10, xKB, yKB, yKBUp, true);
             CameraControls.instance.Hitstop(0.3f, true);
         }
     }
