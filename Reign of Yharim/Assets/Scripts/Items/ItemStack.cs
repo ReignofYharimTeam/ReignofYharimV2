@@ -25,9 +25,11 @@ public class ItemStack : MonoBehaviour
         Hand
     }
 
+    private bool deletionScheduled = false;
+
     public static ItemStack createItemStack<T>(T itemObject, uint stackValue, Vector2 pos, Vector2 vel) where T : ItemObject
     {
-        GameObject newStack = Instantiate(ItemSystem.Instance.emptyItemStack);
+        GameObject newStack = Instantiate(ItemSystem.Instance.emptyItemStack.gameObject);
         ItemStack itemStack = newStack.GetComponent<ItemStack>();
 
         itemStack.EmptyItemStack = false;
@@ -35,7 +37,7 @@ public class ItemStack : MonoBehaviour
         itemStack.ItemObjectPrefab = itemObject.gameObject;
         itemStack.itemStackValue = stackValue;
         itemStack.itemObject = itemObject;
-        
+
         itemStack.itemObject.onCreation(itemStack);
 
         itemStack.DATA = new Dictionary<int, string>();
@@ -83,23 +85,71 @@ public class ItemStack : MonoBehaviour
         else
             RB.velocity = new Vector2(RB.velocity.x, Mathf.MoveTowards(RB.velocity.y, 0, 0.25f));
         RB.velocity = new Vector2(Mathf.MoveTowards(RB.velocity.x, 0, 0.25f), RB.velocity.y);
-        
+
         if (Physics2D.OverlapBox(Collider.transform.position, Collider.size, 0, LayerMask.GetMask("Player")) && !dropDebounce)
         {
             changeStateToInventory();
         }
 
         itemObject.UpdateOnGround(this);
+        
+        if (deletionScheduled)
+        {
+            Debug.Log("found " + this + " in world, deleting...");
+            Destroy(this.gameObject);
+        }
     }
 
     private void UpdateInHand()
     {
         itemObject.UpdateInHand(this);
+
+        if (deletionScheduled)
+        {
+            PlayerUIManager.hotbarSlots[PlayerUIManager.selectedHand].item = ItemSystem.Instance.emptyItemStack;
+            PlayerUIManager.Instance.setHand();
+            Debug.Log("found " + this + " in hand, deleting...");
+            Destroy(this.gameObject);
+        }
     }
 
     private void UpdateInInventory()
     {
         itemObject.UpdateInInventory(this);
+
+        if (deletionScheduled)
+        {
+            foreach (var slot in PlayerUIManager.hotbarSlots)
+            {
+                if (slot.item.Equals(this))
+                {
+                    Debug.Log("found " + slot.item + " scheduled for deletion in hotbar, deleting...");
+                    slot.item = ItemSystem.Instance.emptyItemStack;
+
+                    Destroy(this.gameObject);
+                    return;
+                }
+            }
+
+            foreach (var tab in PlayerUIManager.Instance.inventoryTabs)
+            {
+                for (int i = 0; i < tab.Tab.itemList.Length; i++)
+                {
+                    ItemStack stack = tab.Tab.itemList[i];
+
+                    if (stack.Equals(this))
+                    {
+                        Debug.Log("found " + stack + " scheduled for deletion in " + tab.type + " inventory tab, deleting...");
+                        tab.Tab.itemList[i] = ItemSystem.Instance.emptyItemStack;
+
+                        Destroy(this.gameObject);
+                        return;
+                    }
+                }
+            }
+
+            Debug.LogWarning("WARNING: could not find " + this + " scheduled for deletion. Will try again next FixedUpdate");
+        }
     }
 
     public void changeStateToGround(Vector2 position, Vector2 vel)
@@ -111,11 +161,12 @@ public class ItemStack : MonoBehaviour
         RB.velocity = vel;
         transform.localPosition = position;
         Debug.Log(BiomeSystem.instance.currentScene.SceneName);
-        if (BiomeSystem.instance.currentScene != null)
+        if (BiomeSystem.instance.currentScene != null && SceneManager.GetSceneByName(BiomeSystem.instance.currentScene.SceneName).isLoaded)
         {
             this.transform.parent = null;
             SceneManager.MoveGameObjectToScene(this.gameObject, SceneManager.GetSceneByName(BiomeSystem.instance.currentScene.SceneName));
-        } else
+        }
+        else
         {
             Debug.LogWarning("No scene found in biomeTriggerScene, setting item parent to system scene");
             this.transform.parent = null;
@@ -144,79 +195,106 @@ public class ItemStack : MonoBehaviour
         itemObject.onStateChanged(this, State.InInventory);
     }
 
-    public bool changeStateToInventory(int inventoryPos = -1)
+    public bool changeStateToInventory()
     {
-        if (inventoryPos == -1)
+        foreach (var slot in PlayerUIManager.hotbarSlots)
         {
-            foreach (var slot in PlayerUIManager.Slots)
+            ItemStack stack = slot.item;
+
+            if (stack.EmptyItemStack) continue;
+
+            if (stack.itemObject.ID == itemObject.ID && stack.itemStackValue < itemObject.maxStack)
             {
-                ItemStack stack = slot.itemStack.GetComponent<ItemStack>();
-
-                if (stack.EmptyItemStack) continue;
-
-                if (stack.itemObject.ID == itemObject.ID && stack.itemStackValue < itemObject.maxStack)
+                do
                 {
-                    do
-                    {
-                        stack.itemStackValue++;
-                        itemStackValue--;
-                    }
-                    while (stack.itemStackValue < itemObject.maxStack && itemStackValue > 0);
-
-                    stack.itemObject.onStateChanged(this, State.InInventory);
-
-                    if (itemStackValue == 0)
-                    {
-                        this.itemObject.onAbsorbIntoAnotherStack(this, stack);
-                        Destroy(this.gameObject);
-                        return true;
-                    }
+                    stack.itemStackValue++;
+                    itemStackValue--;
                 }
-            }
+                while (stack.itemStackValue < itemObject.maxStack && itemStackValue > 0);
 
-            foreach (var slot in PlayerUIManager.Slots)
-            {
-                ItemSlot itemSlot = slot.GetComponent<ItemSlot>();
-                if (itemSlot.itemStack.GetComponent<ItemStack>().EmptyItemStack)
+                stack.itemObject.onStateChanged(this, State.InInventory);
+
+                if (itemStackValue == 0)
                 {
-                    state = ItemStackState.Inventory;
-                    slot.GetComponent<ItemSlot>().itemStack = this.gameObject;
-                    Collider.enabled = false;
-                    Renderer.enabled = false;
-                    this.gameObject.transform.SetParent(ItemSystem.Instance.InventoryObject.transform);
-                    itemObject.onStateChanged(this, State.InInventory);
-
-                    if (slot.InventorySlotNum == PlayerUIManager.selectedHand) changeStateToHand();
+                    this.itemObject.onAbsorbIntoAnotherStack(this, stack);
+                    Destroy(this.gameObject);
                     return true;
                 }
             }
-            return false;
-        } else if (inventoryPos > PlayerUIManager.Slots.Count-1) return false;
-        else
+        }
+
+        foreach (var slot in PlayerUIManager.hotbarSlots)
         {
-            ItemSlot slot = PlayerUIManager.Slots[inventoryPos].GetComponent<ItemSlot>();
-            ItemStack stack = slot.GetComponent<ItemStack>();
-            if (stack.EmptyItemStack)
+
+            if (slot.item.EmptyItemStack)
             {
+                state = ItemStackState.Inventory;
+                slot.item = this;
                 Collider.enabled = false;
                 Renderer.enabled = false;
-                state = ItemStackState.Inventory;
-                slot.itemStack = this.gameObject;
                 this.gameObject.transform.SetParent(ItemSystem.Instance.InventoryObject.transform);
                 itemObject.onStateChanged(this, State.InInventory);
 
-                if (slot.InventorySlotNum == PlayerUIManager.selectedHand) changeStateToHand();
-                return true;
-            } else if (stack.itemObject.ID == this.itemObject.ID && stack.itemStackValue < itemObject.maxStack)
-            {
-                stack.itemStackValue++;
-                stack.itemObject.onStateChanged(this, State.InInventory);
-                this.itemObject.onAbsorbIntoAnotherStack(this, stack);
-                Destroy(this.gameObject);
+                if (slot.SlotNum == PlayerUIManager.selectedHand) changeStateToHand();
                 return true;
             }
-
-            return false;
         }
+
+        // Place's stuff in inventory depending on what type of item it is
+        int tabNumber = 0;
+        for (int i = 0; i < PlayerUIManager.Instance.inventoryTabs.Length; i++)
+        {
+            if (itemObject.type.Equals(PlayerUIManager.Instance.inventoryTabs[i].type))
+            {
+                tabNumber = i;
+                break;
+            }
+        }
+
+        foreach (var slot in PlayerUIManager.Instance.inventoryTabs[tabNumber].Tab.itemList)
+        {
+            if (slot.EmptyItemStack) continue;
+
+            if (slot.itemObject.ID == itemObject.ID && slot.itemStackValue < itemObject.maxStack)
+            {
+                do
+                {
+                    slot.itemStackValue++;
+                    itemStackValue--;
+                }
+                while (slot.itemStackValue < itemObject.maxStack && itemStackValue > 0);
+
+                slot.itemObject.onStateChanged(this, State.InInventory);
+
+                if (itemStackValue == 0)
+                {
+                    this.itemObject.onAbsorbIntoAnotherStack(this, slot);
+                    Destroy(this.gameObject);
+                    return true;
+                }
+            }
+        }
+
+        for (int i = 0; i < PlayerUIManager.Instance.inventoryTabs[tabNumber].Tab.itemList.Length; i++)
+        {
+            if (PlayerUIManager.Instance.inventoryTabs[tabNumber].Tab.itemList[i].EmptyItemStack)
+            {
+                state = ItemStackState.Inventory;
+                PlayerUIManager.Instance.inventoryTabs[tabNumber].Tab.itemList[i] = this;
+                Collider.enabled = false;
+                Renderer.enabled = false;
+                this.gameObject.transform.SetParent(ItemSystem.Instance.InventoryObject.transform);
+                itemObject.onStateChanged(this, State.InInventory);
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public void deleteItemStackOnNextFrame()
+    {
+        itemObject.onDeletionScheduled(this);
+        deletionScheduled = true;
     }
 }

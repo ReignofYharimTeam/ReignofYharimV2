@@ -7,8 +7,8 @@ public class HostileNPCHitBox : MonoBehaviour //box that recieves damage
 
     private void OnTriggerStay2D(Collider2D collision)
     {
-        if (collision.gameObject.TryGetComponent<MeleeItem>(out MeleeItem item) && !npcClass.invulnerable)
-            if (item.swinging) item.HitNPC(this);
+        if (collision.gameObject.TryGetComponent<MeleeItemHurtBox>(out MeleeItemHurtBox box) && !npcClass.invulnerable)
+            box.item.HitNPC(this);
     }
 
     public void Damage(float damage, float xKB, float yKB, float yKBUp, bool crit = false)

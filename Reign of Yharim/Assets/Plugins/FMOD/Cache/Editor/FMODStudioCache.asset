@@ -180,6 +180,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &-6434962152299890422
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Underwater
+  m_EditorClassIdentifier: 
+  Path: event:/Ambience/Underwater
+  Guid:
+    Data1: 873056432
+    Data2: 1094511078
+    Data3: 1114249150
+    Data4: 1963203578
+  Banks:
+  - {fileID: 7710083376401299898}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 31500
 --- !u!114 &-6135956445326053427
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -323,7 +350,7 @@ MonoBehaviour:
   Path: ../Reign of Yharim FMOD/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 638565718593465458
+  lastModified: 638575127888541350
   FileSizes:
   - Name: Desktop
     Value: 2140
@@ -707,15 +734,15 @@ MonoBehaviour:
   - {fileID: 7753037067830464126}
   - {fileID: 4101796396517283759}
   - {fileID: 6978592083656338348}
-  - {fileID: 9084579997349047852}
-  - {fileID: 3341870048127000560}
+  - {fileID: 746993830458392044}
+  - {fileID: -6434962152299890422}
   EditorParameters:
   - {fileID: -1640921910452391373}
   MasterBanks:
   - {fileID: 8277016428338707059}
   StringsBanks:
   - {fileID: -5218112795689546035}
-  cacheTime: 638565718731267073
+  cacheTime: 638575127890930441
   cacheVersion: 131616
 --- !u!114 &212789322216460908
 MonoBehaviour:
@@ -845,6 +872,33 @@ MonoBehaviour:
   IsGlobal: 1
   Labels: []
   Exists: 1
+--- !u!114 &746993830458392044
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Lava
+  m_EditorClassIdentifier: 
+  Path: event:/Ambience/Lava
+  Guid:
+    Data1: 1088057244
+    Data2: 1193497821
+    Data3: -252216143
+    Data4: -1713050625
+  Banks:
+  - {fileID: 7710083376401299898}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 7859
 --- !u!114 &1566780894753214123
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -949,33 +1003,6 @@ MonoBehaviour:
   IsGlobal: 1
   Labels: []
   Exists: 1
---- !u!114 &3341870048127000560
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Ambience/Underwater
-  m_EditorClassIdentifier: 
-  Path: event:/Ambience/Underwater
-  Guid:
-    Data1: 873056432
-    Data2: 1094511078
-    Data3: 1114249150
-    Data4: 1963203578
-  Banks:
-  - {fileID: 7710083376401299898}
-  IsStream: 1
-  Is3D: 0
-  IsOneShot: 0
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 31500
 --- !u!114 &4101796396517283759
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1071,7 +1098,7 @@ MonoBehaviour:
   Path: ../Reign of Yharim FMOD/Build/Desktop/Music.bank
   Name: Music
   StudioPath: bank:/Music
-  lastModified: 638565718722241985
+  lastModified: 638575127890885752
   FileSizes:
   - Name: Desktop
     Value: 29242240
@@ -1194,7 +1221,7 @@ MonoBehaviour:
   Path: ../Reign of Yharim FMOD/Build/Desktop/SFX.bank
   Name: SFX
   StudioPath: bank:/SFX
-  lastModified: 638565718731267073
+  lastModified: 638575127890930441
   FileSizes:
   - Name: Desktop
     Value: 529664
@@ -1242,38 +1269,11 @@ MonoBehaviour:
   Path: ../Reign of Yharim FMOD/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 638565718593440253
+  lastModified: 638575127888541350
   FileSizes:
   - Name: Desktop
     Value: 1672
   Exists: 1
---- !u!114 &9084579997349047852
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Ambience/Lava
-  m_EditorClassIdentifier: 
-  Path: event:/Ambience/Lava
-  Guid:
-    Data1: 1088057244
-    Data2: 1193497821
-    Data3: -252216143
-    Data4: -1713050625
-  Banks:
-  - {fileID: 7710083376401299898}
-  IsStream: 1
-  Is3D: 0
-  IsOneShot: 0
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 7859
 --- !u!114 &9138594517359917073
 MonoBehaviour:
   m_ObjectHideFlags: 0

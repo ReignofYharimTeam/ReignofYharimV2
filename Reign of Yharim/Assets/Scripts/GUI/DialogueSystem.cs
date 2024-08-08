@@ -2,8 +2,8 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UIElements;
 using TMPro;
+using UnityEngine.UI;
 
 [System.Serializable] public class DialogueItem
 {
@@ -23,7 +23,8 @@ public class DialogueSystem : MonoBehaviour
 	public DialogueItem currentMajor, currentMinor;
 	public float timer;
 	public GameObject minorObj, majorObj;
-	public SpriteRenderer minorRenderer, majorRenderer;
+	[SerializeField] public Image minorRenderer;
+	[SerializeField] public Image majorRenderer;
 	public bool minorActive, majorActive;
 
 	public void CreateDialogue(string text, Sprite sprite, Color colour, float duration, bool major, Action ActionOnDialogueShown = null, Action ActionOnDialogueRemoved = null)

@@ -135,5 +135,5 @@ MonoBehaviour:
   canDespawn: 0
   canBeHeld: 1
   itemAffectedByWorldGravity: 1
+  type: 1
   testProj: {fileID: 8152383514298014077, guid: 4485fda1765ce504baa049b5386f503b, type: 3}
-  testSlime: {fileID: 8152383514298014077, guid: 4485fda1765ce504baa049b5386f503b, type: 3}

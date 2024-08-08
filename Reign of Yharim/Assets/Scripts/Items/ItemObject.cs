@@ -5,6 +5,7 @@ using UnityEngine.UIElements;
 
 public enum MouseButton { Left, Right }
 public enum State { InInventory, OnGround, InHand }
+public enum ItemType { weapon, consumable, miscellaneous, keyItem }
 
 public abstract class ItemObject : MonoBehaviour
 {
@@ -15,6 +16,7 @@ public abstract class ItemObject : MonoBehaviour
     public bool canDespawn;
     public bool canBeHeld;
     public bool itemAffectedByWorldGravity;
+    public ItemType type;
 
     public abstract string ID { get; }
     public abstract int maxStack { get; }
@@ -30,5 +32,6 @@ public abstract class ItemObject : MonoBehaviour
     public virtual void UpdateOnGround(ItemStack stack) { }
     public virtual void onStateChanged(ItemStack stack, State newState) { }
     public virtual void onCreation(ItemStack stack) { }
+    public virtual void onDeletionScheduled(ItemStack stack) { }
     public virtual void onAbsorbIntoAnotherStack(ItemStack stack, ItemStack stackAbsorbing) { }
 }

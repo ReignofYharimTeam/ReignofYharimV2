@@ -50,8 +50,8 @@ public abstract class NPC : MonoBehaviour, IEntity
     private GameObject Player;
     private Rigidbody2D PlayerRB;
     private int tick = 0;
-    private bool iFrameImmune = false;
-    private float iFrames = 1f;
+    public bool iFrameImmune = false;
+    private float iFrames = 0.2f;
     private bool playerImmunityToThisNpc = false;
 
     SpriteRenderer IEntity.SpriteRenderer => Renderer;
@@ -83,12 +83,12 @@ public abstract class NPC : MonoBehaviour, IEntity
         {
             if (!iFrameImmune)
             {
+                iFrameImmune = true;
                 health = Mathf.FloorToInt(health - damage);
                 Vector2 knockback = (position - PlayerScript.instance.position).normalized;
                 Debug.Log(knockback);
                 DamageNumber.SpawnDamageNumber(position, (int) damage, 1f, crit);
                 velocity = new Vector2(knockback.x * XKnockback, knockback.y * YKnockback + YKnockbackJumpUp);
-                iFrameImmune = true;
                 doAfterSeconds(iFrames, () => { iFrameImmune = false; });
             }
         }
