@@ -21,6 +21,11 @@ public class MeleeItemHandle : MonoBehaviour
         item.onAltInteractionAnimation(item.stack);
     }
 
+    public void altInteractionAnimationFinish()
+    {
+        item.onAltInteractionAnimationFinish(item.stack);
+    }
+
     public void altInteractionAnimationFinishFail()
     {
         item.onAltInteractionAnimationFinish(item.stack, false);

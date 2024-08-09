@@ -25,6 +25,7 @@ public abstract class MeleeItem : ItemObject
     public virtual void onInteractionButtonDown(ItemStack stack) { /*...*/ }
     public virtual void onInteractionButtonUp(ItemStack stack) { /*...*/ }
     public virtual void onAltInteractionAnimation(ItemStack stack) { /*...*/ }
+    public virtual void onAltInteractionAnimationFinish(ItemStack stack) { /*...*/ }
     public virtual void onAltInteractionAnimationFinish(ItemStack stack, bool success) { /*...*/ }
     public virtual void altInteractionClick(ItemStack stack) { /*...*/ }
     public virtual void altInteractionButtonDown(ItemStack stack) { /*...*/ }
