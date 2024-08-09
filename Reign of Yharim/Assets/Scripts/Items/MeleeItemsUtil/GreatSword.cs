@@ -61,13 +61,8 @@ public abstract class GreatSword : MeleeItem
     public override void onAltInteractionAnimationFinish(ItemStack stack, bool success)
     {
         animator.SetBool("BlockAttempt", false);
-        animator.SetBool("Blocking", false);
 
-        if (success)
-        {
-            blocking = true;
-        }
-        else
+        if (!success)
         {
             blocking = false;
         }
@@ -97,7 +92,7 @@ public abstract class GreatSword : MeleeItem
 
         if (blocking && npc.npcClass.canDamagePlayer)
         {
-            animator.SetBool("Blocking", true);
+            animator.SetTrigger("Blocking");
             CameraControls.instance.Hitstop(1f, true, true);
         }
     }
