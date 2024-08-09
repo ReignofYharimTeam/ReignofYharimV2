@@ -51,7 +51,7 @@ public abstract class NPC : MonoBehaviour, IEntity
     private Rigidbody2D PlayerRB;
     private int tick = 0;
     public bool iFrameImmune = false;
-    private float iFrames = 0.2f;
+    private float iFrames = 0.05f;
     private bool playerImmunityToThisNpc = false;
 
     SpriteRenderer IEntity.SpriteRenderer => Renderer;

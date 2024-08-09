@@ -3783,6 +3783,7 @@ MonoBehaviour:
   InventoryObject: {fileID: 1209020963}
   WorldItems: {fileID: 1773185009}
   LongSwordAnimator: {fileID: 9100000, guid: 34205677972e6fe4aa0d1ca0057c5d2f, type: 2}
+  GreatSwordAnimator: {fileID: 0}
   Saber: {fileID: 256733302702903966, guid: 459acb7662dd8cd42a8ba8303b09b6b2, type: 3}
   pickupDebounceTime: 3
   ySpeedForDroppingItem: 1

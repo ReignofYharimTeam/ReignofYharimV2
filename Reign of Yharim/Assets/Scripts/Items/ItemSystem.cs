@@ -13,8 +13,10 @@ public class ItemSystem : MonoBehaviour
     [SerializeField] public GameObject WorldItems;
 
     [SerializeField] public AnimatorController LongSwordAnimator;
+    [SerializeField] public AnimatorController GreatSwordAnimator;
 
     [SerializeField] public SteelSaber Saber;
+    [SerializeField] public RustyGreatsword rustyGreatsword;
 
     public float pickupDebounceTime;
     public float ySpeedForDroppingItem;
@@ -25,5 +27,6 @@ public class ItemSystem : MonoBehaviour
         Instance = this;
 
         ItemStack.createItemStack(Saber, 1, new Vector2(-50, 30), Vector2.zero);
+        ItemStack.createItemStack(rustyGreatsword, 1, new Vector2(-45, 30), Vector2.zero);
     }
 }
