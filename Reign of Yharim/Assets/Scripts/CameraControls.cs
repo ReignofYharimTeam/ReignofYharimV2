@@ -43,36 +43,40 @@ public class CameraControls : MonoBehaviour
         }
     }
 
-    public void Hitstop(float duration, bool flash)
+    public void Hitstop(float duration, bool flash, bool jitter)
     {
         if (!hitstopped)
         {
             hitstopped = true;
-            StartCoroutine(hitstop(duration, flash));
+            StartCoroutine(hitstop(duration, flash, jitter));
         }
     }
 
-    private IEnumerator hitstop(float duration, bool flash)
+    private IEnumerator hitstop(float duration, bool flash, bool jitter)
     {
         Time.timeScale = 0;
-        float fromStartOfHitstop = Time.realtimeSinceStartup;
         if (flash) PlayerUIManager.Instance.parryOverlay.SetActive(true);
-        CameraControls.instance.Type = CameraType.JaggedMovement;
 
-        while (fromStartOfHitstop + duration >= Time.realtimeSinceStartup)
+        if (jitter)
         {
-            hitstopJag = !hitstopJag;
-            if (hitstopJag)
+            float fromStartOfHitstop = Time.realtimeSinceStartup;
+            CameraControls.instance.Type = CameraType.JaggedMovement;
+            while (fromStartOfHitstop + duration >= Time.realtimeSinceStartup)
             {
-                Time.timeScale = 1f;
-                yield return new WaitForSecondsRealtime(0.02f);
-            }
-            else
-            {
-                Time.timeScale = 0;
-                yield return new WaitForSecondsRealtime(0.02f);
+                hitstopJag = !hitstopJag;
+                if (hitstopJag)
+                {
+                    Time.timeScale = 1f;
+                    yield return new WaitForSecondsRealtime(0.02f);
+                }
+                else
+                {
+                    Time.timeScale = 0;
+                    yield return new WaitForSecondsRealtime(0.02f);
+                }
             }
         }
+        else yield return new WaitForSecondsRealtime(duration);
 
         Time.timeScale = 1f;
         if (flash) PlayerUIManager.Instance.parryOverlay.SetActive(false);
