@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="ParameterPreset" id="{dcee482a-b00d-489b-9a75-24486fa1431c}">
+		<property name="name">
+			<value>PitchSwing</value>
+		</property>
+		<relationship name="folder">
+			<destination>{1d2c8594-f5fc-411d-833d-8e038c7d239f}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{c8ccdc56-feb8-4ea4-8a86-8a44445d8f1a}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{c8ccdc56-feb8-4ea4-8a86-8a44445d8f1a}">
+		<property name="minimum">
+			<value>-24</value>
+		</property>
+		<property name="maximum">
+			<value>24</value>
+		</property>
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>

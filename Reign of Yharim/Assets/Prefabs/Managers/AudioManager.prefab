@@ -139,17 +139,17 @@ MonoBehaviour:
     Path: event:/SFX/Player/PlayerHit3
   SwordSwing1:
     Guid:
-      Data1: -662504886
-      Data2: 1325814503
-      Data3: 727530381
-      Data4: -311278043
+      Data1: 1741569225
+      Data2: 1224333110
+      Data3: -922856290
+      Data4: -809181636
     Path: event:/SFX/Player/Weapons/Sword/SwordSwing1
   SwordSwing2:
     Guid:
-      Data1: 1903803455
-      Data2: 1187920201
-      Data3: -265130308
-      Data4: -90227685
+      Data1: -1608382185
+      Data2: 1123594077
+      Data3: 492412825
+      Data4: -2020638743
     Path: event:/SFX/Player/Weapons/Sword/SwordSwing2
   SlimeHit1:
     Guid:
@@ -174,24 +174,24 @@ MonoBehaviour:
     Path: event:/SFX/Player/SlimyHit3
   SwordCounter1:
     Guid:
-      Data1: 958572299
-      Data2: 1090353946
-      Data3: -1678666819
-      Data4: -2125527796
+      Data1: 1533338172
+      Data2: 1337081372
+      Data3: 1579848881
+      Data4: -41331398
     Path: event:/SFX/Player/Weapons/Sword/SwordCounter1
   SwordCounter2:
     Guid:
-      Data1: 654815176
-      Data2: 1222692701
-      Data3: -1908606
-      Data4: 1735117921
+      Data1: 95446976
+      Data2: 1230052331
+      Data3: -483378261
+      Data4: -652497490
     Path: event:/SFX/Player/Weapons/Sword/SwordCounter2
   SwordParry:
     Guid:
-      Data1: 1581235097
-      Data2: 1256846227
-      Data3: 1445706900
-      Data4: -82633573
+      Data1: 564029896
+      Data2: 1087936860
+      Data3: -782653260
+      Data4: -758990746
     Path: event:/SFX/Player/Weapons/Sword/SwordParry
   _055Roar:
     Guid:
