@@ -30,7 +30,11 @@ public abstract class LongSword : MeleeItem
         if (!holdToSwing && !swinging)
         {
             swinging = true;
-            animator.SetBool("MouseDown", true);
+            animator.SetBool("MouseDown", true);            
+            FMODUnity.EventReference[] swingEvents = {
+                FMODEvents.instance.SwordSwing1,
+                FMODEvents.instance.SwordSwing2};
+            AudioManager.instance.PlayOneShot(swingEvents[(new System.Random()).Next(swingEvents.Length)], transform.position);
         }
     }
 
@@ -40,6 +44,10 @@ public abstract class LongSword : MeleeItem
         {
             swinging = true;
             animator.SetBool("MouseDown", true);
+            FMODUnity.EventReference[] swingEvents = {
+                FMODEvents.instance.SwordSwing1,
+                FMODEvents.instance.SwordSwing2};
+            AudioManager.instance.PlayOneShot(swingEvents[(new System.Random()).Next(swingEvents.Length)], transform.position);
         }
     }
 
@@ -88,12 +96,17 @@ public abstract class LongSword : MeleeItem
         if (parrying && !npc.npcClass.invulnerable && !npc.npcClass.iFrameImmune)
         {
             animator.SetBool("parried", true);
+            AudioManager.instance.PlayOneShot(FMODEvents.instance.SwordParry, transform.position);
         }
 
         if (parried && !npc.npcClass.invulnerable && !npc.npcClass.iFrameImmune)
         {
             npc.Damage(damage * 10, xKB * 2, yKB * 2, yKBUp * 2, true);
             CameraControls.instance.Hitstop(0.3f, true);
+            FMODUnity.EventReference[] swingEvents = {
+                FMODEvents.instance.SwordCounter1,
+                FMODEvents.instance.SwordCounter2};
+            AudioManager.instance.PlayOneShot(swingEvents[(new System.Random()).Next(swingEvents.Length)], transform.position);
         }
     }
 

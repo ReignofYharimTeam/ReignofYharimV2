@@ -287,6 +287,33 @@ MonoBehaviour:
   IsGlobal: 1
   Labels: []
   Exists: 1
+--- !u!114 &-5807075192648461931
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/Player/Weapons/Sword/SwordCounter2
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/Player/Weapons/Sword/SwordCounter2
+  Guid:
+    Data1: 654815176
+    Data2: 1222692701
+    Data3: -1908606
+    Data4: 1735117921
+  Banks:
+  - {fileID: 7710083376401299898}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &-5703626039201266931
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -350,11 +377,65 @@ MonoBehaviour:
   Path: ../Reign of Yharim FMOD/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 638565718593465458
+  lastModified: 638588193804247899
   FileSizes:
   - Name: Desktop
-    Value: 2140
+    Value: 2488
   Exists: 1
+--- !u!114 &-4765600826929278958
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/Player/Weapons/Sword/SwordCounter1
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/Player/Weapons/Sword/SwordCounter1
+  Guid:
+    Data1: 958572299
+    Data2: 1090353946
+    Data3: -1678666819
+    Data4: -2125527796
+  Banks:
+  - {fileID: 7710083376401299898}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-4312183107971059348
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/Player/Weapons/Sword/SwordSwing1
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/Player/Weapons/Sword/SwordSwing1
+  Guid:
+    Data1: -662504886
+    Data2: 1325814503
+    Data3: 727530381
+    Data4: -311278043
+  Banks:
+  - {fileID: 7710083376401299898}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &-3713050263864914764
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -511,6 +592,33 @@ MonoBehaviour:
   IsGlobal: 1
   Labels: []
   Exists: 1
+--- !u!114 &-1478957456024275252
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/Player/SlimyHit2
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/Player/SlimyHit2
+  Guid:
+    Data1: -1254319239
+    Data2: 1321348672
+    Data3: -1203082840
+    Data4: 681020444
+  Banks:
+  - {fileID: 7710083376401299898}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &-1419904736497988756
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -587,6 +695,33 @@ MonoBehaviour:
   IsOneShot: 1
   Parameters:
   - {fileID: 5968613360768599434}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-871150543532005575
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/Player/SlimyHit1
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/Player/SlimyHit1
+  Guid:
+    Data1: -336760674
+    Data2: 1283872557
+    Data3: 562245042
+    Data4: -214775379
+  Banks:
+  - {fileID: 7710083376401299898}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
   MinDistance: 1
   MaxDistance: 20
   Length: 0
@@ -736,14 +871,49 @@ MonoBehaviour:
   - {fileID: 6978592083656338348}
   - {fileID: 746993830458392044}
   - {fileID: -6434962152299890422}
+  - {fileID: -4765600826929278958}
+  - {fileID: 7664351615240679008}
+  - {fileID: -4312183107971059348}
+  - {fileID: -1478957456024275252}
+  - {fileID: 274387285921073017}
+  - {fileID: -871150543532005575}
+  - {fileID: 96593694223715082}
+  - {fileID: -5807075192648461931}
   EditorParameters:
   - {fileID: -1640921910452391373}
   MasterBanks:
   - {fileID: 8277016428338707059}
   StringsBanks:
   - {fileID: -5218112795689546035}
-  cacheTime: 638565718731267073
+  cacheTime: 638588238203945151
   cacheVersion: 131616
+--- !u!114 &96593694223715082
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/Player/SlimyHit3
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/Player/SlimyHit3
+  Guid:
+    Data1: 1546388648
+    Data2: 1289027065
+    Data3: -549348459
+    Data4: 1757473264
+  Banks:
+  - {fileID: 7710083376401299898}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &212789322216460908
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -768,6 +938,33 @@ MonoBehaviour:
   IsGlobal: 1
   Labels: []
   Exists: 1
+--- !u!114 &274387285921073017
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/Player/Weapons/Sword/SwordParry
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/Player/Weapons/Sword/SwordParry
+  Guid:
+    Data1: 1581235097
+    Data2: 1256846227
+    Data3: 1445706900
+    Data4: -82633573
+  Banks:
+  - {fileID: 7710083376401299898}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &289795127842260489
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1206,6 +1403,33 @@ MonoBehaviour:
   IsGlobal: 1
   Labels: []
   Exists: 1
+--- !u!114 &7664351615240679008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/Player/Weapons/Sword/SwordSwing2
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/Player/Weapons/Sword/SwordSwing2
+  Guid:
+    Data1: 1903803455
+    Data2: 1187920201
+    Data3: -265130308
+    Data4: -90227685
+  Banks:
+  - {fileID: 7710083376401299898}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &7710083376401299898
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1221,10 +1445,10 @@ MonoBehaviour:
   Path: ../Reign of Yharim FMOD/Build/Desktop/SFX.bank
   Name: SFX
   StudioPath: bank:/SFX
-  lastModified: 638565718731267073
+  lastModified: 638588238203945151
   FileSizes:
   - Name: Desktop
-    Value: 529664
+    Value: 595104
   Exists: 1
 --- !u!114 &7753037067830464126
 MonoBehaviour:
@@ -1269,7 +1493,7 @@ MonoBehaviour:
   Path: ../Reign of Yharim FMOD/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 638565718593440253
+  lastModified: 638588193804227901
   FileSizes:
   - Name: Desktop
     Value: 1672

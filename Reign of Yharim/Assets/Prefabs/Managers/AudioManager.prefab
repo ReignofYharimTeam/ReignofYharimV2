@@ -47,7 +47,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   musicVolume: 1
   SFXVolume: 1
+  ambienceVolume: 1
   currentTheme: 
+  cloudedForestTheme: 
   soundPaused: 0
 --- !u!1 &8067580399861413783
 GameObject:
@@ -135,20 +137,62 @@ MonoBehaviour:
       Data3: -1279157596
       Data4: 722518617
     Path: event:/SFX/Player/PlayerHit3
-  WaterAmbience:
+  SwordSwing1:
     Guid:
-      Data1: 873056432
-      Data2: 1094511078
-      Data3: 1114249150
-      Data4: 1963203578
-    Path: event:/SFX/Ambience/Underwater
-  LavaAmbience:
+      Data1: -662504886
+      Data2: 1325814503
+      Data3: 727530381
+      Data4: -311278043
+    Path: event:/SFX/Player/Weapons/Sword/SwordSwing1
+  SwordSwing2:
     Guid:
-      Data1: 1088057244
-      Data2: 1193497821
-      Data3: -252216143
-      Data4: -1713050625
-    Path: event:/SFX/Ambience/Lava
+      Data1: 1903803455
+      Data2: 1187920201
+      Data3: -265130308
+      Data4: -90227685
+    Path: event:/SFX/Player/Weapons/Sword/SwordSwing2
+  SlimeHit1:
+    Guid:
+      Data1: -336760674
+      Data2: 1283872557
+      Data3: 562245042
+      Data4: -214775379
+    Path: event:/SFX/Player/SlimyHit1
+  SlimeHit2:
+    Guid:
+      Data1: -1254319239
+      Data2: 1321348672
+      Data3: -1203082840
+      Data4: 681020444
+    Path: event:/SFX/Player/SlimyHit2
+  SlimeHit3:
+    Guid:
+      Data1: 1546388648
+      Data2: 1289027065
+      Data3: -549348459
+      Data4: 1757473264
+    Path: event:/SFX/Player/SlimyHit3
+  SwordCounter1:
+    Guid:
+      Data1: 958572299
+      Data2: 1090353946
+      Data3: -1678666819
+      Data4: -2125527796
+    Path: event:/SFX/Player/Weapons/Sword/SwordCounter1
+  SwordCounter2:
+    Guid:
+      Data1: 654815176
+      Data2: 1222692701
+      Data3: -1908606
+      Data4: 1735117921
+    Path: event:/SFX/Player/Weapons/Sword/SwordCounter2
+  SwordParry:
+    Guid:
+      Data1: 1581235097
+      Data2: 1256846227
+      Data3: 1445706900
+      Data4: -82633573
+    Path: event:/SFX/Player/Weapons/Sword/SwordParry
   _055Roar:
     Guid:
       Data1: 76780108
@@ -184,13 +228,6 @@ MonoBehaviour:
       Data3: -2000750195
       Data4: -499965056
     Path: event:/SFX/WaterExit
-  WulfrumMother:
-    Guid:
-      Data1: -942517861
-      Data2: 1222658169
-      Data3: -95524704
-      Data4: 1515967891
-    Path: event:/Music/Bosses/TheFabrication
   Day1:
     Guid:
       Data1: -2049955358
@@ -268,3 +305,17 @@ MonoBehaviour:
       Data3: 2024989350
       Data4: 1698125847
     Path: event:/Music/Other/Extras/LegendStrife
+  WaterAmbience:
+    Guid:
+      Data1: 873056432
+      Data2: 1094511078
+      Data3: 1114249150
+      Data4: 1963203578
+    Path: event:/SFX/Ambience/Underwater
+  LavaAmbience:
+    Guid:
+      Data1: 1088057244
+      Data2: 1193497821
+      Data3: -252216143
+      Data4: -1713050625
+    Path: event:/SFX/Ambience/Lava

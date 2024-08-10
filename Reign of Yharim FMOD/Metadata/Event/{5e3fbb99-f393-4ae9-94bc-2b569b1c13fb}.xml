@@ -56,10 +56,17 @@
 			<destination>{125bfb54-3e80-4158-ab44-39c3ca689ea3}</destination>
 		</relationship>
 		<relationship name="output">
-			<destination>{5c51ba15-cabd-4d0c-a9db-e8a94b2f7dc3}</destination>
+			<destination>{37205dcf-c22c-4cfb-8ee3-bd017e268cee}</destination>
 		</relationship>
 	</object>
-	<object class="EventAutomatableProperties" id="{b8bad5ee-5a12-432a-ba0b-cf2e5e469f1e}" />
+	<object class="EventAutomatableProperties" id="{b8bad5ee-5a12-432a-ba0b-cf2e5e469f1e}">
+		<property name="maxVoices">
+			<value>1</value>
+		</property>
+		<property name="triggerCooldown">
+			<value>1000</value>
+		</property>
+	</object>
 	<object class="MarkerTrack" id="{c7a1441d-4db8-4883-9717-f734b24e8a9c}" />
 	<object class="Timeline" id="{44c08e8a-430c-4006-b6b8-f7a1f45b39ef}">
 		<property name="isProxyEnabled">
