@@ -87,13 +87,13 @@ public abstract class GreatSword : MeleeItem
         if (attacking && !npc.npcClass.invulnerable && !npc.npcClass.iFrameImmune)
         {
             npc.Damage(damage, xKB, yKB, yKBUp, false);
-            CameraControls.instance.Hitstop(0.5f, false, true);
+            CameraControls.instance.Hitstop(0.5f, false, true, true);
         }
 
         if (blocking && npc.npcClass.canDamagePlayer)
         {
             animator.SetTrigger("Blocking");
-            CameraControls.instance.Hitstop(1f, true, true);
+            CameraControls.instance.Hitstop(1f, true, true, true);
         }
     }
 }

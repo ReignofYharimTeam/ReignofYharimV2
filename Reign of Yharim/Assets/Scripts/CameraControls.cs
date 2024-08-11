@@ -43,36 +43,41 @@ public class CameraControls : MonoBehaviour
         }
     }
 
-    public void Hitstop(float duration, bool flash, bool jitter)
+    public void Hitstop(float duration, bool flash, bool hitLag, bool screenShake)
     {
         if (!hitstopped)
         {
             hitstopped = true;
-            StartCoroutine(hitstop(duration, flash, jitter));
+            StartCoroutine(hitstop(duration, flash, hitLag, screenShake));
         }
     }
 
-    private IEnumerator hitstop(float duration, bool flash, bool jitter)
+    private IEnumerator hitstop(float duration, bool flash, bool hitLag, bool screenShake)
     {
         Time.timeScale = 0;
         if (flash) PlayerUIManager.Instance.parryOverlay.SetActive(true);
-
-        if (jitter)
+        
+        if (screenShake) CameraControls.instance.Type = CameraType.JaggedMovement;
+        
+        if (hitLag)
         {
             float fromStartOfHitstop = Time.realtimeSinceStartup;
-            CameraControls.instance.Type = CameraType.JaggedMovement;
+            
             while (fromStartOfHitstop + duration >= Time.realtimeSinceStartup)
             {
-                hitstopJag = !hitstopJag;
-                if (hitstopJag)
+                if (hitLag)
                 {
-                    Time.timeScale = 1f;
-                    yield return new WaitForSecondsRealtime(0.02f);
-                }
-                else
-                {
-                    Time.timeScale = 0;
-                    yield return new WaitForSecondsRealtime(0.02f);
+                    hitstopJag = !hitstopJag;
+                    if (hitstopJag)
+                    {
+                        Time.timeScale = 1f;
+                        yield return new WaitForSecondsRealtime(0.02f);
+                    }
+                    else
+                    {
+                        Time.timeScale = 0;
+                        yield return new WaitForSecondsRealtime(0.02f);
+                    }
                 }
             }
         }
