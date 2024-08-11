@@ -6,17 +6,7 @@ public class SteelSaber : LongSword
 {
     public override string ID => "LongSword_SteelSaber";
     public override int maxStack => 1;
-<<<<<<< Updated upstream
 
-    public override void altInteractionButtonDown(ItemStack stack)
-    {
-        base.altInteractionButtonDown(stack);
-    }
-
-    public override void altInteractionButtonUp(ItemStack stack)
-    {
-        base.altInteractionButtonUp(stack);
-=======
     public TrailRenderer trail;
 
     public override void onInteractionAnimation(ItemStack stack)
@@ -44,6 +34,5 @@ public class SteelSaber : LongSword
         {
             trail.emitting = false;
         }
->>>>>>> Stashed changes
     }
 }

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7234060048494421725}
   - component: {fileID: 7272725610277918465}
   - component: {fileID: 6994727019276243273}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Collider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -103,7 +103,7 @@ GameObject:
   - component: {fileID: 6436269997251709600}
   - component: {fileID: 4902490039901019224}
   - component: {fileID: 4395683145907954033}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Handle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -172,7 +172,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6471195910518251872}
   - component: {fileID: 7326523273244877680}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Trail
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -317,7 +317,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3534895169416515750}
   - component: {fileID: 3805924208717955323}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -401,7 +401,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8531256242073742863}
   - component: {fileID: 256733302702903966}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: LongSword_SteelSaber
   m_TagString: Untagged
   m_Icon: {fileID: 0}
