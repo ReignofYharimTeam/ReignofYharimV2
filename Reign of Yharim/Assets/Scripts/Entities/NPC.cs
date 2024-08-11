@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using Unity.Mathematics;
 using UnityEngine;
+using FMODUnity;
 
 public enum easingFunction
 {
@@ -77,7 +78,7 @@ public abstract class NPC : MonoBehaviour, IEntity
         else this.health = Mathf.FloorToInt(health);
     }
 
-    public void damage(float damage, float XKnockback, float YKnockback, float YKnockbackJumpUp, bool crit)
+    public virtual void damage(float damage, float XKnockback, float YKnockback, float YKnockbackJumpUp, bool crit, EventReference sound)
     {
         if (!invulnerable)
         {
@@ -90,6 +91,7 @@ public abstract class NPC : MonoBehaviour, IEntity
                 DamageNumber.SpawnDamageNumber(position, (int) damage, 1f, crit);
                 velocity = new Vector2(knockback.x * XKnockback, knockback.y * YKnockback + YKnockbackJumpUp);
                 doAfterSeconds(iFrames, () => { iFrameImmune = false; });
+                AudioManager.instance.PlayOneShot(sound, transform.position);
             }
         }
     }

@@ -13,6 +13,6 @@ public class HostileNPCHitBox : MonoBehaviour //box that recieves damage
 
     public void Damage(float damage, float xKB, float yKB, float yKBUp, bool crit = false)
     {
-        npcClass.damage(damage, xKB, yKB, yKBUp, crit);
+        npcClass.damage(damage, xKB, yKB, yKBUp, crit, FMODEvents.instance.fireinthehole);
     }
 }

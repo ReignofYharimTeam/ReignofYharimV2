@@ -2,12 +2,14 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using FMODUnity;
+using FMOD.Studio;
 using static UnityEngine.Rendering.DebugUI;
 
 public abstract class LongSword : MeleeItem
 {
-    private bool parrying = false;
-    private bool parried = false;
+	private bool parrying = false;
+	private bool parried = false;
 
     public override void onInteractionAnimation(ItemStack stack)
     {
@@ -25,14 +27,18 @@ public abstract class LongSword : MeleeItem
         }
     }
 
-    public override void onInteractionClick(ItemStack stack)
-    {
-        if (!holdToSwing && !swinging)
-        {
-            swinging = true;
-            animator.SetBool("MouseDown", true);
-        }
-    }
+	public override void onInteractionClick(ItemStack stack)
+	{
+		if (!holdToSwing && !swinging)
+		{
+			swinging = true;
+			animator.SetBool("MouseDown", true);
+			FMODUnity.EventReference[] swingEvents = {
+				FMODEvents.instance.SwordSwing1,
+				FMODEvents.instance.SwordSwing2};
+			AudioManager.instance.PlayOneShot(swingEvents[(new System.Random()).Next(swingEvents.Length)], transform.position);
+		}
+	}
 
     public override void onInteractionButtonDown(ItemStack stack)
     {
@@ -54,30 +60,30 @@ public abstract class LongSword : MeleeItem
         }
     }
 
-    public override void onAltInteractionAnimationFinish(ItemStack stack, bool success)
-    {
-        parrying = false;
-        animator.SetBool("parrying", parrying);
-        animator.SetBool("parried", false);
+	public override void onAltInteractionAnimationFinish(ItemStack stack, bool success)
+	{
+		parrying = false;
+		animator.SetBool("parrying", parrying);
+		animator.SetBool("parried", false);
 
-        if (success)
-        {
-            parried = true;
-        }
-        else
-        {
-            parried = false;
-        }
-    }
+		if (success)
+		{
+			parried = true;
+		}
+		else
+		{
+			parried = false;
+		}
+	}
 
-    public override void altInteractionClick(ItemStack stack)
-    {
-        if (!parrying && !swinging)
-        {
-            parrying = true;
-            animator.SetBool("parrying", parrying);
-        }
-    }
+	public override void altInteractionClick(ItemStack stack)
+	{
+		if (!parrying && !swinging)
+		{
+			parrying = true;
+			animator.SetBool("parrying", parrying);
+		}
+	}
 
     public override void onMeleeHit(HostileNPCHitBox npc)
     {
@@ -87,10 +93,11 @@ public abstract class LongSword : MeleeItem
             CameraControls.instance.Hitstop(0.1f, false, true);
         }
 
-        if (parrying && !npc.npcClass.invulnerable && !npc.npcClass.iFrameImmune)
-        {
-            animator.SetBool("parried", true);
-        }
+		if (parrying && !npc.npcClass.invulnerable && !npc.npcClass.iFrameImmune)
+		{
+			animator.SetBool("parried", true);
+			AudioManager.instance.PlayOneShot(FMODEvents.instance.SwordParry, transform.position);
+		}
 
         if (parried && !npc.npcClass.invulnerable && !npc.npcClass.iFrameImmune)
         {
