@@ -97,11 +97,19 @@
 	<object class="MixerBusPanner" id="{0f67cbe0-055b-4508-8e68-06cf7ee0df1b}" />
 	<object class="SingleSound" id="{326949a8-b110-45f4-944f-81b049923647}">
 		<property name="length">
+<<<<<<< Updated upstream
 			<value>0.16500000000000001</value>
 		</property>
 		<property name="timelockedOffset">
 			<value>0.044999999999999998</value>
 		</property>
+=======
+			<value>0.25</value>
+		</property>
+		<relationship name="modulators">
+			<destination>{13dc25c0-7092-4a9a-b99b-e66e3341cae4}</destination>
+		</relationship>
+>>>>>>> Stashed changes
 		<relationship name="audioFile">
 			<destination>{47c3045b-72e4-4a69-a680-97df52368dfa}</destination>
 		</relationship>
@@ -127,6 +135,17 @@
 	</object>
 	<object class="MixerBusPanner" id="{969cfce5-630c-42bc-8052-a2fd6a7a06a8}" />
 	<object class="MixerBusFader" id="{ed10b677-db63-4f7d-afab-acde68927d7c}" />
+<<<<<<< Updated upstream
+=======
+	<object class="RandomizerModulator" id="{13dc25c0-7092-4a9a-b99b-e66e3341cae4}">
+		<property name="nameOfPropertyBeingModulated">
+			<value>pitch</value>
+		</property>
+		<property name="amount">
+			<value>8.5</value>
+		</property>
+	</object>
+>>>>>>> Stashed changes
 	<object class="MixerBusEffectChain" id="{7b7e3c07-a14a-4c80-9f0f-891fb17af927}">
 		<relationship name="effects">
 			<destination>{c1166e18-190d-48a9-af9f-f886aa186a04}</destination>

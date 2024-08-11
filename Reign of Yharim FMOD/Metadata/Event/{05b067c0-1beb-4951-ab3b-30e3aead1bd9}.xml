@@ -89,11 +89,19 @@
 	</object>
 	<object class="MixerBusPanner" id="{32bfc88c-27e0-4681-86a9-6997be794e08}" />
 	<object class="SingleSound" id="{646e8cc6-99bf-4a12-bc9f-435702dbfae1}">
+<<<<<<< Updated upstream
 		<property name="length">
 			<value>0.37</value>
 		</property>
 		<property name="timelockedOffset">
 			<value>0.089999999999999997</value>
+=======
+		<property name="start">
+			<value>0.075000000000000067</value>
+		</property>
+		<property name="length">
+			<value>0.8899999999999999</value>
+>>>>>>> Stashed changes
 		</property>
 		<relationship name="audioFile">
 			<destination>{1247f434-64e6-4d50-83d0-721b9a6334ec}</destination>
