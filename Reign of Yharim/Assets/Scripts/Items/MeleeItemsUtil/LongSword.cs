@@ -13,7 +13,7 @@ public abstract class LongSword : MeleeItem
 
     public override void onInteractionAnimation(ItemStack stack)
     {
-        AudioManager.instance.PlayOneShot(FMODEvents.instance.SwordSwing1, transform.position);
+        AudioManager.instance.PlayOneShot(FMODEvents.instance.SwordSwing, transform.position);
         if (!holdToSwing)
             attacking = true;
     }
@@ -66,7 +66,7 @@ public abstract class LongSword : MeleeItem
 		if (success)
 		{
 			parried = true;
-            AudioManager.instance.PlayOneShot(FMODEvents.instance.SwordCounter1, transform.position);
+            AudioManager.instance.PlayOneShot(FMODEvents.instance.SwordCounter, transform.position);
         }
         else
 		{

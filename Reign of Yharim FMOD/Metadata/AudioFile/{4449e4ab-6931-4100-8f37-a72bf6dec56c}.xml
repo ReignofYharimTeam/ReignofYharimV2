@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.02.00">
 	<object class="AudioFile" id="{4449e4ab-6931-4100-8f37-a72bf6dec56c}">
 		<property name="assetPath">
-			<value>SFX_SwordCounter1.wav</value>
+			<value>SFX_SwordCounter.wav</value>
 		</property>
 		<property name="frequencyInKHz">
 			<value>44.0999985</value>

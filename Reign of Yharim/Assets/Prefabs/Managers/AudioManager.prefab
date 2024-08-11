@@ -137,20 +137,20 @@ MonoBehaviour:
       Data3: -1279157596
       Data4: 722518617
     Path: event:/SFX/Player/PlayerHit3
-  SwordSwing1:
+  SwordSwing:
     Guid:
       Data1: 1741569225
       Data2: 1224333110
       Data3: -922856290
       Data4: -809181636
-    Path: event:/SFX/Player/Weapons/Sword/SwordSwing1
-  SwordSwing2:
+    Path: event:/SFX/Player/Weapons/Sword/SwordSwing
+  GreatSwordSwing:
     Guid:
-      Data1: -1608382185
-      Data2: 1123594077
-      Data3: 492412825
-      Data4: -2020638743
-    Path: event:/SFX/Player/Weapons/Sword/SwordSwing2
+      Data1: -975884686
+      Data2: 1287724439
+      Data3: -1580090972
+      Data4: -309204112
+    Path: event:/SFX/Player/Weapons/Sword/GreatswordSwing
   SlimeHit1:
     Guid:
       Data1: -336760674
@@ -172,27 +172,20 @@ MonoBehaviour:
       Data3: -549348459
       Data4: 1757473264
     Path: event:/SFX/Player/SlimyHit3
-  SwordCounter1:
+  SwordCounter:
     Guid:
       Data1: 1533338172
       Data2: 1337081372
       Data3: 1579848881
       Data4: -41331398
-    Path: event:/SFX/Player/Weapons/Sword/SwordCounter1
-  SwordCounter2:
+    Path: event:/SFX/Player/Weapons/Sword/SwordCounter
+  GreatSwordBlock:
     Guid:
-      Data1: 95446976
-      Data2: 1230052331
-      Data3: -483378261
-      Data4: -652497490
-    Path: event:/SFX/Player/Weapons/Sword/SwordCounter2
-  SwordParry:
-    Guid:
-      Data1: 564029896
-      Data2: 1087936860
-      Data3: -782653260
-      Data4: -758990746
-    Path: event:/SFX/Player/Weapons/Sword/SwordParry
+      Data1: 670841785
+      Data2: 1130487193
+      Data3: 957018261
+      Data4: 1540006920
+    Path: event:/SFX/Player/Weapons/Sword/GreatswordBlock
   _055Roar:
     Guid:
       Data1: 76780108
