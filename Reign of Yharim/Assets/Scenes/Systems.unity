@@ -1733,7 +1733,7 @@ MonoBehaviour:
   waterFallDeacc: 120
   swimSpeed: 6
   swimAccel: 10
-  jumpVel: 17
+  jumpVel: 18
   baseJumpTime: 12
   jumpTime: 12
   isJumping: 0

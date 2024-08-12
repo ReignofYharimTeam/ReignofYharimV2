@@ -8,7 +8,7 @@ public class GameSettings : MonoBehaviour
 	
 	[Header("Game")]
 	public Vector2 savePosition;
-	public string saveScene = "Forest_Spawn Plains";
+	public string saveScene = "New Map WIP";
 
 	[Header("Audio")]
 	[Range(0, 1)]
