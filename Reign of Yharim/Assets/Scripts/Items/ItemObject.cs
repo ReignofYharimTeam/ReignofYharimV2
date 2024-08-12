@@ -32,5 +32,6 @@ public abstract class ItemObject : MonoBehaviour
     public virtual void UpdateOnGround(ItemStack stack) { }
     public virtual void onStateChanged(ItemStack stack, State newState) { }
     public virtual void onCreation(ItemStack stack) { }
+    public virtual void onDeletionScheduled(ItemStack stack) { }
     public virtual void onAbsorbIntoAnotherStack(ItemStack stack, ItemStack stackAbsorbing) { }
 }

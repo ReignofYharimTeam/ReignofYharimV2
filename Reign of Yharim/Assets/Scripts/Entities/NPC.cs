@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using Unity.Mathematics;
 using UnityEngine;
+using FMODUnity;
 
 public enum easingFunction
 {
@@ -50,8 +51,8 @@ public abstract class NPC : MonoBehaviour, IEntity
     private GameObject Player;
     private Rigidbody2D PlayerRB;
     private int tick = 0;
-    private bool iFrameImmune = false;
-    private float iFrames = 1f;
+    public bool iFrameImmune = false;
+    private float iFrames = 0.05f;
     private bool playerImmunityToThisNpc = false;
 
     SpriteRenderer IEntity.SpriteRenderer => Renderer;
@@ -77,19 +78,20 @@ public abstract class NPC : MonoBehaviour, IEntity
         else this.health = Mathf.FloorToInt(health);
     }
 
-    public void damage(float damage, float XKnockback, float YKnockback, float YKnockbackJumpUp, bool crit)
+    public virtual void damage(float damage, float XKnockback, float YKnockback, float YKnockbackJumpUp, bool crit, EventReference sound)
     {
         if (!invulnerable)
         {
             if (!iFrameImmune)
             {
+                iFrameImmune = true;
                 health = Mathf.FloorToInt(health - damage);
                 Vector2 knockback = (position - PlayerScript.instance.position).normalized;
                 Debug.Log(knockback);
                 DamageNumber.SpawnDamageNumber(position, (int) damage, 1f, crit);
                 velocity = new Vector2(knockback.x * XKnockback, knockback.y * YKnockback + YKnockbackJumpUp);
-                iFrameImmune = true;
                 doAfterSeconds(iFrames, () => { iFrameImmune = false; });
+                AudioManager.instance.PlayOneShot(sound, transform.position);
             }
         }
     }

@@ -10,6 +10,6 @@ public class WindBlade : MeleeItem
 
     private void Awake()
     {
-        itemAnim = GetComponent<Animator>();
+        animator = GetComponent<Animator>();
     }
 }

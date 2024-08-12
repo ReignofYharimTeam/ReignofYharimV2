@@ -14,6 +14,6 @@ public class NPCHitBox : MonoBehaviour //box that recieves damage
 
     public void Damage(float damage, float xKB, float yKB, float yKBUp, bool IsCrit = false)
     {
-        npcClass.damage(damage, xKB, yKB, yKBUp, IsCrit);
+        npcClass.damage(damage, xKB, yKB, yKBUp, IsCrit, FMODEvents.instance.fireinthehole);
     }
 }

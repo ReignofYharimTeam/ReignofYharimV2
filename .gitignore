@@ -114,3 +114,4 @@ Reign\ of\ Yharim/[Aa]ssets/StreamingAssets/**/*.bank.meta
 # Log files can be ignored.
 Reign\ of\ Yharim/fmod_editor.log
 Reign of Yharim/Assets/Plugins/FMOD/Cache/Editor/FMODStudioCache.asset
+/Reign of Yharim FMOD/.cache

@@ -47,7 +47,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   musicVolume: 1
   SFXVolume: 1
+  ambienceVolume: 1
   currentTheme: 
+  cloudedForestTheme: 
   soundPaused: 0
 --- !u!1 &8067580399861413783
 GameObject:
@@ -135,20 +137,55 @@ MonoBehaviour:
       Data3: -1279157596
       Data4: 722518617
     Path: event:/SFX/Player/PlayerHit3
-  WaterAmbience:
+  SwordSwing:
     Guid:
-      Data1: 873056432
-      Data2: 1094511078
-      Data3: 1114249150
-      Data4: 1963203578
-    Path: event:/SFX/Ambience/Underwater
-  LavaAmbience:
+      Data1: 1741569225
+      Data2: 1224333110
+      Data3: -922856290
+      Data4: -809181636
+    Path: event:/SFX/Player/Weapons/Sword/SwordSwing
+  GreatSwordSwing:
     Guid:
-      Data1: 1088057244
-      Data2: 1193497821
-      Data3: -252216143
-      Data4: -1713050625
-    Path: event:/SFX/Ambience/Lava
+      Data1: -975884686
+      Data2: 1287724439
+      Data3: -1580090972
+      Data4: -309204112
+    Path: event:/SFX/Player/Weapons/Sword/GreatswordSwing
+  SlimeHit1:
+    Guid:
+      Data1: -336760674
+      Data2: 1283872557
+      Data3: 562245042
+      Data4: -214775379
+    Path: event:/SFX/Player/SlimyHit1
+  SlimeHit2:
+    Guid:
+      Data1: -1254319239
+      Data2: 1321348672
+      Data3: -1203082840
+      Data4: 681020444
+    Path: event:/SFX/Player/SlimyHit2
+  SlimeHit3:
+    Guid:
+      Data1: 1546388648
+      Data2: 1289027065
+      Data3: -549348459
+      Data4: 1757473264
+    Path: event:/SFX/Player/SlimyHit3
+  SwordCounter:
+    Guid:
+      Data1: 1533338172
+      Data2: 1337081372
+      Data3: 1579848881
+      Data4: -41331398
+    Path: event:/SFX/Player/Weapons/Sword/SwordCounter
+  GreatSwordBlock:
+    Guid:
+      Data1: 670841785
+      Data2: 1130487193
+      Data3: 957018261
+      Data4: 1540006920
+    Path: event:/SFX/Player/Weapons/Sword/GreatswordBlock
   _055Roar:
     Guid:
       Data1: 76780108
@@ -184,13 +221,6 @@ MonoBehaviour:
       Data3: -2000750195
       Data4: -499965056
     Path: event:/SFX/WaterExit
-  WulfrumMother:
-    Guid:
-      Data1: -942517861
-      Data2: 1222658169
-      Data3: -95524704
-      Data4: 1515967891
-    Path: event:/Music/Bosses/TheFabrication
   Day1:
     Guid:
       Data1: -2049955358
@@ -268,3 +298,17 @@ MonoBehaviour:
       Data3: 2024989350
       Data4: 1698125847
     Path: event:/Music/Other/Extras/LegendStrife
+  WaterAmbience:
+    Guid:
+      Data1: 873056432
+      Data2: 1094511078
+      Data3: 1114249150
+      Data4: 1963203578
+    Path: event:/SFX/Ambience/Underwater
+  LavaAmbience:
+    Guid:
+      Data1: 1088057244
+      Data2: 1193497821
+      Data3: -252216143
+      Data4: -1713050625
+    Path: event:/SFX/Ambience/Lava

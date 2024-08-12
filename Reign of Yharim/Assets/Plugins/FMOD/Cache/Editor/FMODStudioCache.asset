@@ -152,6 +152,54 @@ MonoBehaviour:
   IsGlobal: 1
   Labels: []
   Exists: 1
+--- !u!114 &-7945111499420182751
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/SlimyHit1/Equalizer
+  m_EditorClassIdentifier: 
+  Name: Equalizer
+  StudioPath: 
+  Min: 0
+  Max: 1
+  Default: 0
+  ID:
+    data1: 973155390
+    data2: 966299783
+  Type: 0
+  IsGlobal: 1
+  Labels: []
+  Exists: 1
+--- !u!114 &-7573671542548500624
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/GreatswordSwing/Equalizer
+  m_EditorClassIdentifier: 
+  Name: Equalizer
+  StudioPath: 
+  Min: 0
+  Max: 1
+  Default: 0
+  ID:
+    data1: 973155390
+    data2: 966299783
+  Type: 0
+  IsGlobal: 1
+  Labels: []
+  Exists: 1
 --- !u!114 &-6821862644047337339
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -350,10 +398,34 @@ MonoBehaviour:
   Path: ../Reign of Yharim FMOD/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 638590587684541869
+  lastModified: 638589807272395114
   FileSizes:
   - Name: Desktop
-    Value: 2140
+    Value: 2468
+  Exists: 1
+--- !u!114 &-5041986594906001443
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/SwordSwing/Equalizer
+  m_EditorClassIdentifier: 
+  Name: Equalizer
+  StudioPath: 
+  Min: 0
+  Max: 1
+  Default: 0
+  ID:
+    data1: 973155390
+    data2: 966299783
+  Type: 0
+  IsGlobal: 1
+  Labels: []
   Exists: 1
 --- !u!114 &-3713050263864914764
 MonoBehaviour:
@@ -511,6 +583,34 @@ MonoBehaviour:
   IsGlobal: 1
   Labels: []
   Exists: 1
+--- !u!114 &-1478957456024275252
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/Player/SlimyHit2
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/Player/SlimyHit2
+  Guid:
+    Data1: -1254319239
+    Data2: 1321348672
+    Data3: -1203082840
+    Data4: 681020444
+  Banks:
+  - {fileID: 7710083376401299898}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters:
+  - {fileID: 2360211227530422698}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &-1419904736497988756
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -587,6 +687,34 @@ MonoBehaviour:
   IsOneShot: 1
   Parameters:
   - {fileID: 5968613360768599434}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-871150543532005575
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/Player/SlimyHit1
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/Player/SlimyHit1
+  Guid:
+    Data1: -336760674
+    Data2: 1283872557
+    Data3: 562245042
+    Data4: -214775379
+  Banks:
+  - {fileID: 7710083376401299898}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters:
+  - {fileID: -7945111499420182751}
   MinDistance: 1
   MaxDistance: 20
   Length: 0
@@ -736,14 +864,49 @@ MonoBehaviour:
   - {fileID: 6978592083656338348}
   - {fileID: 746993830458392044}
   - {fileID: -6434962152299890422}
+  - {fileID: -1478957456024275252}
+  - {fileID: -871150543532005575}
+  - {fileID: 96593694223715082}
+  - {fileID: 1662739262115387456}
+  - {fileID: 1790986444686540897}
+  - {fileID: 1942946229545876466}
+  - {fileID: 1533803873367120798}
   EditorParameters:
   - {fileID: -1640921910452391373}
   MasterBanks:
   - {fileID: 8277016428338707059}
   StringsBanks:
   - {fileID: -5218112795689546035}
-  cacheTime: 638590587684611631
+  cacheTime: 638589808501368592
   cacheVersion: 131616
+--- !u!114 &96593694223715082
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/Player/SlimyHit3
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/Player/SlimyHit3
+  Guid:
+    Data1: 1546388648
+    Data2: 1289027065
+    Data3: -549348459
+    Data4: 1757473264
+  Banks:
+  - {fileID: 7710083376401299898}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters:
+  - {fileID: 1623271455315282302}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &212789322216460908
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -899,6 +1062,34 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 7859
+--- !u!114 &1533803873367120798
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/Player/Weapons/Sword/GreatswordBlock
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/Player/Weapons/Sword/GreatswordBlock
+  Guid:
+    Data1: 670841785
+    Data2: 1130487193
+    Data3: 957018261
+    Data4: 1540006920
+  Banks:
+  - {fileID: 7710083376401299898}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters:
+  - {fileID: 4368742005581577972}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 964
 --- !u!114 &1566780894753214123
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -951,6 +1142,138 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 173094
+--- !u!114 &1623271455315282302
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/SlimyHit3/Equalizer
+  m_EditorClassIdentifier: 
+  Name: Equalizer
+  StudioPath: 
+  Min: 0
+  Max: 1
+  Default: 0
+  ID:
+    data1: 973155390
+    data2: 966299783
+  Type: 0
+  IsGlobal: 1
+  Labels: []
+  Exists: 1
+--- !u!114 &1662739262115387456
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/Player/Weapons/Sword/SwordCounter
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/Player/Weapons/Sword/SwordCounter
+  Guid:
+    Data1: 1533338172
+    Data2: 1337081372
+    Data3: 1579848881
+    Data4: -41331398
+  Banks:
+  - {fileID: 7710083376401299898}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters:
+  - {fileID: 4545915303527840207}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 600
+--- !u!114 &1790986444686540897
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/Player/Weapons/Sword/GreatswordSwing
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/Player/Weapons/Sword/GreatswordSwing
+  Guid:
+    Data1: -975884686
+    Data2: 1287724439
+    Data3: -1580090972
+    Data4: -309204112
+  Banks:
+  - {fileID: 7710083376401299898}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters:
+  - {fileID: -7573671542548500624}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &1942946229545876466
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/Player/Weapons/Sword/SwordSwing
+  m_EditorClassIdentifier: 
+  Path: event:/SFX/Player/Weapons/Sword/SwordSwing
+  Guid:
+    Data1: 1741569225
+    Data2: 1224333110
+    Data3: -922856290
+    Data4: -809181636
+  Banks:
+  - {fileID: 7710083376401299898}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters:
+  - {fileID: -5041986594906001443}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &2360211227530422698
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/SlimyHit2/Equalizer
+  m_EditorClassIdentifier: 
+  Name: Equalizer
+  StudioPath: 
+  Min: 0
+  Max: 1
+  Default: 0
+  ID:
+    data1: 973155390
+    data2: 966299783
+  Type: 0
+  IsGlobal: 1
+  Labels: []
+  Exists: 1
 --- !u!114 &2525466883929735553
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1031,6 +1354,54 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &4368742005581577972
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/GreatswordBlock/Equalizer
+  m_EditorClassIdentifier: 
+  Name: Equalizer
+  StudioPath: 
+  Min: 0
+  Max: 1
+  Default: 0
+  ID:
+    data1: 973155390
+    data2: 966299783
+  Type: 0
+  IsGlobal: 1
+  Labels: []
+  Exists: 1
+--- !u!114 &4545915303527840207
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/SwordCounter/Equalizer
+  m_EditorClassIdentifier: 
+  Name: Equalizer
+  StudioPath: 
+  Min: 0
+  Max: 1
+  Default: 0
+  ID:
+    data1: 973155390
+    data2: 966299783
+  Type: 0
+  IsGlobal: 1
+  Labels: []
+  Exists: 1
 --- !u!114 &5008064607577457475
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1098,7 +1469,7 @@ MonoBehaviour:
   Path: ../Reign of Yharim FMOD/Build/Desktop/Music.bank
   Name: Music
   StudioPath: bank:/Music
-  lastModified: 638575127890885752
+  lastModified: 638589783088040674
   FileSizes:
   - Name: Desktop
     Value: 29242240
@@ -1221,10 +1592,10 @@ MonoBehaviour:
   Path: ../Reign of Yharim FMOD/Build/Desktop/SFX.bank
   Name: SFX
   StudioPath: bank:/SFX
-  lastModified: 638590587684611631
+  lastModified: 638589808501368592
   FileSizes:
   - Name: Desktop
-    Value: 529664
+    Value: 602464
   Exists: 1
 --- !u!114 &7753037067830464126
 MonoBehaviour:
@@ -1269,7 +1640,7 @@ MonoBehaviour:
   Path: ../Reign of Yharim FMOD/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 638575127888541350
+  lastModified: 638589807272359979
   FileSizes:
   - Name: Desktop
     Value: 1672
