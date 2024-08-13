@@ -15,6 +15,7 @@ public class AudioTrigger : EventTrigger
 	public EventReference eventReference;
 	public Vector3 audioLocation;
 	public bool disableAfterSfx, musicTrigger;
+	public AudioPriority musicPriority;
 
 	public override void TriggerEnter() 
 	{
@@ -37,7 +38,7 @@ public class AudioTrigger : EventTrigger
 		if (musicTrigger)
 		{
 			BiomeSystem.instance.inMusicTrigger = true;
-			AudioManager.instance.PlayMainTheme(eventReference);
+			AudioManager.instance.PlayMainTheme(eventReference, musicPriority);
 		}
 	}
 }

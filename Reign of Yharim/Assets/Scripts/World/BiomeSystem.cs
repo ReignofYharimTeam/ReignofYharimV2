@@ -85,11 +85,11 @@ public class BiomeSystem : MonoBehaviour
 
 		if (day && currentBiomeData.dayTheme.ToString() != FMODEvents.instance.FullDay.ToString() && !inMusicTrigger)
 		{
-			AudioManager.instance.PlayMainTheme(currentBiomeData.dayTheme);
+			AudioManager.instance.PlayMainTheme(currentBiomeData.dayTheme, AudioPriority.Biome);
 		}
 		else if (!day && !inMusicTrigger)
 		{
-			AudioManager.instance.PlayMainTheme(currentBiomeData.nightTheme);
+			AudioManager.instance.PlayMainTheme(currentBiomeData.nightTheme, AudioPriority.Biome);
 		}
 		WorldTime.instance.showSun = currentBiomeData.showSun;
 	}

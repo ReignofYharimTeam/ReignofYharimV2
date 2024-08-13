@@ -15,7 +15,7 @@ public class DeathScreen : MonoBehaviour
 			settingsobj.AddComponent<GameSettings>();
 			DontDestroyOnLoad(settingsobj);
 		}
-		AudioManager.instance.PlayMainTheme(FMODEvents.instance.Death);
+		AudioManager.instance.PlayMainTheme(FMODEvents.instance.Death, AudioPriority.Event);
 	}
 
 	public void StartRespawn()

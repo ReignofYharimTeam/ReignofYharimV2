@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8604778431027719099}
   - component: {fileID: 5443688961647660514}
+  - component: {fileID: 5236933911133444651}
   m_Layer: 0
   m_Name: AudioManager
   m_TagString: Untagged
@@ -29,8 +30,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 3443062908745857343}
+  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5443688961647660514
@@ -50,46 +50,15 @@ MonoBehaviour:
   ambienceVolume: 1
   currentTheme: 
   cloudedForestTheme: 
+  currentPriority: 0
   soundPaused: 0
---- !u!1 &8067580399861413783
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 3443062908745857343}
-  - component: {fileID: 7946568251956325352}
-  m_Layer: 0
-  m_Name: FMODEvents
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &3443062908745857343
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8067580399861413783}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 8604778431027719099}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &7946568251956325352
+--- !u!114 &5236933911133444651
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8067580399861413783}
+  m_GameObject: {fileID: 4394949819944983038}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 11496f807542cc44ba6f8057318df93f, type: 3}
@@ -304,11 +273,11 @@ MonoBehaviour:
       Data2: 1094511078
       Data3: 1114249150
       Data4: 1963203578
-    Path: event:/SFX/Ambience/Underwater
+    Path: event:/Ambience/Underwater
   LavaAmbience:
     Guid:
       Data1: 1088057244
       Data2: 1193497821
       Data3: -252216143
       Data4: -1713050625
-    Path: event:/SFX/Ambience/Lava
+    Path: event:/Ambience/Lava

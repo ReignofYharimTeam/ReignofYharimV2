@@ -6,6 +6,14 @@ using FMOD.Studio;
 using UnityEngine.UI;
 using TMPro;
 
+public enum AudioPriority
+{
+	Biome,
+	Event,
+	Miniboss,
+	Boss
+}
+
 public class AudioManager : MonoBehaviour
 {
 	private List<EventInstance> eventInstances = new List<EventInstance>(); //
@@ -24,6 +32,7 @@ public class AudioManager : MonoBehaviour
 	private Bus ambientBus; // you get the idea
 	public EventInstance mainTheme, forestTheme;
 	public string currentTheme, cloudedForestTheme;
+	public AudioPriority currentPriority;
 
 	private void Awake()
 	{
@@ -90,9 +99,9 @@ public class AudioManager : MonoBehaviour
 		}
 	}
 
-	public void PlayMainTheme(EventReference eventReference)
+	public void PlayMainTheme(EventReference eventReference, AudioPriority priority = AudioPriority.Biome)
 	{
-		if (currentTheme != eventReference.ToString())
+		if (currentTheme != eventReference.ToString() && currentPriority <= priority)
 		{
 			currentTheme = eventReference.ToString();
 			mainTheme.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT); // stop the main theme

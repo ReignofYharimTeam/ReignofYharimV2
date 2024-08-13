@@ -400209,8 +400209,51 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5611399113181632525, guid: 75326c02c1f2b834b9b8669da5b5fc60, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1461140585}
+    - targetCorrespondingSourceObject: {fileID: 5611399113181632525, guid: 75326c02c1f2b834b9b8669da5b5fc60, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1461140584}
   m_SourcePrefab: {fileID: 100100000, guid: 75326c02c1f2b834b9b8669da5b5fc60, type: 3}
+--- !u!1 &1461140583 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5611399113181632525, guid: 75326c02c1f2b834b9b8669da5b5fc60, type: 3}
+  m_PrefabInstance: {fileID: 1461140582}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1461140584
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1461140583}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b0e04e2572f9a940a47465f6f3c2f00, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: Water
+  Parameter: Equalizer
+  TriggerEvent: 4
+  Value: 0
+--- !u!114 &1461140585
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1461140583}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b0e04e2572f9a940a47465f6f3c2f00, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: Water
+  Parameter: Equalizer
+  TriggerEvent: 3
+  Value: 1
 --- !u!1 &1504724010
 GameObject:
   m_ObjectHideFlags: 0
