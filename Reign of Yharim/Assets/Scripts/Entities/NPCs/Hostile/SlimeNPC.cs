@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using FMODUnity;
 
 public class SlimeNPC : NPC
 {
@@ -88,16 +89,7 @@ public class SlimeNPC : NPC
         if(Vector2.Distance(getPlayerPosition(), position) <= SightDistance && Calm)
         {
             Calm = false;
-            bool majorrrr = true;
             Alarm.SetActive(true);
-            PlayerUIManager.Instance.dialogue.CreateDialogue("No way", graySlime, new Color(0,1,0,1), 2, majorrrr); // (string text, Sprite sprite, Color colour, float duration, bool major)
-            PlayerUIManager.Instance.dialogue.CreateDialogue("It's you", graySlime, new Color(0,1,0,1), 2, majorrrr);
-            PlayerUIManager.Instance.dialogue.CreateDialogue("I think you should...", graySlime, new Color(0,1,0,1), 2, majorrrr);
-            PlayerUIManager.Instance.dialogue.CreateDialogue("Keep yourself safe tonight Jacob Bryson", graySlime, new Color(1,1,1,1), 2, majorrrr, null, () =>
-            {
-                Debug.Log("Did you keep yourself save tonight?" + gameObject.name);
-                Destroy(gameObject);
-            });
         }
     }
     public Sprite graySlime;
@@ -115,5 +107,13 @@ public class SlimeNPC : NPC
     {
         velocity += new Vector2(Direction * JumpStrenghtXAxis, JumpStrenght);
         Projectile.SpawnHostileProjectile(proj, this.position, Vector2.zero, this, damageValue);
+    }
+    public override void damage(float damage, float XKnockback, float YKnockback, float YKnockbackJumpUp, bool crit, EventReference sound)
+    {
+        FMODUnity.EventReference[] hitEvents = {
+            FMODEvents.instance.SlimeHit1,
+            FMODEvents.instance.SlimeHit2,
+            FMODEvents.instance.SlimeHit3};
+        base.damage(damage, XKnockback, YKnockback, YKnockbackJumpUp, crit, hitEvents[(new System.Random()).Next(hitEvents.Length)]);
     }
 }

@@ -53,7 +53,9 @@ MonoBehaviour:
   canDespawn: 0
   canBeHeld: 1
   itemAffectedByWorldGravity: 1
+  type: 0
   meleeHitBox: {fileID: 2413083588584946632}
+  handle: {fileID: 0}
   hasAltInteraction: 0
   holdToSwing: 0
   itemAnim: {fileID: 3893653095322541110}

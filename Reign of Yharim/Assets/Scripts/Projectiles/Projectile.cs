@@ -33,7 +33,10 @@ public abstract class Projectile : MonoBehaviour, IEntity
         projClass.hurtBox.npcClass = parentFriendly;
         projClass.hurtBox.damage = damage;
 
-        SceneManager.MoveGameObjectToScene(newProjectile.gameObject, SceneManager.GetSceneByName(BiomeSystem.instance.currentScene.SceneName));
+        if (SceneManager.GetSceneByName(BiomeSystem.instance.currentScene.SceneName).isLoaded)
+            SceneManager.MoveGameObjectToScene(newProjectile.gameObject, SceneManager.GetSceneByName(BiomeSystem.instance.currentScene.SceneName));
+        else Debug.LogWarning("No scene found in biomeTriggerScene, setting projectile " + newProjectile.name + " parent to system scene");
+
         projClass.target = target;
         projClass.RB.velocity = new Vector2(angle.normalized.x * projClass.speed, angle.normalized.y * projClass.speed);
         projClass.onSpawnIn();
@@ -49,7 +52,10 @@ public abstract class Projectile : MonoBehaviour, IEntity
         projClass.hurtBox.npcClass = parentNPC;
         projClass.hurtBox.damage = damage;
 
-        SceneManager.MoveGameObjectToScene(newProjectile.gameObject, SceneManager.GetSceneByName(BiomeSystem.instance.currentScene.SceneName));
+        if (SceneManager.GetSceneByName(BiomeSystem.instance.currentScene.SceneName).isLoaded)
+            SceneManager.MoveGameObjectToScene(newProjectile.gameObject, SceneManager.GetSceneByName(BiomeSystem.instance.currentScene.SceneName));
+        else Debug.LogWarning("No scene found in biomeTriggerScene, setting projectile " + newProjectile.name + " parent to system scene");
+
         projClass.RB.velocity = new Vector2(angle.normalized.x * projClass.speed, angle.normalized.y * projClass.speed);
         projClass.onSpawnIn();
         return projClass;

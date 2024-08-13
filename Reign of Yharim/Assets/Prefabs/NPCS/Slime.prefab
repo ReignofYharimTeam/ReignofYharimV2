@@ -133,7 +133,8 @@ MonoBehaviour:
   gravityTerminalVelocity: 30
   gravity: 100
   canDamagePlayer: 1
-  hurtSpawner: {fileID: 0}
+  invulnerable: 0
+  iFrameImmune: 0
   SightDistance: 13
   AnimationSpeed: 1
   JumpCooldown: 1.2
@@ -141,6 +142,7 @@ MonoBehaviour:
   JumpStrenghtXAxis: 10
   Alarm: {fileID: 1386532163273088541}
   proj: {fileID: -1791162288439657557, guid: 4e471dd689f4d1544bfb734d22e6b9f5, type: 3}
+  graySlime: {fileID: 0}
 --- !u!95 &2645310841584546874
 Animator:
   serializedVersion: 5

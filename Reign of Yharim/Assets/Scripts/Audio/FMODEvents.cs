@@ -13,6 +13,13 @@ public class FMODEvents : MonoBehaviour
 	public EventReference PlayerHit1;
 	public EventReference PlayerHit2;
 	public EventReference PlayerHit3;
+	public EventReference SwordSwing;
+	public EventReference GreatSwordSwing;
+	public EventReference SlimeHit1;
+	public EventReference SlimeHit2;
+	public EventReference SlimeHit3;
+	public EventReference SwordCounter;
+	public EventReference GreatSwordBlock;
 
 	[Header("Menu SFX")]
 	public EventReference _055Roar;

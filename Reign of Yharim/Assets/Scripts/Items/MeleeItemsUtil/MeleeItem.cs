@@ -1,42 +1,45 @@
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public abstract class MeleeItem : ItemObject
 {
     public Collider2D meleeHitBox;
-    public bool swinging { get; private set; } = false;
-    public bool attacking { get; private set; } = false;
+    public GameObject handle;
+    public bool swinging = false;
+    public bool attacking = false;
     public bool hasAltInteraction = false;
     public bool holdToSwing = false;
-    [SerializeField] public Animator itemAnim;
+    [HideInInspector] public Animator animator;
     public float damage = 20;
     public float xKB = 20;
     public float yKB = 5;
     public float yKBUp = 15;
+    [HideInInspector] public ItemStack stack = null;
     [Range(0, 1)] public float critChance = 0.5f;
 
     public virtual void onMeleeHit(HostileNPCHitBox npc) { /*...*/ }
-    public virtual void onSwing(ItemStack stack) { /*...*/ }
-    public virtual void onSwingFinish() { /*...*/ }
+    public virtual void onInteractionAnimation(ItemStack stack) { /*...*/ }
+    public virtual void onInteractionAnimationFinish(ItemStack stack) { /*...*/ }
+    public virtual void onInteractionClick(ItemStack stack) { /*...*/ }
+    public virtual void onInteractionButtonDown(ItemStack stack) { /*...*/ }
+    public virtual void onInteractionButtonUp(ItemStack stack) { /*...*/ }
+    public virtual void onAltInteractionAnimation(ItemStack stack) { /*...*/ }
+    public virtual void onAltInteractionAnimationFinish(ItemStack stack) { /*...*/ }
+    public virtual void onAltInteractionAnimationFinish(ItemStack stack, bool success) { /*...*/ }
     public virtual void altInteractionClick(ItemStack stack) { /*...*/ }
     public virtual void altInteractionButtonDown(ItemStack stack) { /*...*/ }
     public virtual void altInteractionButtonUp(ItemStack stack) { /*...*/ }
-
 
     public override void onUse(ItemStack stack, MouseButton button)
     {
         if (button.Equals(MouseButton.Left))
         {
-            if (!swinging && !holdToSwing)
-            {
-                PlayerUIManager.canSwitchItem = false;
-                swinging = true;
-                itemAnim.SetBool("Swing", true);
-                onSwing(stack);
-            }
-        } else if (button.Equals(MouseButton.Right))
+            onInteractionClick(stack);
+        }
+        else if (button.Equals(MouseButton.Right))
         {
-            if (hasAltInteraction)
+            if (hasAltInteraction && !swinging)
             {
                 altInteractionClick(stack);
             }
@@ -49,13 +52,11 @@ public abstract class MeleeItem : ItemObject
         {
             if (holdToSwing)
             {
-                PlayerUIManager.canSwitchItem = false;
-                swinging = true;
-                itemAnim.SetBool("Swing", true);
+                onInteractionButtonDown(stack);
             }
             else if (button.Equals(MouseButton.Right))
             {
-                if (hasAltInteraction)
+                if (hasAltInteraction && !swinging)
                 {
                     altInteractionButtonDown(stack);
                 }
@@ -69,12 +70,11 @@ public abstract class MeleeItem : ItemObject
         {
             if (holdToSwing)
             {
-                swinging = false;
-                itemAnim.SetBool("Swing", false);
+                onInteractionButtonUp(stack);
             }
             else if (button.Equals(MouseButton.Right))
             {
-                if (hasAltInteraction)
+                if (hasAltInteraction && !swinging)
                 {
                     altInteractionButtonUp(stack);
                 }
@@ -85,21 +85,17 @@ public abstract class MeleeItem : ItemObject
     public void HitNPC(HostileNPCHitBox hitbox)
     {
         onMeleeHit(hitbox);
-        hitbox.Damage(damage, xKB, yKB, yKBUp, UnityEngine.Random.Range(0f, 1f) >= critChance);
     }
 
-    public void swingFinish()
+    public override void UpdateInHand(ItemStack stack)
     {
-        onSwingFinish();
-        if (!holdToSwing)
+        if (this.stack == null)
         {
-            swinging = false;
-            itemAnim.SetBool("Swing", false);
+            Debug.Log("stack set");
+            this.stack = stack;
         }
-        
-        if (!swinging)
-        {
-            PlayerUIManager.canSwitchItem = true;
-        }
+
+        if (animator == null)
+            animator = handle.GetOrAddComponent<Animator>();
     }
 }
