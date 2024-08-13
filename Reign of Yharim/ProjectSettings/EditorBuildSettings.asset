@@ -35,7 +35,10 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Other/No Scene.unity
     guid: 428be188483f41a41b9c0f9db8e6617a
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Biomes/Forest/New Map WIP.unity
     guid: ae84dfb0192d96f44a9bee2dbc7cf5c8
+  - enabled: 0
+    path: Assets/Scenes/Other/MainMenu.unity
+    guid: 99ed8b8481eaad54396592164f72eece
   m_configObjects: {}
