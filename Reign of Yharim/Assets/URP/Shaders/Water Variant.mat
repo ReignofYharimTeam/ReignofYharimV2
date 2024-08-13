@@ -30,17 +30,22 @@ Material:
     m_Ints: []
     m_Floats:
     - _Blur: 3
+    - _CellSize: 0.8
+    - _CellSpeed: 1
     - _Depth: 1.87
     - _MaxOpacity: 0.95
+    - _MaxOpacityDepth: 20
+    - _MaxPull: 0.007
     - _MinOpacity: 0.8
     - _Opacity: 0.871
     - _PosY: 0
     - _QueueControl: 0
+    - _WaveSize: 0.02
     m_Colors:
     - _Color: {r: 0.13725491, g: 0.5372549, b: 0.85490197, a: 0}
     - _LighterColor: {r: 0.33299547, g: 0.28611603, b: 0.8867924, a: 0}
     - _MainColor: {r: 0.14410728, g: 0.082627185, b: 0.79622644, a: 0}
-    - _Scale: {r: 210, g: 33, b: 0, a: 0}
+    - _Scale: {r: 215, g: 33, b: 0, a: 0}
   m_BuildTextureStacks: []
 --- !u!114 &5761091733658333648
 MonoBehaviour:
