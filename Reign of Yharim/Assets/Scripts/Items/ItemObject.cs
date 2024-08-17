@@ -10,6 +10,7 @@ public enum ItemType { weapon, consumable, miscellaneous, keyItem }
 public abstract class ItemObject : MonoBehaviour
 {
     [SerializeField] public SpriteRenderer ItemRenderer;
+    [SerializeField] public Sprite ItemSlotSprite;
 
     public string itemName;
     [TextAreaAttribute] public string itemDesc;

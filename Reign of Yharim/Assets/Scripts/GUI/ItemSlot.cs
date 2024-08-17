@@ -109,7 +109,7 @@ public class ItemSlot : MonoBehaviour, IPointerClickHandler, IPointerEnterHandle
         }
         else
         {
-            itemRenderer.sprite = PlayerUIManager.Instance.currentInventoryTab.Tab.itemList[InventorySlotNum].Renderer.sprite;
+            itemRenderer.sprite = PlayerUIManager.Instance.currentInventoryTab.Tab.itemList[InventorySlotNum].itemObject.ItemSlotSprite;
             itemRenderer.color = Color.white;
             int val = (int)PlayerUIManager.Instance.currentInventoryTab.Tab.itemList[InventorySlotNum].itemStackValue;
             if (val > 1)
