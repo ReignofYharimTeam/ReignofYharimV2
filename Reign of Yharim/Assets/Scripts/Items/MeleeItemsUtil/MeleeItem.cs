@@ -54,12 +54,12 @@ public abstract class MeleeItem : ItemObject
             {
                 onInteractionButtonDown(stack);
             }
-            else if (button.Equals(MouseButton.Right))
+        }
+        else if (button.Equals(MouseButton.Right))
+        {
+            if (hasAltInteraction && !swinging)
             {
-                if (hasAltInteraction && !swinging)
-                {
-                    altInteractionButtonDown(stack);
-                }
+                altInteractionButtonDown(stack);
             }
         }
     }
@@ -72,13 +72,14 @@ public abstract class MeleeItem : ItemObject
             {
                 onInteractionButtonUp(stack);
             }
-            else if (button.Equals(MouseButton.Right))
+        }
+        else if (button.Equals(MouseButton.Right))
+        {
+            if (hasAltInteraction && !swinging)
             {
-                if (hasAltInteraction && !swinging)
-                {
-                    altInteractionButtonUp(stack);
-                }
+                altInteractionButtonUp(stack);
             }
+
         }
     }
 
