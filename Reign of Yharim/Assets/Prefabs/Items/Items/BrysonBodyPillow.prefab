@@ -130,6 +130,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ItemRenderer: {fileID: 8258784976757393111}
+  ItemSlotSprite: {fileID: -1074442065, guid: 749df8cbe9b0d7e418e2c1594b68029b, type: 3}
   itemName: test item
   itemDesc: idk lmao
   canDespawn: 0

@@ -437,6 +437,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ItemRenderer: {fileID: 3805924208717955323}
+  ItemSlotSprite: {fileID: 21300000, guid: b0ed84a092bfe4f4e8f6de11195606ee, type: 3}
   itemName: Steel Saber
   itemDesc: The trusted weapon of the first fallen hero.
   canDespawn: 0
