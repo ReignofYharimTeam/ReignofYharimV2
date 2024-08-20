@@ -1,61 +1,92 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using UnityEngine;
 
 public class DefaultWave : Wave
 {
-    private float center;
+    public float center = 0;
     private float startTime;
-    private float height;
-    private float width;
-    private float duration;
-    private float speed;
-    private int wavinessLeft;
-    private int wavinessRight;
-    public override int PointCount{get => 3 + wavinessLeft + wavinessRight;}
+    public float height = 0.5f;
+    public float width = 0.5f;
+    public float duration = 1;
+    public float speed = 1;
+    public int wavinessLeft = 0;
+    public int wavinessRight = 0;
 
-    public DefaultWave(float _center, float _width, float _height, float _duration, float _speed, int _wavinessLeft, int _wavinessRight)
+    public DefaultWave()
     {
-        center = _center;
-        height = _height;
-        width = _width;
-        duration = _duration;
-        speed = _speed;
-        wavinessLeft = _wavinessLeft;
-        wavinessRight = _wavinessRight;
         startTime = Time.time;
     }
-
-    public override Vector2[] GetPoints(float time)
+    public override float GetRightTangent(float P0, float P3)
     {
-        Vector2[] points = new Vector2[PointCount];
-        float liveTime = time - startTime;
-        float curHeight = height * Interp10(liveTime/duration);
+        return Derivative(P0) * (P3 - P0)/3;
+    }
+    public override float GetLeftTangent(float P0, float P3)
+    {
+        return Derivative(P3) * (P0 - P3)/3;
+    }
 
-
-        points[0] = new Vector2(center - (wavinessLeft + 1) * width + speed*(time - startTime), 0);
+    public override float Function(float x)
+    {
+        float lifeTime = Time.time - startTime;
+        x = (x - speed * lifeTime - center)/width;
+        if(x < -(wavinessLeft + 1) * width) return 0;
+        if(x > (wavinessRight + 1) * width) return 0;
+        float y = Bell(x);
         
         for(int i = 1; i<=wavinessLeft; i++)
         {
-            points[i] = new Vector2(center - width * i + speed*liveTime, curHeight * Mathf.Pow(-0.5f, i));
+            y += Mathf.Pow(-0.5f, i)*Bell(x + i);
         }
-
-        points[wavinessLeft + 1] = new Vector2(center + speed * liveTime, curHeight);
 
         for(int i = 1; i<=wavinessRight; i++)
         {
-            points[i + wavinessLeft + 1] = new Vector2(center + width * i + speed*liveTime, curHeight * Mathf.Pow(-0.5f, i));
+            y += Mathf.Pow(-0.5f, i)*Bell(x - i);
         }
-        points[^1] = new Vector2(center + (wavinessRight + 1) * width + speed*(time - startTime), 0);
+        
+        y *= height * Interp10(lifeTime/duration);
 
-        return points;
+        return y;
     }
-    public override bool CanDelete(float time) => Interp10((time - startTime)/duration) == 0;
-    private float Interp10(float x) => 1 - SmootheStep(x);
-    private float SmootheStep(float x)
+    
+    public override bool CanDelete() => Interp10((Time.time - startTime)/duration) == 0;
+    private float Derivative(float x)
+    {
+        float lifeTime = Time.time - startTime;
+        x = (x - speed * lifeTime - center)/width; 
+        if(x < -(wavinessLeft + 1) * width) return 0;
+        if(x > (wavinessRight + 1) * width) return 0;
+        float y = dBell(x);
+        
+        for(int i = 1; i<=wavinessLeft; i++)
+        {
+            y += Mathf.Pow(-0.5f, i)*dBell(x + i);
+        }
+
+        for(int i = 1; i<=wavinessRight; i++)
+        {
+            y += Mathf.Pow(-0.5f, i)*dBell(x - i);
+        }
+        
+        y *= height/width * Interp10(lifeTime/duration);
+
+        return y;
+        
+    }
+    private float Bell(float x) => SmoothStep(x + 1) - SmoothStep(x);
+    private float dBell(float x) => dSmoothStep(-x) - dSmoothStep(x);
+    private float SmoothStep(float x)
     {
         if(x>0 && x<1) return 3*x*x-2*x*x*x;
         if(x>=1) return 1;
         return 0;
     }
+    private float dSmoothStep(float x)
+    {
+        if(x>0 && x<1) return 6*(x-x*x);
+        if(x>=1) return 0;
+        return 0;
+    }
+    private float Interp10(float x) => 1 - SmoothStep(x);
 }

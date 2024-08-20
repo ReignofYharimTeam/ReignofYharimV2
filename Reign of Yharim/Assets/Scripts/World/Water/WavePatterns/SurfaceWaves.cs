@@ -5,37 +5,30 @@ using UnityEngine;
 
 public class SurfaceWaves : Wave
 {
-    private float size;
-    private float height;
-    private float frequency;
-    private float waveSize;
-    private float center;
-    public override int PointCount => Mathf.CeilToInt(size/waveSize) + 2;
+    public float height = 0.3f;
+    public float frequency = 1;
+    public float waveSize = 2;
 
-    public SurfaceWaves(float _size, float _height, float _frequency, float _waveSize, float _center)
+    public SurfaceWaves()//float _size, float _height, float _frequency, float _waveSize, float _center)
     {
-        size = _size;
-        height = _height;
-        frequency = _frequency;
-        waveSize = _waveSize;
-        center = _center;
+        
     }
-    public override Vector2[] GetPoints(float time)
+    public override float GetRightTangent(float P0, float P3)
     {
-        Vector2[] points = new Vector2[PointCount];
-        float cos = height * Mathf.Cos(frequency * time);
-        int k = (int)(size/(2*waveSize));
-        int j = Mathf.Approximately(k*waveSize, size) ? 0:1;
-        for(float i = 0; i<=2*k; i++)
-        {
-            points[j] = new Vector2(waveSize * (i-k), cos * Mathf.Pow(-1, i-k));
-            j++;
-        }
-        points[0] = new Vector2(-size/2, cos * Mathf.Cos(-size/2 * waveSize * Mathf.PI));
-        points[^1] = new Vector2(size/2, cos * Mathf.Cos(size/2 * waveSize * Mathf.PI));
-
-        return points;
+        return Derivative(P0) * (P3 - P0)/3;
     }
-    public override bool CanDelete(float time) => false;
+    public override float GetLeftTangent(float P0, float P3)
+    {
+        return Derivative(P3) * (P0 - P3)/3;
+    }
+    public override float Function(float x)
+    {
+        return Mathf.Cos(Time.time/frequency) * height * Mathf.Cos(x/waveSize);
+    }
+    private float Derivative(float x)
+    {
+        return Mathf.Cos(Time.time/frequency) * height/waveSize * -Mathf.Sin(x/waveSize);
+    }
+    public override bool CanDelete() => false;
 
 }
