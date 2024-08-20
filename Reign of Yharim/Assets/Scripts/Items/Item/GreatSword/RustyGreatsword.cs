@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class RustyGreatsword: GreatSword
 {
-    public override string ID => "RustyGreatsword";
+    public override string ID => "GreatSword_RustyGreatsword";
 
     public override int maxStack => 1;
 }

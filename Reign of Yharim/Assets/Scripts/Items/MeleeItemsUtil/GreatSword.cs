@@ -11,15 +11,14 @@ public abstract class GreatSword : MeleeItem
     public override void onInteractionAnimation(ItemStack stack)
     {
         AudioManager.instance.PlayOneShot(FMODEvents.instance.GreatSwordSwing, transform.position);
-        if (!holdToSwing)
-            attacking = true;
+        attacking = true;
     }
 
     public override void onInteractionAnimationFinish(ItemStack stack)
     {
+        attacking = false;
         if (!holdToSwing)
         {
-            attacking = false;
             swinging = false;
             animator.SetBool("Swinging", false);
         }
@@ -40,7 +39,6 @@ public abstract class GreatSword : MeleeItem
         {
             swinging = true;
             animator.SetBool("Swinging", true);
-            attacking = true;
         }
     }
 
@@ -50,7 +48,6 @@ public abstract class GreatSword : MeleeItem
         {
             swinging = false;
             animator.SetBool("Swinging", false);
-            attacking = false;
         }
     }
 

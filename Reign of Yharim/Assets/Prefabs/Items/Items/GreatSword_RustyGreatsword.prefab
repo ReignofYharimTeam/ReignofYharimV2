@@ -291,6 +291,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ItemRenderer: {fileID: 3805924208717955323}
+  ItemSlotSprite: {fileID: 21300000, guid: 76820d93864e82a48a5adb513aca8527, type: 3}
   itemName: Rusty Greatsword
   itemDesc: bad great sword lol
   canDespawn: 0
@@ -303,7 +304,7 @@ MonoBehaviour:
   attacking: 0
   hasAltInteraction: 1
   holdToSwing: 1
-  animator: {fileID: 0}
+  animator: {fileID: 4902490039901019224}
   damage: 10
   xKB: 5
   yKB: 5
