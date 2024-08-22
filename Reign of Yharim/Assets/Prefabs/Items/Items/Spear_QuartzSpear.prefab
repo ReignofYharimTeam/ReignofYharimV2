@@ -293,7 +293,7 @@ MonoBehaviour:
   ItemRenderer: {fileID: 3805924208717955323}
   ItemSlotSprite: {fileID: 21300000, guid: 3bee2803e0583974d9d307d08e942b32, type: 3}
   itemName: Quartz Spear
-  itemDesc: silly spear lmao
+  itemDesc: A spear crafted from quartz within the mines
   canDespawn: 0
   canBeHeld: 1
   itemAffectedByWorldGravity: 1

@@ -293,7 +293,7 @@ MonoBehaviour:
   ItemRenderer: {fileID: 3805924208717955323}
   ItemSlotSprite: {fileID: 21300000, guid: 76820d93864e82a48a5adb513aca8527, type: 3}
   itemName: Rusty Greatsword
-  itemDesc: bad great sword lol
+  itemDesc: A weathered, ancient greatsword left behind by someone long ago
   canDespawn: 0
   canBeHeld: 1
   itemAffectedByWorldGravity: 1
