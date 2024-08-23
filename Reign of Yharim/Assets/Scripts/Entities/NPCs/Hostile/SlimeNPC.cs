@@ -106,7 +106,7 @@ public class SlimeNPC : NPC
     public void Jump()
     {
         velocity += new Vector2(Direction * JumpStrenghtXAxis, JumpStrenght);
-        Projectile.SpawnHostileProjectile(proj, this.position, Vector2.zero, this, damageValue);
+        //Projectile.SpawnHostileProjectile(proj, this.position, Vector2.zero, this, damageValue);
     }
     public override void damage(float damage, float XKnockback, float YKnockback, float YKnockbackJumpUp, bool crit, EventReference sound)
     {

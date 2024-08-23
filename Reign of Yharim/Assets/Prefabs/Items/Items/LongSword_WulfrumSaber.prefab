@@ -449,7 +449,7 @@ MonoBehaviour:
   swinging: 0
   attacking: 0
   hasAltInteraction: 1
-  holdToSwing: 0
+  holdToSwing: 1
   animator: {fileID: 4902490039901019224}
   damage: 20
   xKB: 20

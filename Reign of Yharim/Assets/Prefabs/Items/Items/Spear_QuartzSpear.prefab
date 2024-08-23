@@ -311,3 +311,4 @@ MonoBehaviour:
   yKBUp: 15
   stack: {fileID: 0}
   critChance: 0.5
+  spinSpeed: 0.8
