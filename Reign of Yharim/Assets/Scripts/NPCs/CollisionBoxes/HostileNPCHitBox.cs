@@ -1,3 +1,6 @@
+// TODO:
+// make this look good
+
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -13,6 +16,6 @@ public class HostileNPCHitBox : MonoBehaviour //box that recieves damage
 
     public void Damage(float damage, float xKB, float yKB, float yKBUp, bool crit = false)
     {
-        npcClass.damage(damage, xKB, yKB, yKBUp, crit, FMODEvents.instance.fireinthehole);
+        npcClass.damage(damage, xKB, yKB, yKBUp, crit);
     }
 }

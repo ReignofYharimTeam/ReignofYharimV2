@@ -9,15 +9,11 @@ public class DronNPC : NPC
 
     public override void AIStart()
     {
-        Gravity(false);
         ActionFlag = false;
     }
+
     public override void AI(float DeltaTime)
     {
-        Vector2 playerPosition = getPlayerPosition();
-
-        moveToPosition(new Vector2(playerPosition.x, playerPosition.y + 5), 5f, easingFunction.SmoothStep);
-
         if (!ActionFlag)
         {
             ActionFlag = true;

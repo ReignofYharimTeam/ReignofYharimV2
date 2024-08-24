@@ -20,7 +20,7 @@ public class FriendlyProjHurtBox : MonoBehaviour
         else //for friendly projectiles fired by an NPC
         {
             if (collision.gameObject.TryGetComponent(out HostileNPCHitBox npcHitBox) && transform.parent != collision.transform.parent) //for damaging other NPCs
-                npcHitBox.Damage(npcClass.damageValue, 25f, 5f, 15f);
+                npcHitBox.Damage(damage, 25f, 5f, 15f);
         }
     }
 }

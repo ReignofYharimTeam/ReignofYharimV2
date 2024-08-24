@@ -1,3 +1,6 @@
+// TODO:
+// make this look good
+
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -17,6 +20,6 @@ public class HostileNPCHurtbox : MonoBehaviour //box that deals out damage
         //for damaging the player (player damage is handled in NPCs)
         if (collision.gameObject.TryGetComponent(out PlayerHitBox playerHitBox))
             if (npcClass.canDamagePlayer)
-                npcClass.damagePlayer(XKB, YKB, YKBJumpUp);
+                npcClass.damagePlayer(XKB, YKB, YKBJumpUp, 1);
     }
 }

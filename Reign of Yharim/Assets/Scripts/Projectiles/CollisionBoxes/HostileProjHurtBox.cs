@@ -14,7 +14,7 @@ public class HostileProjHurtbox : MonoBehaviour //box that deals out damage
     private void OnTriggerStay2D(Collider2D collision)
     {
         if (collision.gameObject.TryGetComponent(out FriendlyNPCHitBox npcHitBox) && transform.parent != collision.transform.parent) //for damaging other NPCs
-            npcHitBox.Damage(npcClass.damageValue, XKB, YKB, YKBJumpUp); 
+            npcHitBox.Damage(damage, XKB, YKB, YKBJumpUp); 
 
         if (collision.gameObject.TryGetComponent(out PlayerHitBox playerHitBox))
         {

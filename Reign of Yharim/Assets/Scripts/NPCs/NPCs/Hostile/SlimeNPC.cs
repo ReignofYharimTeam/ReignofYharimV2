@@ -35,18 +35,17 @@ public class SlimeNPC : NPC
         Direction = (Random.Range(0, 2) * 2) - 1;
         SpawnPosition = position;
         SlimeAnim.speed = AnimationSpeed;
-        Gravity(true);
     }
 
     public override void AI(float DeltaTime)
     {
         //Checking if Slime is on the ground
-        RaycastHit2D hit = Physics2D.Raycast(Collider.bounds.center - new Vector3(1, 0, 0), RayDir, 0.85f, groundLayer);
-        RaycastHit2D hit2 = Physics2D.Raycast(Collider.bounds.center + new Vector3(1, 0, 0), RayDir, 0.85f, groundLayer);
+        RaycastHit2D hit = Physics2D.Raycast(PhysicsCollider.bounds.center - new Vector3(1, 0, 0), RayDir, 0.85f, groundLayer);
+        RaycastHit2D hit2 = Physics2D.Raycast(PhysicsCollider.bounds.center + new Vector3(1, 0, 0), RayDir, 0.85f, groundLayer);
         Grounded = (hit.collider != null || hit2.collider != null);
         if(Grounded) velocity = new Vector2(velocity.x * 0.9f, velocity.y); //Stopping from sliding too much
 
-        Debug.DrawRay(Collider.bounds.center - new Vector3(1, 0, 0), RayDir * 0.85f, Color.white);
+        Debug.DrawRay(PhysicsCollider.bounds.center - new Vector3(1, 0, 0), RayDir * 0.85f, Color.white);
         if (Calm) //No Aggro AI, Deciding how many and in which direction slime would make slides, the sliding itself is called through animation
         {
             //hurtSpawner.DisableHurtBox();
@@ -64,7 +63,7 @@ public class SlimeNPC : NPC
         }
         else //Aggro AI, jumping if on ground and CoolDown cooled
         {
-            Direction = getPlayerPosition().x > position.x ? 1 : -1;
+            Direction = PlayerScript.instance.position.x > position.x ? 1 : -1;
             if (!ActionFlag) SlimeAnim.SetBool("OnGround", Grounded);
             if (!ActionFlag && Grounded)
             {
@@ -86,7 +85,7 @@ public class SlimeNPC : NPC
 
     
         //If Player close enough, angrying
-        if(Vector2.Distance(getPlayerPosition(), position) <= SightDistance && Calm)
+        if(Vector2.Distance(PlayerScript.instance.position, position) <= SightDistance && Calm)
         {
             Calm = false;
             Alarm.SetActive(true);
@@ -106,14 +105,6 @@ public class SlimeNPC : NPC
     public void Jump()
     {
         velocity += new Vector2(Direction * JumpStrenghtXAxis, JumpStrenght);
-        Projectile.SpawnHostileProjectile(proj, this.position, Vector2.zero, this, damageValue);
-    }
-    public override void damage(float damage, float XKnockback, float YKnockback, float YKnockbackJumpUp, bool crit, EventReference sound)
-    {
-        FMODUnity.EventReference[] hitEvents = {
-            FMODEvents.instance.SlimeHit1,
-            FMODEvents.instance.SlimeHit2,
-            FMODEvents.instance.SlimeHit3};
-        base.damage(damage, XKnockback, YKnockback, YKnockbackJumpUp, crit, hitEvents[(new System.Random()).Next(hitEvents.Length)]);
+        Projectile.SpawnHostileProjectile(proj, this.position, Vector2.zero, this, 2);
     }
 }

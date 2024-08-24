@@ -8,20 +8,14 @@ public class testNPC : NPC
     
     public override void AIStart()
     {
-        Gravity(false);
-
-        doAfterSeconds(10, () => {
-            Debug.Log("waited for 10 seconds");
-        });
-
     }
 
     public override void AI(float DeltaTime)
     {
-        float distance = Vector2.Distance(transform.position, getPlayerPosition());
+        float distance = Vector2.Distance(transform.position, PlayerScript.instance.position);
         rotation += distance / 4 + (wtf / 50);
 
-        moveToPosition(getPlayerPosition(), distance / 4 + (wtf / 50));
+        position = Vector2.MoveTowards(position, PlayerScript.instance.position, DeltaTime);
 
         
 
