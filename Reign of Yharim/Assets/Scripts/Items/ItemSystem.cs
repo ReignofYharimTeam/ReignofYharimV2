@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class ItemSystem : MonoBehaviour
@@ -11,9 +9,9 @@ public class ItemSystem : MonoBehaviour
     [SerializeField] public GameObject InventoryObject;
     [SerializeField] public GameObject WorldItems;
 
-    [SerializeField] public AnimatorController LongSwordAnimator;
-    [SerializeField] public AnimatorController GreatSwordAnimator;
-    [SerializeField] public AnimatorController SpearAnimator;
+    [SerializeField] public RuntimeAnimatorController LongSwordAnimator;
+    [SerializeField] public RuntimeAnimatorController GreatSwordAnimator;
+    [SerializeField] public RuntimeAnimatorController SpearAnimator;
 
     [SerializeField] public SteelSaber Saber;
     [SerializeField] public RustyGreatsword rustyGreatsword;
