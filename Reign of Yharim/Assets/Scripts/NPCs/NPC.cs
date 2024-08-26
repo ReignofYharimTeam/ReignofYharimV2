@@ -1,29 +1,21 @@
 using System;
 using System.Collections;
-using Unity.Mathematics;
 using UnityEngine;
 using FMODUnity;
 
-public enum easingFunction
-{
-    Linear = 0,
-    SmoothStep = 1,
-    SmoothDamp = 2,
-    CustomAnimationCurve = 3
-}
-
 public abstract class NPC : MonoBehaviour, IEntity
 {
+    [HideInInspector] public int maxHealth;
+
     [SerializeField] public Rigidbody2D PhysicsRB;
     [SerializeField] public SpriteRenderer Renderer;
     [SerializeField] public Collider2D PhysicsCollider;
     [SerializeField] public EventReference[] hurtSounds;
-    [HideInInspector] public int maxHealth;
     [SerializeField] public int health { get; private set; } = 100;
+    
     public bool affectedByGroundPhysicsLayer = false;
     public bool canDamagePlayer = true;
     public bool invulnerable = false;
-    
 
     public Vector2 position
     {
