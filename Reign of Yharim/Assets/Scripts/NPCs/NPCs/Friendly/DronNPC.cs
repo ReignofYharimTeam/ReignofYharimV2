@@ -17,7 +17,7 @@ public class DronNPC : NPC
         if (!ActionFlag)
         {
             ActionFlag = true;
-            doAfterSeconds(1f, () =>
+            doAfterFrames(20, () =>
             {
                 Projectile.SpawnFriendlyProjectile(proj, position, ((Vector2)Camera.main.ScreenToWorldPoint(Input.mousePosition) - (Vector2)transform.position).normalized, 5f, this);
                 ActionFlag = false;

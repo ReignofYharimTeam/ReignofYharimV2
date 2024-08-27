@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 using FMODUnity;
+using UnityEngine.Rendering.Universal;
 
 public abstract class NPC : MonoBehaviour, IEntity
 {
@@ -11,11 +12,30 @@ public abstract class NPC : MonoBehaviour, IEntity
     [SerializeField] public SpriteRenderer Renderer;
     [SerializeField] public Collider2D PhysicsCollider;
     [SerializeField] public EventReference[] hurtSounds;
+    [SerializeField] public ParticleSystem[] damageParticles;
     [SerializeField] public int health { get; private set; } = 100;
-    
-    public bool affectedByGroundPhysicsLayer = false;
-    public bool canDamagePlayer = true;
-    public bool invulnerable = false;
+    [SerializeField] public bool canDamagePlayer = true;
+    [SerializeField] public bool invulnerable = false;
+    [SerializeField] private bool playerImmunityToThisNpc = false;
+
+    private bool _affectedByGroundPhysicsLayer = true;
+    [SerializeField] public bool affectedByGroundPhysicsLayer
+    {
+        get => _affectedByGroundPhysicsLayer;
+        set
+        {
+            if (value)
+            {
+                PhysicsRB.excludeLayers = NPCManager.GroundLayer;
+            }
+            else
+            {
+                PhysicsCollider.excludeLayers = 0;
+            }
+
+            _affectedByGroundPhysicsLayer = value;
+        }
+    }
 
     public Vector2 position
     {
@@ -33,12 +53,9 @@ public abstract class NPC : MonoBehaviour, IEntity
         set => transform.rotation = Quaternion.Euler(0, 0, value);
     }
 
-    public bool iFrameImmune { get; private set; }  = false;
-    private float iFrames = 0.05f;
-    private bool playerImmunityToThisNpc = false;
+    public bool iFrameImmune { get; private set; } = false;
 
     SpriteRenderer IEntity.SpriteRenderer => Renderer;
-
 
     public void setHealth(float health)
     {
@@ -54,25 +71,25 @@ public abstract class NPC : MonoBehaviour, IEntity
         /* TODO: WRITE DEATH STUFF */
     }
 
-    public virtual void damage(float damage, float XKnockback, float YKnockback, float YKnockbackJumpUp, bool crit)
+    public void damage(float damage, float XKnockback, float YKnockback, float YKnockbackJumpUp, bool crit)
     {
         if (!invulnerable)
         {
             if (!iFrameImmune)
             {
                 iFrameImmune = true;
-                
+
                 health = Mathf.FloorToInt(health - damage);
-                
+
                 Vector2 knockback = (position - PlayerScript.instance.position).normalized;
                 Debug.Log(knockback);
-                DamageNumber.SpawnDamageNumber(position, (int) damage, 1f, crit);
+                DamageNumber.SpawnDamageNumber(position, (int)damage, 1f, crit);
                 velocity = new Vector2(knockback.x * XKnockback, knockback.y * YKnockback + YKnockbackJumpUp);
-                
-                doAfterSeconds(iFrames, () => { iFrameImmune = false; });
-                
-                AudioManager.instance.PlayOneShot(hurtSounds[Mathf.FloorToInt(UnityEngine.Random.value * hurtSounds.Length)], transform.position);
-                
+
+                doAfterFrames(NPCManager.IFrames, () => { iFrameImmune = false; });
+
+                if (hurtSounds.Length > 0) AudioManager.instance.PlayOneShot(hurtSounds[Mathf.FloorToInt(UnityEngine.Random.value * hurtSounds.Length)], transform.position);
+                if (damageParticles.Length > 0) Instantiate(damageParticles[Mathf.FloorToInt(UnityEngine.Random.value * hurtSounds.Length)], transform);
                 onDamageTaken();
             }
         }
@@ -87,25 +104,31 @@ public abstract class NPC : MonoBehaviour, IEntity
             PlayerScript.instance.damage(damage);
             Vector2 knockback = (PlayerScript.instance.position - position).normalized;
             if (knockback.x >= 0) knockback.x = 1;
-            else knockback.x = - 1;
+            else knockback.x = -1;
             //Debug.Log(knockback);
             PlayerScript.instance.playerMovement.Knockback(new Vector2(knockback.x * XKnockback, knockback.y * YKnockback + YKnockbackJumpUp));
             playerImmunityToThisNpc = true;
-            doAfterSeconds(iFrames, () =>
+            doAfterFrames(NPCManager.IFrames, () =>
             {
                 playerImmunityToThisNpc = false;
             });
         }
     }
 
-    public void doAfterSeconds(float seconds, Action FUNC)
+    public void doAfterFrames(int frames, Action FUNC)
     {
-        StartCoroutine(beginWait(seconds, FUNC));
+        StartCoroutine(beginWait(frames, FUNC));
     }
 
-    private IEnumerator beginWait(float seconds, Action FUNC)
+    private IEnumerator beginWait(int frames, Action FUNC)
     {
-        yield return new WaitForSeconds(seconds);
+        int currentFrame = 0;
+        while (currentFrame < frames)
+        {
+            currentFrame++;
+            yield return new WaitForFixedUpdate();
+        }
+        
         FUNC();
     }
 
@@ -123,6 +146,7 @@ public abstract class NPC : MonoBehaviour, IEntity
         PhysicsRB.mass = 1;
 
         maxHealth = health;
+        _affectedByGroundPhysicsLayer = affectedByGroundPhysicsLayer;
     }
 
     private void OnEnable()

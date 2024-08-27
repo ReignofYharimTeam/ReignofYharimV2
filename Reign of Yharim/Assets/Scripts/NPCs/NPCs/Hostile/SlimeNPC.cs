@@ -8,7 +8,7 @@ public class SlimeNPC : NPC
 {
     [SerializeField] private float SightDistance;
     [SerializeField] private float AnimationSpeed;
-    [SerializeField] private float JumpCooldown;
+    [SerializeField] private int JumpCooldown;
     [SerializeField] private float JumpStrenght;
     [SerializeField] private float JumpStrenghtXAxis;
     [SerializeField] private GameObject Alarm;
@@ -20,7 +20,6 @@ public class SlimeNPC : NPC
     private bool ActionFlag = false;
     private Animator SlimeAnim;
     private Vector2 RayDir;
-    private LayerMask groundLayer;
     private bool Grounded;
 
     public override void AIStart()
@@ -30,7 +29,6 @@ public class SlimeNPC : NPC
         Slides = 0;
         ActionFlag = false;
         RayDir = new Vector2(0, -1);
-        groundLayer = 1 << LayerMask.NameToLayer("Ground");
         SlimeAnim = GetComponent<Animator>();
         Direction = (Random.Range(0, 2) * 2) - 1;
         SpawnPosition = position;
@@ -40,8 +38,8 @@ public class SlimeNPC : NPC
     public override void AI(float DeltaTime)
     {
         //Checking if Slime is on the ground
-        RaycastHit2D hit = Physics2D.Raycast(PhysicsCollider.bounds.center - new Vector3(1, 0, 0), RayDir, 0.85f, groundLayer);
-        RaycastHit2D hit2 = Physics2D.Raycast(PhysicsCollider.bounds.center + new Vector3(1, 0, 0), RayDir, 0.85f, groundLayer);
+        RaycastHit2D hit = Physics2D.Raycast(PhysicsCollider.bounds.center - new Vector3(1, 0, 0), RayDir, 0.85f, NPCManager.GroundLayer);
+        RaycastHit2D hit2 = Physics2D.Raycast(PhysicsCollider.bounds.center + new Vector3(1, 0, 0), RayDir, 0.85f, NPCManager.GroundLayer);
         Grounded = (hit.collider != null || hit2.collider != null);
         if(Grounded) velocity = new Vector2(velocity.x * 0.9f, velocity.y); //Stopping from sliding too much
 
@@ -52,7 +50,7 @@ public class SlimeNPC : NPC
             if (!ActionFlag)
             {
                 ActionFlag = true;
-                doAfterSeconds(7, () =>
+                doAfterFrames(7, () =>
                 {
                     Slides = Random.Range(2, 6);
                     Direction = (Random.Range(0, 2) * 2) - 1;
@@ -68,14 +66,14 @@ public class SlimeNPC : NPC
             if (!ActionFlag && Grounded)
             {
                 ActionFlag = true;
-                doAfterSeconds(JumpCooldown, () =>
+                doAfterFrames(JumpCooldown, () =>
                 {
                     SlimeAnim.SetBool("OnGround", false);
                     if (Grounded)
                     {
                         SlimeAnim.SetTrigger("Jump");
                     }
-                    doAfterSeconds(0.9f, () =>
+                    doAfterFrames(18, () =>
                     {
                         ActionFlag = false;
                     });
