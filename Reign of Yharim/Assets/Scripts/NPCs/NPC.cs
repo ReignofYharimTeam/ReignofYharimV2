@@ -16,7 +16,10 @@ public abstract class NPC : MonoBehaviour, IEntity
     [SerializeField] public int health { get; private set; } = 100;
     [SerializeField] public bool canDamagePlayer = true;
     [SerializeField] public bool invulnerable = false;
+    [SerializeField] public bool dieInWater = true;
     [SerializeField] private bool playerImmunityToThisNpc = false;
+
+    public bool parryable = false;
 
     private bool _affectedByGroundPhysicsLayer = true;
     [SerializeField] public bool affectedByGroundPhysicsLayer
@@ -132,9 +135,9 @@ public abstract class NPC : MonoBehaviour, IEntity
         FUNC();
     }
 
-    public abstract void AIStart();
+    public virtual void AIStart() { /*...*/ }
 
-    public abstract void AI(float DeltaTime);
+    public virtual void AI(float DeltaTime) { /*...*/ }
 
     private void Start()
     {
@@ -157,5 +160,6 @@ public abstract class NPC : MonoBehaviour, IEntity
     private void FixedUpdate()
     {
         AI(Time.fixedDeltaTime);
+        if (PhysicsCollider.IsTouchingLayers(1 << LayerMask.NameToLayer("Water")) && dieInWater) killEnemy();
     }
 }
